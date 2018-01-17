@@ -1,1 +1,1 @@
-Welcome to the Penrose wiki!
+Welcome to the Penrose wiki! See the sidebar for more pages.
