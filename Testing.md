@@ -17,3 +17,11 @@ Directory and dependency structure are tracked in `penrose.cabal`, which `stack`
 Code coverage doesn't yet work with our system (`stack test --coverage`).
 
 See [examples](https://github.com/penrose/penrose/wiki/Examples) for the end-to-end examples and regression tests that should work in our system.
+
+### Writing good tests
+
+You can see some of the existing test cases for examples of how to write property-based tests and unit tests. Try to prefer property-based testing over unit tests, and try to write tests as documentation. You can even start by writing tests before you write your code!
+
+Note that QuickCheck is randomized property-based testing and SmallCheck is exhaustive, so the latter may not terminate if you give it a type like `Float`.
+
+Test style is TBD as we write more tests.
