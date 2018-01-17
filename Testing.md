@@ -15,3 +15,5 @@ So we can test main-esque functions by importing main-esque modules for the test
 Directory and dependency structure are tracked in `penrose.cabal`, which `stack` depends on to find the right modules.
 
 Code coverage doesn't yet work with our system (`stack test --coverage`).
+
+See [examples](https://github.com/penrose/penrose/wiki/Examples) for the end-to-end examples and regression tests that should work in our system.
