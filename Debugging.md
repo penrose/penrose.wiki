@@ -1,5 +1,6 @@
 Debugging tips (starting with the most useful tips)
 
+* Prevent bugs in the first place by writing property-based tests and unit tests before you start your code!
 * Check if all tests are passing
 * In `Utils`, turn on the debug flags to see additional output
 * Try removing different lines from Substance and Style programs to find a minimal example, minimal objective function, or minimal combination of functions that fails
@@ -14,6 +15,6 @@ Debugging tips (starting with the most useful tips)
 * Check if the line search is converging
 * Check that the norm of the gradient is decreasing
 * Make sure the Substance and Style programs were parsed correctly
-* Look at the frames and objects in the HTML and the Chrome inspector
+* Look at the frames and objects in the HTML and the Chrome inspector. Check that the objects are present in the SVG and that the server has received the frames
 * In the browser, use `console.log` (making sure the console displays all debug output)
 * Try `git bisect` or `git blame` to see how far back the bug goes or when it was introduced
