@@ -18,5 +18,6 @@ Don't forget that Haskell is lazily evaluated, so the stepping and tracing outpu
 * Check if the optimization is converging (or at least terminating), e.g. check that the norm of the gradient is decreasing
 * Make sure the Substance and Style programs were parsed correctly
 * Look at the frames and objects in the HTML and the Chrome inspector. Check that the objects are present in the SVG and that the server has received the frames
+* Check that objects are being packed and unpacked correctly, and that their order in the state has not changed
 * In the browser, use `console.log` (making sure the console displays all debug output)
 * Try `git bisect` or `git blame` to see how far back the bug goes or when it was introduced
