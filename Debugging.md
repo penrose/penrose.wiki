@@ -5,6 +5,7 @@ Don't forget that Haskell is lazily evaluated, so the stepping and tracing outpu
 * Prevent bugs in the first place by writing property-based tests and unit tests before you start your code!
 * Check if all tests are passing
 * In `Utils`, turn on the debug flags to see additional output
+* Optimization slow? Try turning off all the debug flags.
 * Try removing different lines from Substance and Style programs to find a minimal example, minimal objective function, or minimal combination of functions that fails
 * Print intermediate values with `Debug.Trace` (`tr`, `traceShow`, etc.)
 * Use `error` to stop the code when an assertion is violated (e.g. a NaN appears as an argument to an objective function)
