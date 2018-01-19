@@ -18,6 +18,19 @@ Code coverage doesn't yet work with our system (`stack test --coverage`).
 
 See [examples](https://github.com/penrose/penrose/wiki/Examples) for the end-to-end examples and regression tests that should work in our system.
 
+### Adding regression tests
+
+Important examples that should work, and not stop working, are listed on this [wiki page](https://github.com/penrose/penrose/wiki/Examples).
+
+Regression tests can be found in `test/ShadowMain/Tests.hs`. To add a regression test, do two things:
+
+* Add a `TestInfo` for your test, consisting of a test name, Substance file, Style file, and ground truth initial and final states (see `twopoints_computed` for an example). These initial and final states can be obtained by copying output from the system.
+* Add the name of your test to the list `all_test_info`. 
+
+Then the function `genTests` will generate two tests for each entry in `all_test_info`, one for the initial state and one for the final state. It does so by running a serverless version of the main in `ShadowMain`, comprising `mainRetInit` (which returns the initial state) and `mainRetFinal` (which returns the final state).
+
+NOTE: the function `mainRetInit` reads files given their filenames, so its output state is in the IO monad. `genTests` uses `unsafePerformIO` to extract the state from the IO monad. I think this is okay because we're only using it for test purposes.
+
 ### Writing good tests
 
 You can see some of the existing test cases for examples of how to write property-based tests and unit tests. Try to prefer property-based testing over unit tests, and try to write tests as documentation. You can even start by writing tests before you write your code!
