@@ -1,5 +1,7 @@
 Debugging tips (starting with the most useful tips)
 
+Don't forget that Haskell is lazily evaluated, so the stepping and tracing output might not be what you expect.
+
 * Prevent bugs in the first place by writing property-based tests and unit tests before you start your code!
 * Check if all tests are passing
 * In `Utils`, turn on the debug flags to see additional output
@@ -12,8 +14,8 @@ Debugging tips (starting with the most useful tips)
 * Check if there are NaNs because a gradient has variables in the denominator, possibly resulting in a divide-by-zero
 * Check which fields are set to NaNs, and take a closer look at objective functions that vary as a function of those fields
 * Check if objects have disappeared (sizes are set to <= 0) or gone offscreen (coordinates are not on canvas)
-* Check if the line search is converging
-* Check that the norm of the gradient is decreasing
+* Check if the line search is converging (or at least terminating)
+* Check if the optimization is converging (or at least terminating), e.g. check that the norm of the gradient is decreasing
 * Make sure the Substance and Style programs were parsed correctly
 * Look at the frames and objects in the HTML and the Chrome inspector. Check that the objects are present in the SVG and that the server has received the frames
 * In the browser, use `console.log` (making sure the console displays all debug output)
