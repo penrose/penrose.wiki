@@ -11,6 +11,8 @@ Here are the main example program pairs that should work together: (written in t
 * Surjection in abstract style: `sub/surjection.sub sty/surjection-abstract.sty`
 * Surjection in Cartesian style: `sub/cart-test.sub sty/cart-test-pt.sty`
 * Surjection in Cartesian style with special point: `sub/cart-test-pt.sub sty/cart-test-pt.sty`
+* Point in set relationship: `sub/venn_comp_pt.sub sty/venn_comp_simple.sty` (Style parser)
+* Injection in set theory style: `sub/injection.sub sty/injection.sty` (Substance parser)
 
 ### Libraries
 
@@ -19,8 +21,5 @@ In general, we want to build up Style libraries that work for domains and are no
 * Any set theory programs should work with `venn.sty` or `tree.sty`.
 
 ### Currently not working
-
-* Point in set relationship: `sub/venn_comp_pt.sub sty/venn_comp_simple.sty` (Style parser)
-* Injection in set theory style: `sub/injection.sub sty/injection.sty` (Substance parser)
 
 TODO: add pictures?
