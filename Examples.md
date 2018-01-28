@@ -60,5 +60,3 @@ In general, we want to build up Style libraries that work for domains and are no
 * Any set theory programs should work with `venn.sty` or `tree.sty`.
 
 ### Currently not working
-
-- Due to optimization parameters
