@@ -12,7 +12,7 @@ Tests are located in `TOP/test`. `TestSuite` contains the tests for the system. 
 
 So we can test main-esque functions by importing main-esque modules for the testing libraries (which have their own Main module), the Penrose `Main` module has been split into `Main` and `ShadowMain`. Testable main-esque logic should go in `ShadowMain`.
 
-Directory and dependency structure are tracked in `penrose.cabal`, which `stack` depends on to find the right modules.
+Directory and dependency structure are tracked in `penrose.cabal`, which `stack` depends on to find the right modules (Note that the test suite has a separate set of dependency structure from the main system. Please make sure you update `build-depends` of the test suite if you want to include a new package in the tests).
 
 Code coverage doesn't yet work with our system (`stack test --coverage`).
 
