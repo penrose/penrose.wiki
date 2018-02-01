@@ -22,7 +22,7 @@ Here are the main example program pairs that should work together: (written in t
 
 * Two points, one with computed location: `sub/twopoints.sub sty/twopoints.sty`
 
-<p align="center"> <img src="assets/Examples-a5e32.png" width=200px> </p>
+<p align="center"> <img src="https://i.imgur.com/QVyBbUm.png" width=200px> </p>
 
 * Function composition in set theory style: `sub/composition.sub sty/composition.sty` (slow to optimize)
 
@@ -43,7 +43,7 @@ Here are the main example program pairs that should work together: (written in t
 
 * Surjection in Cartesian style with special point: `sub/cart-test-pt.sub sty/cart-test-pt.sty`
 
-<p align="center"> <img src="assets/Examples-2f4bf.png" width=250px> </p>
+<p align="center"> <img src="https://i.imgur.com/X9CvAod.png" width=250px> </p>
 
 * Point in set relationship: `sub/venn_comp_pt.sub sty/venn_comp_simple.sty`
 
