@@ -2,6 +2,13 @@
 
 In the top-level directory (referred to as TOP), run either `stack test` or `sudo cabal test`. 
 
+You can also run the test suite partially by providing a string pattern to the test suite's executable (if you use `sudo cabal test`, the executable is located at `TOP/dist/build/penrose-testsuite/penrose-testsuite`. For example,
+
+```
+$ dist/build/penrose-testsuite/penrose-testsuite -p "Style"
+```
+will run all test groups with string identifiers that contain the pattern "Style". You can also use awk expressions, too.
+
 Issue tracker: [#8](https://github.com/penrose/penrose/issues/8)
 
 ### Test structure
