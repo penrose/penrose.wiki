@@ -4,7 +4,7 @@ Let's say the datatype name is `Shape` (e.g. `Circ`). Here's how you add a new s
 * In Shapes
   * add `data Shape = …` along with its typeclass instances (e.g. `Named`, `JSON`)
   * add a case to `data Obj = … | S Shape`
-  * add cases for that shape `S` in all of the derived Obj typeclass instances (`Located`, etc. if possible--some instances might not be possible)
+  * add cases for that shape `S` in all of the derived Obj typeclass instances (`Located`, etc. if possible; some instances might not be possible)
   * add a polymorphic version of that shape `data Shape' a = …` along with its typeclass instances (e.g. `Named`, `JSON`)
   * add a case to `data Obj a = … | S’ (Shape’ a)`
   * add typeclass instances for `Shape’`
