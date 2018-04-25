@@ -4,7 +4,7 @@ Quick start: (tested on recent Macs with the latest GHC)
 * [First time] For Alloy support: execute `make` in `src/`
 * Compile the system by running `stack build` in `TOP`. It will tell you the location `X` of the Penrose binary.
 * [First time] Using Alloy requires running Penrose from `src`, so I recommend aliasing the command `runpenrose` to the location `X`. 
-* Start a server in a separate tab: `python -m SimpleHTTPServer`
+* In a separate tab, start a server within `src/`: `python -m SimpleHTTPServer`
 * Within `src/`, start the Penrose runtime, providing a pair of Substance/Style programs: `runpenrose snap sub/surjection.sub sty/surjection.sty `
 * View the visualization with interactive optimization: in your browser, navigate to http://localhost:8000/client.html
 * In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.
