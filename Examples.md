@@ -1,55 +1,55 @@
 Here are the main example program pairs that should work together: (written in this format so they can be copied as arguments)
 
-* Subset relationships in Venn diagram style: `sub/tree.sub sty/venn.sty`
+* Subset relationships in Venn diagram style: `runpenrose snap sub/tree.sub sty/venn.sty`
 
 <p align="center"> <img src="assets/Examples-098cd.png" width=300px> </p>
 
-* Subset relationships in tree diagram style: `sub/tree.sub sty/tree.sty`
+* Subset relationships in tree diagram style: `runpenrose snap sub/tree.sub sty/tree.sty`
 
 <p align="center"> <img src="assets/Examples-ef85b.png" width=300px> </p>
 
-* One subset relationship: `sub/twosets.sub sty/venn_comp.sty`
+* One subset relationship: `runpenrose snap sub/twosets.sub sty/venn_comp.sty`
 
 <p align="center"> <img src="assets/Examples-1b4a5.png" width=300px> </p>
 
-* Bijection in set theory style: `sub/bijection.sub sty/bijection.sty`
+* Bijection in set theory style: `runpenrose snap sub/bijection.sub sty/bijection.sty`
 
 <p align="center"> <img src="assets/Examples-1d778.png" width=300px> </p>
 
-* Continuous map in set theory style: `sub/continuousmap.sub sty/continuousmap.sty`
+* Continuous map in set theory style: `runpenrose snap sub/continuousmap.sub sty/continuousmap.sty`
 
 <p align="center"> <img src="assets/Examples-266ff.png" width=600px> </p>
 
-* Two points, one with computed location: `sub/twopoints.sub sty/twopoints.sty`
+* Two points, one with computed location: `runpenrose snap sub/twopoints.sub sty/twopoints.sty`
 
 <p align="center"> <img src="https://i.imgur.com/QVyBbUm.png" width=200px> </p>
 
-* Function composition in set theory style: `sub/composition.sub sty/composition.sty` (slow to optimize)
+* Function composition in set theory style: `runpenrose snap sub/composition.sub sty/composition.sty` (slow to optimize)
 
 <p align="center"> <img src="assets/Examples-88e38.png" width=500px> </p>
 
-* Surjection in set theory style: `sub/surjection.sub sty/surjection.sty`
+* Surjection in set theory style: `runpenrose snap sub/surjection.sub sty/surjection.sty`
 
 <p align="center"> <img src="assets/Examples-7d0a3.png" width=300px> </p>
 
-* Surjection in abstract style: `sub/surjection.sub sty/surjection-abstract.sty`
+* Surjection in abstract style: `runpenrose snap sub/surjection.sub sty/surjection-abstract.sty`
     - NOTE: Due to optimization parameters, this example might converge prematurely. Drag the geometries around with `Autostep` on to break out of local minima and get better results.
 
 <p align="center"> <img src="assets/Examples-f2376.png" width=300px> </p>
 
-* Surjection in Cartesian style: `sub/cart-test.sub sty/cart-test-pt.sty`
+* Surjection in Cartesian style: `runpenrose snap sub/cart-test.sub sty/cart-test-pt.sty`
 
 <p align="center"> <img src="assets/Examples-8b931.png" width=300px> </p>
 
-* Surjection in Cartesian style with special point: `sub/cart-test-pt.sub sty/cart-test-pt.sty`
+* Surjection in Cartesian style with special point: `runpenrose snap sub/cart-test-pt.sub sty/cart-test-pt.sty`
 
 <p align="center"> <img src="https://i.imgur.com/X9CvAod.png" width=250px> </p>
 
-* Point in set relationship: `sub/venn_comp_pt.sub sty/venn_comp_simple.sty`
+* Point in set relationship: `runpenrose snap sub/venn_comp_pt.sub sty/venn_comp_simple.sty`
 
 <p align="center"> <img src="assets/Examples-2c469.png" width=250px> </p>
 
-* Injection in set theory style: `sub/injection.sub sty/injection.sty`
+* Injection in set theory style: `runpenrose snap sub/injection.sub sty/injection.sty`
 
 <p align="center"> <img src="assets/Examples-a3a2e.png" width=300px> </p>
 
@@ -61,7 +61,7 @@ In general, we want to build up Style libraries that work for domains and are no
 
 ### In progress
 
-* Computed surjection: `sub/surjection_computed.sub sty/surjection_computed.sty`
+* Computed surjection: `runpenrose snap sub/surjection_computed.sub sty/surjection_computed.sty`
 
 ### Currently not working
 
