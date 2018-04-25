@@ -2,8 +2,11 @@ Quick start: (tested on recent Macs with the latest GHC)
 
 * Navigate to `src/`
 * [First time] For Alloy support: execute `make` in `src/`
-* Compile the system by running `stack build` in `TOP`. It will tell you the location `X` of the Penrose binary.
-* [First time] Using Alloy requires running Penrose from `src`, so I recommend aliasing the command `runpenrose` to the location `X`. 
+* Compile the system by running `stack build` in `TOP`: <br />
+The stack output will tell you the location `X` of the Penrose binary in the following format: 
+"...Installing executable(s) in `X`".
+The binary name is `penrose` and it is located in path `X`.
+* [First time] Using Alloy requires running Penrose from `src`, so I recommend aliasing the command `runpenrose` to the location `X/penrose` of the binary. 
 * In a separate tab, start a server within `src/`: `python -m SimpleHTTPServer`
 * Within `src/`, start the Penrose runtime, providing a pair of Substance/Style programs: `runpenrose snap sub/surjection.sub sty/surjection.sty `
 * View the visualization with interactive optimization: in your browser, navigate to http://localhost:8000/client.html
