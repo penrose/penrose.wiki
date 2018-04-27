@@ -67,7 +67,7 @@ In general, we want to build up Style libraries that work for domains and are no
 
 ### In progress
 
-* Computed surjection: `runpenrose snap sub/surjection_computed.sub sty/surjection_computed.sty`
+* Upcoming linear algebra diagrams
 
 ### Currently not working
 
