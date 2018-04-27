@@ -53,6 +53,12 @@ Here are the main example program pairs that should work together: (written in t
 
 <p align="center"> <img src="assets/Examples-a3a2e.png" width=300px> </p>
 
+* Computed surjection: `runpenrose snap sub/surjection_computed.sub sty/surjection_computed.sty`
+
+<p align="center"> <img src="assets/surjection.png" width=300px> </p>
+
+NOTE: This example only works when all the Arrow parameter annotations are set to `Fix`, due to not yet having a [computational graph](https://github.com/penrose/penrose/issues/65). Specifically, the axes' positions need to be fixed during the optimization so the other parameters can be optimized with respect to the right thing, and the final computed parameters can be computed with respect to the right thing.
+
 ### Libraries
 
 In general, we want to build up Style libraries that work for domains and are not tied to particular Substance programs. So far we have two examples for set theory.
