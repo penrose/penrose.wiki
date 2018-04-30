@@ -2,6 +2,13 @@
 
 In the top-level directory (referred to as TOP), run either `stack test` or `sudo cabal test`. 
 
+You can also run the test suite partially by providing a string pattern to the test suite's executable (if you use `sudo cabal test`, the executable is located at `TOP/dist/build/penrose-testsuite/penrose-testsuite`. For example,
+
+```
+$ dist/build/penrose-testsuite/penrose-testsuite -p "Style"
+```
+will run all test groups with string identifiers that contain the pattern "Style". You can also use awk expressions, too.
+
 Issue tracker: [#8](https://github.com/penrose/penrose/issues/8)
 
 ### Test structure
@@ -12,7 +19,7 @@ Tests are located in `TOP/test`. `TestSuite` contains the tests for the system. 
 
 So we can test main-esque functions by importing main-esque modules for the testing libraries (which have their own Main module), the Penrose `Main` module has been split into `Main` and `ShadowMain`. Testable main-esque logic should go in `ShadowMain`.
 
-Directory and dependency structure are tracked in `penrose.cabal`, which `stack` depends on to find the right modules.
+Directory and dependency structure are tracked in `penrose.cabal`, which `stack` depends on to find the right modules (Note that the test suite has a separate set of dependency structure from the main system. Please make sure you update `build-depends` of the test suite if you want to include a new package in the tests).
 
 Code coverage doesn't yet work with our system (`stack test --coverage`).
 

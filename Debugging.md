@@ -9,6 +9,7 @@
  (use `tr` or the appropriate variant so we can turn off debug output easily).
 * Use `error` to stop the code when an assertion is violated (e.g. a NaN appears as an argument to an objective function).
 * ghci should be able to load Penrose if you run `stack ghci` in `TOP`. You can [step through code in the ghci debugger](https://github.com/penrose/penrose/commit/c368dcd94c83de80da85265d809e8e846a85e93b#comments). 
+* Did you swap or mistype `x` and `y` or a coordinate index?
 
 ### Debugging optimization
 
@@ -28,3 +29,4 @@
 * Check that objects are being packed and unpacked correctly, and that their order in the state has not changed.
 * In the browser, use `console.log` (making sure the console displays all debug output).
 * Try `git bisect` or `git blame` to see how far back the bug goes or when it was introduced.
+* Did you forget a `break` statement in Javascript?
