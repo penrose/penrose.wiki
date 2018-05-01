@@ -303,16 +303,16 @@ A full collection of examples is on the [wiki page](https://github.com/penrose/p
     <img src="assets/style-compiler-doc-d9dee.png" width=400px>
 </center>
 
-- Run the example: `./Main snap sub/twosets-subset.sub sty/arrow.sty`
+- Run the example: `./runpenrose snap sub/twosets-subset.sub sty/arrow.sty`
 - The relevant part is here:
 ```
 Set x {
     shape = Circle { }
-    objective outside(x.label, x)
+    objective outside(x.shape.label, x.shape)
     arr = Arrow {
-        start = x.label
+        start = x.shape.label
         end   = x
-        label = None
+        text = None
     }
 }
 ```
