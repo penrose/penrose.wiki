@@ -59,7 +59,7 @@ Here are the main example program pairs that should work together: (written in t
 
 * Computed bijection: `runpenrose snap sub/bijection_computed.sub sty/bijection_computed.sty`
 
-<p align="center"> </p>
+<p align="center"> <img width="300px" alt="image" src="https://user-images.githubusercontent.com/19957447/39818332-a27401b4-536e-11e8-935a-2fe419bcc33a.png"> </p>
 
 * Computed injection: `runpenrose snap sub/injection_computed.sub sty/injection_computed.sty`
 
