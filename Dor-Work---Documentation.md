@@ -1,5 +1,4 @@
-# Dor Work - Documentation
-This document describe my work progress through my working on Penrose thorough summer 2018.
+This document covers my work progress through my working on Penrose thorough summer 2018.
 
 ### What I did so far?
 * Wrote a visual spec for the linear algebra domain
