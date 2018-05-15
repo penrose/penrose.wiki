@@ -17,9 +17,10 @@ I wrote a new substance parser which parse the substance core language grammar.
 
 |Program        | Old Substance  | New Substance |
 | ------------- | -------------  | ------------- |
-|`./runpenrose snap sub/tree.sub sty/venn.sty`               | <img src="assets/Examples-098cd.png" width=300px>   | <img width="300px" alt="image" src="https://user-images.githubusercontent.com/19957447/40058509-56012b3a-581f-11e8-98da-1a0eda088c8d.png">
- |
-|               | Content Cell   | Content Cell  |
+|`./runpenrose snap sub/tree.sub sty/venn.sty`               | <img src="assets/Examples-098cd.png" width=300px>   | <img width=300px alt="image" src="https://user-images.githubusercontent.com/19957447/40058509-56012b3a-581f-11e8-98da-1a0eda088c8d.png">|
+| `./runpenrose snap sub/tree.sub sty/tree.sty` | <img src="assets/Examples-ef85b.png" width=300px>
+| <img width="141" alt="image" src="https://user-images.githubusercontent.com/19957447/40058630-bad5e7e4-581f-11e8-99ab-c8bcf4e37fe1.png">
+  |
 
 
 **Known issues & important points:**
