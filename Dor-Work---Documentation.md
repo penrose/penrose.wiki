@@ -17,7 +17,7 @@ I wrote a new substance parser which parse the substance core language grammar.
 
 |Program        | Old Substance  | New Substance |
 | ------------- | -------------  | ------------- |
-|`./runpenrose snap sub/tree.sub sty/venn.sty`               | <img src="assets/Examples-098cd.png" width=300px>   | Content Cell  |
+|`./runpenrose snap sub/tree.sub sty/venn.sty`               | <img src="assets/Examples-098cd.png" width=300px>   |  |
 |               | Content Cell   | Content Cell  |
 
 
