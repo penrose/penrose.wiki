@@ -15,6 +15,10 @@ I wrote a new substance parser which parse the substance core language grammar.
 
 **Parity Check:**
 
+|Program        | Old Substance  | New Substance |
+| ------------- | -------------  | ------------- |
+|`./runpenrose snap sub/tree.sub sty/venn.sty`               | <img src="assets/Examples-098cd.png" width=300px>   | Content Cell  |
+|               | Content Cell   | Content Cell  |
 
 
 **Known issues & important points:**
