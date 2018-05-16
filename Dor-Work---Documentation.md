@@ -64,9 +64,7 @@ Set V
 Subset(V,A)
 ```
 
-3. Currently, the system **does not handle operation** we support only constructors and predicates (All of our examples does not have operations)
-
-4. The new grammar does not support substance definitions and FOL operations, so we don't support programs like this:
+3. The new grammar does not support substance definitions and FOL operations, so we don't support programs like this:
 ```f: A -> B
 Set A 
 Set B
@@ -74,5 +72,3 @@ Definition Surjection(Map f, Set X, Set Y):
     forall y : Y | exists x : X | f(x) = y
 Surjection(f, A, B)
 ```
-
-5. There is still problem with the last example which I couldn't figure out yet
