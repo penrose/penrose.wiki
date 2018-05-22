@@ -6,6 +6,8 @@ This document covers my work progress through my working on Penrose thorough sum
 * Wrote DSLL program for describing the set theory domain (book...)
 * Wrote a DSLL parser
 * Wrote a new substance Parser and integrated it to the system
+* Wrote a DSLL typechecker
+
 
 ### The DSLL Parser
 The DSLL parser currently parse a DSLL program which describe a specific domain and translate it to an AST representation with strings. Currently, the DSLL parser is not integrated to the system and in order to run it you should simply run: <br/> `ghc Dsll.hs; ./Dsll inputDsll outputFile`
