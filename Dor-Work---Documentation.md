@@ -7,10 +7,13 @@ This document covers my work progress through my working on Penrose thorough sum
 * Wrote a DSLL parser
 * Wrote a new substance Parser and integrated it to the system
 * Wrote a DSLL typechecker
+* Wrote a Substance typechecker
 
 
-### The DSLL Parser
-The DSLL parser currently parse a DSLL program which describe a specific domain and translate it to an AST representation with strings. Currently, the DSLL parser is not integrated to the system and in order to run it you should simply run: <br/> `ghc Dsll.hs; ./Dsll inputDsll outputFile`
+### The DSLL Parser and Type Checking
+The DSLL parser currently parse a DSLL program which describe a specific domain and translate it to an AST. Then, semantic checks according to the rules in the design paper are preformed. The DSLL parser is now integrated as part of the system and you can't run it without a given DSLL for the desired domain.
+
+### 
 
 
 ### The new Substance Parser - Parity Check
@@ -32,8 +35,7 @@ Running the system with the new parser is exactly the same as it was before
 
 
 **Known issues & important points:**
-1. Currently, I don'y preform any semantic checking for the programs and as a result, It parse any program that is legal by its grammar.
-2. We do not have any syntactic sugars and the syntax is a little bit different from the old syntax, for example, `continuousmap.sub` syntax was:
+1. We do not have any syntactic sugars and the syntax is a little bit different from the old syntax, for example, `continuousmap.sub` syntax was:
 ```
 Set A
 Set B
@@ -66,7 +68,7 @@ Set V
 Subset(V,A)
 ```
 
-3. The new grammar does not support substance definitions and FOL operations, so we don't support programs like this:
+2. The new grammar does not support substance definitions and FOL operations, so we don't support programs like this:
 ```f: A -> B
 Set A 
 Set B
