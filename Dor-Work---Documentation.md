@@ -15,6 +15,7 @@ The DSLL parser currently parse a DSLL program which describe a specific domain 
 
 ### The Substance Parser and Type Checking
 The Substance parser parse any Substance Program which follow the Substance new grammar. Then, it uses the environment which is passed from the DSLL type checking (which contains all the declarations of types, operations and predicates of the specific domain) and preforms a type checking using that environment.
+Note that parts of the Substance and DSLL AST, grammar and type checking are intact common and you can find those parts in Env.hs together with the environment definition which is both for the DSLL and Substance type checking
 
 ### Running the System
 In order to run the system now you should specify 3 parameters, for example:
@@ -25,6 +26,11 @@ which are:
 3. The DSLL program for the particular domain
 
 This instructions refers to the `Dor-DSLL` branch which has not merged to the master yet
+
+### Near Future TODOs:
+1. Add line numbers to the type checker errors.
+2. Implement the linear algebra domain
+
 
 ### The new Substance Parser - Parity Check
 I wrote a new substance parser which parse the substance core language grammar.
