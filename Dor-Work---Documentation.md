@@ -25,7 +25,7 @@ which are:
 2. The Style program
 3. The DSLL program for the particular domain
 
-This instructions refers to the `Dor-DSLL` branch which has not merged to the master yet
+These instructions refer to the `Dor-DSLL` branch which has not merged to the master yet
 
 ### Near Future TODOs:
 1. Add line numbers to the type checker errors.
