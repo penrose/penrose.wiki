@@ -4,14 +4,17 @@ This document covers my work progress through my working on Penrose thorough sum
 * Wrote a visual spec for the linear algebra domain
 * Added new shapes and visualisation options to the system (Issues 63, 64, 66)
 * Wrote DSLL program for describing the set theory domain (book...)
-* Wrote a DSLL parser
-* Wrote a new substance Parser and integrated it to the system
-* Wrote a DSLL typechecker
-* Wrote a Substance typechecker
+* Implemented a DSLL parser
+* Implemented a new substance Parser and integrated it to the system
+* Implemented a DSLL typechecker
+* Implemented a Substance typechecker
 
 
 ### The DSLL Parser and Type Checking
 The DSLL parser currently parse a DSLL program which describe a specific domain and translate it to an AST. Then, semantic checks according to the rules in the design paper are preformed. The DSLL parser is now integrated as part of the system and you can't run it without a given DSLL for the desired domain.
+
+### The Substance Parser and Type Checking
+The Substance parser parse any Substance Program which follow the Substance new grammar. Then, it uses the environment which is passed from the DSLL type checking (which contains all the declarations of types, operations and predicates of the specific domain) and preforms a type checking using that environment.
 
 ### Running the System
 In order to run the system now you should specify 3 parameters, for example:
