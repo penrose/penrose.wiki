@@ -14,8 +14,8 @@ This document covers my work progress through my working on Penrose thorough sum
 The DSLL parser currently parse a DSLL program which describe a specific domain and translate it to an AST. Then, semantic checks according to the rules in the design paper are preformed. The DSLL parser is now integrated as part of the system and you can't run it without a given DSLL for the desired domain.
 
 ### The Substance Parser and Type Checking
-The Substance parser parse any Substance Program which follow the Substance new grammar. Then, it uses the environment which is passed from the DSLL type checking (which contains all the declarations of types, operations and predicates of the specific domain) and preforms a type checking using that environment.
-Note that parts of the Substance and DSLL AST, grammar and type checking are intact common and you can find those parts in Env.hs together with the environment definition which is both for the DSLL and Substance type checking
+The Substance parser parse any Substance Program which follow the Substance new grammar. Then, it uses the environment which is passed from the DSLL type checking (which contains all the declarations of types, operations and predicates of the specific domain) and preforms a type checking using that environment. <br/>
+Note that parts of the Substance and DSLL AST, grammar and type checking are intact common and you can find those parts in `Env.hs` together with the environment definition which is both for the DSLL and Substance type checking
 
 ### Running the System
 In order to run the system now you should specify 3 parameters, for example:
