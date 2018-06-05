@@ -8,6 +8,7 @@ This document covers my work progress through my working on Penrose through summ
 * Implemented a new substance Parser and integrated it to the system
 * Implemented a DSLL typechecker
 * Implemented a Substance typechecker
+* Currently, Implement the linear algebra domain
 
 
 ### The DSLL Parser and Type Checking
@@ -47,8 +48,8 @@ Running the system with the new parser is exactly the same as it was before
 | `./runpenrose snap sub/cart-test.sub sty/cart-test-pt.sty dsll/setTheory.dsl` | <img src="assets/Examples-8b931.png" width=300px>|<img width=300px alt="image" src="https://user-images.githubusercontent.com/19957447/40121754-4e5d423e-58f0-11e8-874a-894bb6ac9161.png">|
 | `./runpenrose snap sub/cart-test-pt.sub sty/cart-test-pt.sty dsll/setTheory.dsl` | <img src="https://i.imgur.com/X9CvAod.png" width=250px>|<img width= 250px alt="image" src="https://user-images.githubusercontent.com/19957447/40121982-ccce590a-58f0-11e8-8145-3c74eb363ab1.png">|
 
-
-
+**The Linear Algebra Domain**
+After working implementing the DSLL and Substance parsers and type checkers and integrating them into the system I started to implement the linear algebra domain as a new domain for penrose.
 
 **Known issues & important points:**
 1. We do not have any syntactic sugars and the syntax is a little bit different from the old syntax, for example, `continuousmap.sub` syntax was:
