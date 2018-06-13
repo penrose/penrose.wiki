@@ -1,5 +1,5 @@
 ## Documenting Penrose using Haddock
-Penrose uses [haddock](https://www.haskell.org/haddock/doc/html/index.html) to automatically generate documentation. We follow Haddock's specific markup language when documenting our code.
+Penrose uses [haddock](https://www.haskell.org/haddock/doc/html/index.html) to automatically generate documentation. We follow Haddock's specific [markup language](https://www.haskell.org/haddock/doc/html/ch03s08.html#idm140354810796304) when documenting our code.
 
 ## Generating HTML Documentation Site
 - If you use `cabal`: 
