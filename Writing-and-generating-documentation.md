@@ -8,7 +8,7 @@ cabal haddock --hyperlink-source --executables
               --html-location='http://hackage.haskell.org/package/penrose/docs'  
               --haddock-options=--no-print-missing-docs
 ```
-  - If you use `stack`: Note that you have to make sure `src` is clean and in sync with `upstream` because it will parse all `.hs` files in `src` even if they are untracked
+  - If you use `stack`: Note that you have to make sure `src` is clean and in sync with `upstream` because it will parse all `.hs` files in `src` even if they are untracked. You can run the following command or execute [`script/mkdoc.sh`](https://github.com/penrose/penrose/blob/master/scripts/mkdoc.sh)
 ```shell
 stack exec -- haddock --html src/*.hs  --hyperlinked-source --odir=dist/docs
 ```
