@@ -17,3 +17,4 @@ To speak the Penrose tongue, you have to know some of the most commonly used ter
 * __Computation__
 * __Optimization__
 * __Snap Front-end__
+* Renderer
