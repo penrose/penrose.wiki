@@ -14,5 +14,6 @@ To speak the Penrose tongue, you have to know some of the most commonly used ter
 * __Style Specification "Sty Spec"__: A collection of Style shapes, their properties, and some extra information of the Substance object they are mapped to.
 * __Style Dictionary__: The output of parsing and analyzing both Substance and Style programs is a dictionary structure, mapping from Substance IDs to "Sty Specs". 
 * __Compile-time__: During the compilation process of Substance and/or Style.
-* __Optimizer__
+* __Computation__
+* __Optimization__
 * __Snap Front-end__
