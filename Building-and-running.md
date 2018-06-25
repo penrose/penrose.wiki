@@ -9,7 +9,7 @@ The binary name is `penrose` and it is located in path `X`.
 * [First time] Using Alloy requires running Penrose from `src`, so I recommend aliasing the command `runpenrose` to the location `X/penrose` of the binary. 
 * In a separate tab, start a server within `src/`: `python -m SimpleHTTPServer`
 * Within `src/`, start the Penrose runtime, providing a pair of Substance/Style programs: `runpenrose snap sub/surjection.sub sty/surjection.sty `
-* View the visualization with interactive optimization: in your browser, navigate to http://localhost:8000/client.html
+* View the visualization with interactive optimization: in your browser, navigate to http://localhost:8000/front-end/client.html
 * In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.
 * Terminate the servers with `Ctrl-C` when finished.
 
