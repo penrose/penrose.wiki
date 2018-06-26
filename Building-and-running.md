@@ -12,5 +12,6 @@ The binary name is `penrose` and it is located in path `X`.
 * View the visualization with interactive optimization: in your browser, navigate to http://localhost:8000/front-end/client.html
 * In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.
 * Terminate the servers with `Ctrl-C` when finished.
+* Note: __Chrome is recommended as the front-end browser__
 
 If you install libraries or change the project structure, you may need to update `penrose.cabal`.
