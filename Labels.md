@@ -1,5 +1,6 @@
 # The Label DSL
 Related issues: #59 
+
 This page describes a labeling language, so Substance variables can be named in ASCII and given TeX labels, e.g.
 ```
 Set A, B
@@ -44,6 +45,7 @@ Set A {
 ```
 * The string in `string` property of Text GPI get rendered in TeX's math environment. If normal text is needed, please use `\textrm` to escape from the math environment. For instance, `Label a $\textrm{hello world }\Delta$ is rendered to:
 
+![](https://user-images.githubusercontent.com/11740102/42915181-4f61a5ae-8acc-11e8-894a-aae3ffa6b9ed.png)
 * Label statements can be interleaved with other Substance statements
 
 ## Implementation strategy and design decisions
