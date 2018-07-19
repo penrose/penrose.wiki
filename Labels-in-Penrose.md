@@ -1,4 +1,3 @@
-# The Label DSL
 Related issues: #59 
 
 This page describes a labeling language, so Substance variables can be named in ASCII and given TeX labels, e.g.
