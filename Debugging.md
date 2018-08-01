@@ -22,6 +22,18 @@
 * Check if the line search is converging (or at least terminating).
 * Check if the optimization is converging (or at least terminating), e.g. check that the norm of the gradient is decreasing.
 
+### Debugging laziness
+
+* `seq :: a -> b -> b` enforces evaluation of the first argument while ignoring the value of it, which is useful for debugging. For instance, `y` is evaluated but _not_ used in the following code snippet
+```haskell
+f x = let y = last [1..10000000000] in y `seq` x
+
+main :: IO ()
+main = do
+    let z = f 10
+    print z
+```
+
 ### Other tips
 
 * Make sure the Substance and Style programs were parsed correctly.
