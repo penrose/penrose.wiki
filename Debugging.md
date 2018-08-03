@@ -8,7 +8,17 @@
 * Print intermediate values with [Debug.Trace](https://hackage.haskell.org/package/base-4.9.0.0/docs/Debug-Trace.html)
  (use `tr` or the appropriate variant so we can turn off debug output easily).
 * Use `error` to stop the code when an assertion is violated (e.g. a NaN appears as an argument to an objective function).
-* ghci should be able to load Penrose if you run `stack ghci` in `TOP`. You can [step through code in the ghci debugger](https://github.com/penrose/penrose/commit/c368dcd94c83de80da85265d809e8e846a85e93b#comments). 
+* ghci should be able to load Penrose if you run `stack ghci` in `TOP`. You can [step through code in the ghci debugger](https://github.com/penrose/penrose/commit/c368dcd94c83de80da85265d809e8e846a85e93b#comments). For example,
+```
+stack ghci -- load project
+:set args snap src/sub/twosets.sub src/sty/venn_comp.sty -- set input arguments
+:set stop :list -- display code at breakpoints
+:break timeAndGrad -- set breakpoint
+Main.main -- need to wait a bit, then open in browser as usual
+:step -- repeat until state is in scope
+let gradf = appGrad f
+gradf state -- see the NaNs
+```
 * Did you swap or mistype `x` and `y` or a coordinate index?
 
 ### Debugging optimization
