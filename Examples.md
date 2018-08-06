@@ -1,5 +1,26 @@
 Here are the main example program pairs that should work together: (written in this format so they can be copied as arguments)
 
+## Simpler examples
+
+* One subset relationship: `runpenrose snap sub/twosets.sub sty/venn_comp.sty`
+
+<p align="center"> <img src="assets/Examples-1b4a5.png" width=300px> </p>
+
+* Two points, one with computed location: `runpenrose snap sub/twopoints.sub sty/twopoints.sty`
+
+<p align="center"> <img src="https://i.imgur.com/QVyBbUm.png" width=200px> </p>
+
+* Point in set relationship: `runpenrose snap sub/venn_comp_pt.sub sty/venn_comp_simple.sty`
+
+<p align="center"> <img src="assets/Examples-2c469.png" width=250px> </p>
+
+* Surjection in abstract style: `runpenrose snap sub/surjection.sub sty/surjection-abstract.sty`
+    - NOTE: Due to optimization parameters, this example might converge prematurely. Drag the geometries around with `Autostep` on to break out of local minima and get better results.
+
+<p align="center"> <img src="assets/Examples-f2376.png" width=300px> </p>
+
+## More complex examples
+
 * Subset relationships in Venn diagram style: `runpenrose snap sub/tree.sub sty/venn.sty`
 
 <p align="center"> <img src="assets/Examples-098cd.png" width=300px> </p>
@@ -8,22 +29,9 @@ Here are the main example program pairs that should work together: (written in t
 
 <p align="center"> <img src="assets/Examples-ef85b.png" width=300px> </p>
 
-* One subset relationship: `runpenrose snap sub/twosets.sub sty/venn_comp.sty`
-
-<p align="center"> <img src="assets/Examples-1b4a5.png" width=300px> </p>
-
 * Continuous map in set theory style: `runpenrose snap sub/continuousmap.sub sty/continuousmap.sty`
 
 <p align="center"> <img src="assets/Examples-266ff.png" width=600px> </p>
-
-* Two points, one with computed location: `runpenrose snap sub/twopoints.sub sty/twopoints.sty`
-
-<p align="center"> <img src="https://i.imgur.com/QVyBbUm.png" width=200px> </p>
-
-* Surjection in abstract style: `runpenrose snap sub/surjection.sub sty/surjection-abstract.sty`
-    - NOTE: Due to optimization parameters, this example might converge prematurely. Drag the geometries around with `Autostep` on to break out of local minima and get better results.
-
-<p align="center"> <img src="assets/Examples-f2376.png" width=300px> </p>
 
 * Surjection in Cartesian style: `runpenrose snap sub/cart-test.sub sty/cart-test-pt.sty`
 
@@ -32,10 +40,6 @@ Here are the main example program pairs that should work together: (written in t
 * Surjection in Cartesian style with special point: `runpenrose snap sub/cart-test-pt.sub sty/cart-test-pt.sty`
 
 <p align="center"> <img src="https://i.imgur.com/X9CvAod.png" width=250px> </p>
-
-* Point in set relationship: `runpenrose snap sub/venn_comp_pt.sub sty/venn_comp_simple.sty`
-
-<p align="center"> <img src="assets/Examples-2c469.png" width=250px> </p>
 
 * Computed surjection: `runpenrose snap sub/surjection_computed.sub sty/surjection_computed.sty`
 
