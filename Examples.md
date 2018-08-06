@@ -23,7 +23,7 @@ Here are the main example program pairs that should work together: (written in t
 
 * Subset relationships in Venn diagram style: `runpenrose sub/tree.sub sty/venn.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/subsets-venn-port.png" width=300px> </p>
+<p align="center"> <img src="assets/subset-venn-port.png" width=300px> </p>
 
 * Subset relationships in tree diagram style: `runpenrose sub/tree.sub sty/tree.sty dsll/setTheory.dsl`
 
