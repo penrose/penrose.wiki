@@ -12,10 +12,6 @@ Here are the main example program pairs that should work together: (written in t
 
 <p align="center"> <img src="assets/Examples-1b4a5.png" width=300px> </p>
 
-* Bijection in set theory style: `runpenrose snap sub/bijection.sub sty/bijection.sty`
-
-<p align="center"> <img src="assets/Examples-1d778.png" width=300px> </p>
-
 * Continuous map in set theory style: `runpenrose snap sub/continuousmap.sub sty/continuousmap.sty`
 
 <p align="center"> <img src="assets/Examples-266ff.png" width=600px> </p>
@@ -23,14 +19,6 @@ Here are the main example program pairs that should work together: (written in t
 * Two points, one with computed location: `runpenrose snap sub/twopoints.sub sty/twopoints.sty`
 
 <p align="center"> <img src="https://i.imgur.com/QVyBbUm.png" width=200px> </p>
-
-* Function composition in set theory style: `runpenrose snap sub/composition.sub sty/composition.sty` (slow to optimize)
-
-<p align="center"> <img src="assets/Examples-88e38.png" width=500px> </p>
-
-* Surjection in set theory style: `runpenrose snap sub/surjection.sub sty/surjection.sty`
-
-<p align="center"> <img src="assets/Examples-7d0a3.png" width=300px> </p>
 
 * Surjection in abstract style: `runpenrose snap sub/surjection.sub sty/surjection-abstract.sty`
     - NOTE: Due to optimization parameters, this example might converge prematurely. Drag the geometries around with `Autostep` on to break out of local minima and get better results.
@@ -49,10 +37,6 @@ Here are the main example program pairs that should work together: (written in t
 
 <p align="center"> <img src="assets/Examples-2c469.png" width=250px> </p>
 
-* Injection in set theory style: `runpenrose snap sub/injection.sub sty/injection.sty`
-
-<p align="center"> <img src="assets/Examples-a3a2e.png" width=300px> </p>
-
 * Computed surjection: `runpenrose snap sub/surjection_computed.sub sty/surjection_computed.sty`
 
 <p align="center"> <img src="assets/surjection.png" width=300px> </p>
@@ -66,7 +50,7 @@ Here are the main example program pairs that should work together: (written in t
 <p align="center"> <img width="300px" alt="image" src="https://user-images.githubusercontent.com/19957447/39818434-e6666736-536e-11e8-982b-01d85835efef.png">
 </p>
 
-NOTE: This example only works when all the Arrow parameter annotations are set to `Fix`, due to not yet having a [computational graph](https://github.com/penrose/penrose/issues/65). Specifically, the axes' positions need to be fixed during the optimization so the other parameters can be optimized with respect to the right thing, and the final computed parameters can be computed with respect to the right thing.
+~NOTE: This example only works when all the Arrow parameter annotations are set to `Fix`, due to not yet having a [computational graph](https://github.com/penrose/penrose/issues/65). Specifically, the axes' positions need to be fixed during the optimization so the other parameters can be optimized with respect to the right thing, and the final computed parameters can be computed with respect to the right thing.~
 
 ### Libraries
 
@@ -81,3 +65,23 @@ In general, we want to build up Style libraries that work for domains and are no
 ### Currently not working
 
 * None!
+
+### Deprecated
+
+Pending a port using Alloy:
+
+* Bijection in set theory style: `runpenrose snap sub/bijection.sub sty/bijection.sty`
+
+<p align="center"> <img src="assets/Examples-1d778.png" width=300px> </p>
+
+* Function composition in set theory style: `runpenrose snap sub/composition.sub sty/composition.sty` (slow to optimize)
+
+<p align="center"> <img src="assets/Examples-88e38.png" width=500px> </p>
+
+* Surjection in set theory style: `runpenrose snap sub/surjection.sub sty/surjection.sty`
+
+<p align="center"> <img src="assets/Examples-7d0a3.png" width=300px> </p>
+
+* Injection in set theory style: `runpenrose snap sub/injection.sub sty/injection.sty`
+
+<p align="center"> <img src="assets/Examples-a3a2e.png" width=300px> </p>
