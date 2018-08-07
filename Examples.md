@@ -14,11 +14,6 @@ Here are the main example program pairs that should work together: (written in t
 
 <p align="center"> <img src="assets/Examples-2c469.png" width=250px> </p>
 
-* Surjection in abstract style: `runpenrose sub/surjection.sub sty/surjection-abstract.sty dsll/setTheory.dsl`
-    - NOTE: Due to optimization parameters, this example might converge prematurely. Drag the geometries around with `Autostep` on to break out of local minima and get better results.
-
-<p align="center"> <img src="assets/Examples-f2376.png" width=300px> </p>
-
 ## More complex examples
 
 * Subset relationships in Venn diagram style: `runpenrose sub/tree.sub sty/venn.sty dsll/setTheory.dsl`
@@ -73,6 +68,11 @@ In general, we want to build up Style libraries that work for domains and are no
 ### Deprecated
 
 Pending a port using Alloy:
+
+* Surjection in abstract style: `runpenrose sub/surjection.sub sty/surjection-abstract.sty dsll/setTheory.dsl`
+    - NOTE: Due to optimization parameters, this example might converge prematurely. Drag the geometries around with `Autostep` on to break out of local minima and get better results.
+
+<p align="center"> <img src="assets/Examples-f2376.png" width=300px> </p>
 
 * Bijection in set theory style: `runpenrose sub/bijection.sub sty/bijection.sty dsll/setTheory.dsl`
 
