@@ -49,8 +49,6 @@ Here are the main example program pairs that should work together: (written in t
 <p align="center"> <img width="300px" alt="image" src="https://user-images.githubusercontent.com/19957447/39818434-e6666736-536e-11e8-982b-01d85835efef.png">
 </p>
 
-~NOTE: This example only works when all the Arrow parameter annotations are set to `Fix`, due to not yet having a [computational graph](https://github.com/penrose/penrose/issues/65). Specifically, the axes' positions need to be fixed during the optimization so the other parameters can be optimized with respect to the right thing, and the final computed parameters can be computed with respect to the right thing.~
-
 ### Libraries
 
 In general, we want to build up Style libraries that work for domains and are not tied to particular Substance programs. So far we have two examples for set theory.
