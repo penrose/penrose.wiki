@@ -36,18 +36,9 @@ Here are the main example program pairs that should work together: (written in t
 
 <p align="center"> <img src="https://i.imgur.com/X9CvAod.png" width=250px> </p>
 
-* Computed surjection: `runpenrose sub/surjection_computed.sub sty/surjection_computed.sty dsll/setTheory.dsl`
+* Computed surjection (using `Map` type only): `runpenrose sub/surjection_computed.sub sty/surjection_computed.sty dsll/setTheory.dsl`
 
 <p align="center"> <img src="assets/surjection.png" width=300px> </p>
-
-* Computed bijection: `runpenrose sub/bijection_computed.sub sty/bijection_computed.sty dsll/setTheory.dsl`
-
-<p align="center"> <img width="300px" alt="image" src="https://user-images.githubusercontent.com/19957447/39818332-a27401b4-536e-11e8-935a-2fe419bcc33a.png"> </p>
-
-* Computed injection: `runpenrose sub/injection_computed.sub sty/injection_computed.sty dsll/setTheory.dsl`
-
-<p align="center"> <img width="300px" alt="image" src="https://user-images.githubusercontent.com/19957447/39818434-e6666736-536e-11e8-982b-01d85835efef.png">
-</p>
 
 ### Libraries
 
@@ -87,3 +78,14 @@ Pending a port using Alloy:
 * Injection in set theory style: `runpenrose sub/injection.sub sty/injection.sty dsll/setTheory.dsl`
 
 <p align="center"> <img src="assets/Examples-a3a2e.png" width=300px> </p>
+
+Pending the addition of `Surjection(f)`, `Bijection(f)`, `Injection(f)` predicates:
+
+* Computed bijection: `runpenrose sub/bijection_computed.sub sty/bijection_computed.sty dsll/setTheory.dsl`
+
+<p align="center"> <img width="300px" alt="image" src="https://user-images.githubusercontent.com/19957447/39818332-a27401b4-536e-11e8-935a-2fe419bcc33a.png"> </p>
+
+* Computed injection: `runpenrose sub/injection_computed.sub sty/injection_computed.sty dsll/setTheory.dsl`
+
+<p align="center"> <img width="300px" alt="image" src="https://user-images.githubusercontent.com/19957447/39818434-e6666736-536e-11e8-982b-01d85835efef.png">
+</p>
