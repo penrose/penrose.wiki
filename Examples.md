@@ -4,21 +4,21 @@ Here are the main example program pairs that should work together: (written in t
 
 * One subset relationship: `runpenrose sub/twosets.sub sty/venn_comp.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/one-subset.png" width=300px> </p>
+<p align="center"> <img src="assets/one-subset.png" width=200px> </p>
 
 * Two points, one with computed location: `runpenrose sub/twopoints.sub sty/twopoints.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/two-pts-set.png" width=300px> </p>
+<p align="center"> <img src="assets/two-pts-set.png" width=200px> </p>
 
 * Point in set relationship: `runpenrose sub/venn_comp_pt.sub sty/venn_comp_simple.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/pt-in-set.png" width=300px> </p>
+<p align="center"> <img src="assets/pt-in-set.png" width=200px> </p>
 
 ## More complex examples
 
 * Subset relationships in Venn diagram style: `runpenrose sub/tree.sub sty/venn.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/subset-venn-port.png" width=300px> </p>
+<p align="center"> <img src="assets/subset-venn-port.png" width=200px> </p>
 
 * Subset relationships in tree diagram style: `runpenrose sub/tree.sub sty/tree.sty dsll/setTheory.dsl`
 
@@ -46,7 +46,7 @@ After dragging the left box to the left three times, a better diagram results: (
 
 * Nicer computed surjection (using `Map` type only): `runpenrose sub/surjection_computed.sub sty/surjection_computed.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/surjection-nice.png" width=600px> </p>
+<p align="center"> <img src="assets/surjection-nice.png" width=400px> </p>
 
 ### Libraries
 
