@@ -4,15 +4,15 @@ Here are the main example program pairs that should work together: (written in t
 
 * One subset relationship: `runpenrose sub/twosets.sub sty/venn_comp.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/Examples-1b4a5.png" width=300px> </p>
+<p align="center"> <img src="assets/one-subset.png" width=300px> </p>
 
 * Two points, one with computed location: `runpenrose sub/twopoints.sub sty/twopoints.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="https://i.imgur.com/QVyBbUm.png" width=200px> </p>
+<p align="center"> <img src="assets/two-pts-set.png" width=200px> </p>
 
 * Point in set relationship: `runpenrose sub/venn_comp_pt.sub sty/venn_comp_simple.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/Examples-2c469.png" width=250px> </p>
+<p align="center"> <img src="assets/pt-in-set.png" width=250px> </p>
 
 ## More complex examples
 
@@ -22,23 +22,31 @@ Here are the main example program pairs that should work together: (written in t
 
 * Subset relationships in tree diagram style: `runpenrose sub/tree.sub sty/tree.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/Examples-ef85b.png" width=300px> </p>
+NOTE: labels overlap because of a missing Style compiler feature for creating the right objective. To be fixed.
+
+<p align="center"> <img src="assets/tree.png" width=300px> </p>
 
 * Continuous map in set theory style: `runpenrose sub/continuousmap.sub sty/continuousmap.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/Examples-266ff.png" width=600px> </p>
+NOTE: the first sample converges to a not-great local minimum:
+
+<p align="center"> <img src="assets/continuous-map-no-drag.png" width=600px> </p>
+
+After dragging the left box to the left three times, a better diagram results: (but seems to have problems converging)
+
+<p align="center"> <img src="assets/continuous-map-dragged.png" width=600px> </p>
 
 * Surjection in Cartesian style: `runpenrose sub/cart-test.sub sty/cart-test-pt.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/Examples-8b931.png" width=300px> </p>
+<p align="center"> <img src="assets/surjection-computed.png" width=300px> </p>
 
 * Surjection in Cartesian style with special point: `runpenrose sub/cart-test-pt.sub sty/cart-test-pt.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="https://i.imgur.com/X9CvAod.png" width=250px> </p>
+<p align="center"> <img src="assets/surjection-computed-point.png" width=250px> </p>
 
-* Computed surjection (using `Map` type only): `runpenrose sub/surjection_computed.sub sty/surjection_computed.sty dsll/setTheory.dsl`
+* Nicer computed surjection (using `Map` type only): `runpenrose sub/surjection_computed.sub sty/surjection_computed.sty dsll/setTheory.dsl`
 
-<p align="center"> <img src="assets/surjection.png" width=300px> </p>
+<p align="center"> <img src="assets/surjection-nice.png" width=300px> </p>
 
 ### Libraries
 
