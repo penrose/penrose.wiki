@@ -16,7 +16,7 @@ Some things to document for each shape:
 
 The system currently supports 13 kinds of shapes: anchor points, circles, ellipses, arrows, braces, curves, lines, rectangles, squares, parallelograms, images, text, and arcs.
 
-## AnchorPoint
+## Anchor point
 
 TODO
 
