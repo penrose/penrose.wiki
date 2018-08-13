@@ -19,6 +19,7 @@ Main.main -- need to wait a bit, then open in browser as usual
 let gradf = appGrad f
 gradf state -- see the NaNs
 ```
+* Atom comes with a graphical Haskell debugger, which shows line numbers/locations inline. It's very useful!
 * Did you swap or mistype `x` and `y` or a coordinate index?
 
 ### Debugging optimization
