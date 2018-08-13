@@ -15,3 +15,5 @@ The binary name is `penrose` and it is located in path `X`.
 * Note: __Chrome is recommended as the front-end browser__
 
 If you install libraries or change the project structure, you may need to update `penrose.cabal`.
+
+NOTE: `stack` will sometimes unregister packages without warning you, resulting in having to rebuild the whole project, which takes 10-20 minutes. To check what `stack` will do beforehand, run `stack build --dry-run` or `stack build --dry-run --profile` (depending on which flags you used for the original build).
