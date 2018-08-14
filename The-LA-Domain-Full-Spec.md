@@ -1,0 +1,24 @@
+Here we demonstrate the full capabilities of the linear algebra domain of Penrose. for that, we implemented the following generic files:
+* `linear-algebra.dsl`
+* `linear-algebra.sty`
+
+### 1. Simple
+`/penrose linear-algebra-domain/twoVectors.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="275" alt="twovectors" src="https://user-images.githubusercontent.com/19957447/44070160-47152806-9f50-11e8-8276-d936d5cddd2b.png">
+
+### 2. Two VectorSpaces
+`/penrose linear-algebra-domain/twoVectorSpaces.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="516" alt="twovectorspaces" src="https://user-images.githubusercontent.com/19957447/44070178-5eca87b6-9f50-11e8-9e03-f0a7bbbe1c30.png">
+
+### 3. Negation
+`/penrose linear-algebra-domain/vectorsNegation.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="266" alt="vectorsnegation" src="https://user-images.githubusercontent.com/19957447/44070203-7e2a4cd6-9f50-11e8-9aad-76d37e2f45d4.png">
+
+### 4. Addition
+`/penrose linear-algebra-domain/vectorsAddition.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="419" alt="vectorsaddition" src="https://user-images.githubusercontent.com/19957447/44070230-a04ce45e-9f50-11e8-9746-57f6e224c4ba.png">
+
