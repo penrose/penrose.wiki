@@ -20,5 +20,11 @@ Here we demonstrate the full capabilities of the linear algebra domain of Penros
 ### 4. Addition
 `/penrose linear-algebra-domain/vectorsAddition.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
 
-<img width="419" alt="vectorsaddition" src="https://user-images.githubusercontent.com/19957447/44070230-a04ce45e-9f50-11e8-9746-57f6e224c4ba.png">
+<img width="527" alt="image" src="https://user-images.githubusercontent.com/19957447/44419588-a721b580-a549-11e8-95e6-265f4be14573.png">
+
+
+### 5. Two VectorSpaces with Addition and Negation
+`/penrose linear-algebra-domain/twoVectorSpaces-2.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="1032" alt="image" src="https://user-images.githubusercontent.com/19957447/44419477-4d20f000-a549-11e8-8494-1966a64ea635.png">
 
