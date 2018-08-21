@@ -28,3 +28,7 @@ Here we demonstrate the full capabilities of the linear algebra domain of Penros
 
 <img width="1032" alt="image" src="https://user-images.githubusercontent.com/19957447/44419477-4d20f000-a549-11e8-8494-1966a64ea635.png">
 
+### 6. Linear Map
+`/penrose linear-algebra-domain/linearMap.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="667" alt="image" src="https://user-images.githubusercontent.com/19957447/44421731-6a58bd00-a54f-11e8-990d-6ca4a4e7d983.png">
