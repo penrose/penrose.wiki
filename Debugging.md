@@ -21,6 +21,8 @@ gradf state -- see the NaNs
 ```
 * Atom comes with a graphical Haskell debugger, which shows line numbers/locations inline. It's very useful!
 * Did you swap or mistype `x` and `y` or a coordinate index?
+* **WARNING: may rebuild all dependencies**: Try compiling with `stack build --profile`, which will give stack traces when errors are thrown
+* Try asking GHC to show type defaults: `stack build --ghc-options -Wtype-defaults`
 
 ### Debugging optimization
 
