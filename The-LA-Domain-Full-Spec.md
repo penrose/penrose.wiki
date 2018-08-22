@@ -33,3 +33,8 @@ Here we demonstrate the full capabilities of the linear algebra domain of Penros
 
 <img width="658" alt="image" src="https://user-images.githubusercontent.com/19957447/44421973-ff5bb600-a54f-11e8-9797-789f9c9f2806.png">
 
+### 7. Norm
+`/penrose linear-algebra-domain/norm.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="338" alt="image" src="https://user-images.githubusercontent.com/19957447/44441037-b0863e80-a598-11e8-9223-822d63c48f08.png">
+
