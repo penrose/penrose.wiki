@@ -34,6 +34,7 @@ gradf state -- see the NaNs
 * Check if objects have disappeared (sizes are set to <= 0) or gone offscreen (coordinates are not on canvas).
 * Check if the line search is converging (or at least terminating).
 * Check if the optimization is converging (or at least terminating), e.g. check that the norm of the gradient is decreasing.
+* If the optimization is returning NaNs or Infinity: go step by step, and check when the NaNs/Infinity are starting to happen, and which inputs are causing it. If the state/energy looks like it's blowing up (e.g. 1e16, 1e23...) then it could be that **you have written a Style program that is unsatisfiable**. For example, you might write a constraint that a point needs to be in a circle, but you've written another computation that sets the point to lie outside the circle. Try removing/loosening constraints and computations until the optimization can converge.
 
 ### Debugging laziness
 
