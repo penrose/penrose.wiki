@@ -43,4 +43,10 @@ Here we demonstrate the full capabilities of the linear algebra domain of Penros
 
 <img width="412" alt="image" src="https://user-images.githubusercontent.com/19957447/44484163-08658980-a61b-11e8-8b8f-3e812a6d4c56.png">
 
+### 8. Scale
+`/penrose linear-algebra-domain/scale.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="292" alt="untitled" src="https://user-images.githubusercontent.com/19957447/44502382-47b5c980-a65f-11e8-9430-b7a038ae64bd.png">
+
+
 
