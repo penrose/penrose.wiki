@@ -48,5 +48,9 @@ Here we demonstrate the full capabilities of the linear algebra domain of Penros
 
 <img width="292" alt="untitled" src="https://user-images.githubusercontent.com/19957447/44502382-47b5c980-a65f-11e8-9430-b7a038ae64bd.png">
 
+### 8. Determinant
+`/penrose linear-algebra-domain/determinants.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+
+<img width="419" alt="image" src="https://user-images.githubusercontent.com/19957447/44531584-2258a800-a6bf-11e8-8231-9f520d4d9d60.png">
 
 
