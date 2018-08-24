@@ -20,7 +20,7 @@ Note that there are **six** arrows: one between each pair of sets. (This is with
 
 <p align="center"> <img src="assets/test-local.png" width=200px> </p>
 
-* Optimized fields and properties: (here the padding and radii are optimized to lie within ranges)
+* Optimized fields and properties: (here the padding and radii are optimized to lie within ranges) `runpenrose sub/threesets.sub sty/test-optimized.sty dsll/setTheory.dsl `
 
 <p align="center"> <img src="assets/optimized-field.png" width=200px> </p>
 
