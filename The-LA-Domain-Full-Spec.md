@@ -53,4 +53,7 @@ Here we demonstrate the full capabilities of the linear algebra domain of Penros
 
 <img width="419" alt="image" src="https://user-images.githubusercontent.com/19957447/44531584-2258a800-a6bf-11e8-8231-9f520d4d9d60.png">
 
+### 11. Advanced Norm & Scalar Addition
+`/penrose linear-algebra-domain/norm-2.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
 
+<img width="417" alt="image" src="https://user-images.githubusercontent.com/19957447/44592936-f9541800-a78f-11e8-8f7b-fbf9f05f7d22.png">
