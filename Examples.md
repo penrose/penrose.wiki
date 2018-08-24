@@ -14,6 +14,12 @@ Here are the main example program pairs that should work together: (written in t
 
 <p align="center"> <img src="assets/pt-in-set.png" width=200px> </p>
 
+* Sets with each pair linked: `runpenrose sub/test_local.sub sty/test_local.sty dsll/setTheory.dsl`
+
+Note that there are **six** arrows (one between each pair of sets). (This is without the "hello" text in the Style program)
+
+<p align="center"> <img src="assets/test_local.png" width=200px> </p>
+
 ## More complex examples
 
 * Subset relationships in Venn diagram style: `runpenrose sub/tree.sub sty/venn.sty dsll/setTheory.dsl`
@@ -22,19 +28,23 @@ Here are the main example program pairs that should work together: (written in t
 
 * Subset relationships in tree diagram style: `runpenrose sub/tree.sub sty/tree.sty dsll/setTheory.dsl`
 
-NOTE: labels overlap because of a missing Style compiler feature for creating the right objective. To be fixed.
+Without the same-y-coordinate objective, we get a radial layout:
 
-<p align="center"> <img src="assets/tree.png" width=200px> </p>
+<p align="center"> <img src="assets/tree-radial.png" width=200px> </p>
+
+With the same-y-coordinate objective, we get a linear ayout: (takes much longer to converge)
+
+<p align="center"> <img src="assets/tree-linear.png" width=200px> </p>
 
 * Continuous map in set theory style: `runpenrose sub/continuousmap.sub sty/continuousmap.sty dsll/setTheory.dsl`
 
-NOTE: the first sample converges to a not-great local minimum:
+NOTE: the first few samples have trouble converging:
 
-<p align="center"> <img src="assets/continuous-map-no-drag.png" width=600px> </p>
+<p align="center"> <img src="assets/continuousmap-sample2.png" width=600px> </p>
 
-After dragging the left box to the left three times, a better diagram results: (but seems to have problems converging)
+On the fourth or fifth resample, we get a nice converged diagram:
 
-<p align="center"> <img src="assets/continuous-map-dragged.png" width=600px> </p>
+<p align="center"> <img src="assets/continuousmap-sample4.png" width=600px> </p>
 
 * Surjection in Cartesian style: `runpenrose sub/cart-test.sub sty/cart-test-pt.sty dsll/setTheory.dsl`
 
