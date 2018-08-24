@@ -16,9 +16,9 @@ Here are the main example program pairs that should work together: (written in t
 
 * Sets with each pair linked: `runpenrose sub/test_local.sub sty/test_local.sty dsll/setTheory.dsl`
 
-Note that there are **six** arrows (one between each pair of sets). (This is without the "hello" text in the Style program)
+Note that there are **six** arrows: one between each pair of sets. (This is without the "hello" text in the Style program.)
 
-<p align="center"> <img src="assets/test_local.png" width=200px> </p>
+<p align="center"> <img src="assets/test-local.png" width=200px> </p>
 
 ## More complex examples
 
@@ -32,17 +32,17 @@ Without the same-y-coordinate objective, we get a radial layout:
 
 <p align="center"> <img src="assets/tree-radial.png" width=200px> </p>
 
-With the same-y-coordinate objective, we get a linear ayout: (takes much longer to converge)
+With the same-y-coordinate objective, we get a linear layout: (takes much longer to converge)
 
 <p align="center"> <img src="assets/tree-linear.png" width=200px> </p>
 
 * Continuous map in set theory style: `runpenrose sub/continuousmap.sub sty/continuousmap.sty dsll/setTheory.dsl`
 
-NOTE: the first few samples have trouble converging:
+The first few samples have trouble converging:
 
 <p align="center"> <img src="assets/continuousmap-sample2.png" width=600px> </p>
 
-On the fourth or fifth resample, we get a nice converged diagram:
+On the fourth or fifth resample, we get a nicely converged diagram:
 
 <p align="center"> <img src="assets/continuousmap-sample4.png" width=600px> </p>
 
