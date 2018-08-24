@@ -15,7 +15,7 @@ Here we demonstrate the full capabilities of the linear algebra domain of Penros
 ### 3. Negation
 `/penrose linear-algebra-domain/vectorsNegation.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
 
-<img width="266" alt="vectorsnegation" src="https://user-images.githubusercontent.com/19957447/44070203-7e2a4cd6-9f50-11e8-9aad-76d37e2f45d4.png">
+<img width="409" alt="image" src="https://user-images.githubusercontent.com/19957447/44588472-ca37a980-a783-11e8-8923-90a5227f1d54.png">
 
 ### 4. Addition
 `/penrose linear-algebra-domain/vectorsAddition.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
