@@ -1,6 +1,6 @@
 ### Testing the system
 
-In the top-level directory (referred to as TOP), run either `stack test` or `sudo cabal test`. 
+In the top-level directory (referred to as TOP), run either `stack test [--profile]` or `sudo cabal test`. 
 
 You can also run the test suite partially by providing a string pattern to the test suite's executable (if you use `sudo cabal test`, the executable is located at `TOP/dist/build/penrose-testsuite/penrose-testsuite`. For example,
 
