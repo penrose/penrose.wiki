@@ -1,10 +1,16 @@
 ## Compiler phases
 
-Grammar models Sub grammar
+The compiler has four phases:
+1. Selector static semantics
+2. Selector matching semantics
+3. Translation semantics
+4. Optimization problem and initial state generation
+
+Then optimization
+
+Matching: pairs of two
 
 See the design paper for the precise semantics
-
-Selector static semantics, selector matching semantics, translation semantics, and optimization problem generation. Then optimization.
 
 ## Style program representations
 
@@ -19,6 +25,8 @@ Uninitialized paths
 Optimizer steps
 
 Frontend changing the translation (e.g. labels, user interaction)
+
+Namespaces
 
 ## How properties are set by default
 
