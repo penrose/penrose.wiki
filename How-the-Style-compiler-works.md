@@ -142,3 +142,4 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
 * Evaluating GPIs may not be cached?
 * Clarifying matching semantics for multiple Substance objects of the same type (lexicographic order?)
 * Internal namespace name handling
+* See [PR README](https://github.com/penrose/penrose/pull/121)
