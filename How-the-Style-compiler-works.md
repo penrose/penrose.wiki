@@ -10,7 +10,7 @@ Phases 1, 2, and 3 (as well as the Style program parsing) are performed in `Styl
 
 See the design paper for the precise semantics of phases 1, 2, and 3.
 
-## Representations of the translation
+## Generating the initial state and objective function
 
 A pair of a Substance and Style program is turned into a translation with the following type:
 
@@ -113,9 +113,11 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
 1. Evaluating an expression (inline computation or calling a system-defined computation). The expression's arguments are recursively evaluated, then the computation is performed and the result returned. 
 
 2. Evaluating a path. Since the function has the path, it can cache the result of evaluating the expression that the path points to.
-  i. Evaluating a field that is not a GPI. The expression that the field refers to is evaluated, cached, and returned.
-  ii. Evaluating a field that is a GPI. Each property path of the GPI is evaluated in turn, and each value is stored in a new property dictionary, which is returned with the updated translation.
-  iii. Evaluating a GPI property. The expression that the property refers to is evaluated, cached, and returned.
+    1. Evaluating a field that is not a GPI. The expression that the field refers to is evaluated, cached, and returned.
+
+    2. Evaluating a field that is a GPI. Each property path of the GPI is evaluated in turn, and each value is stored in a new property dictionary, which is returned with the updated translation.
+
+    3. Evaluating a GPI property. The expression that the property refers to is evaluated, cached, and returned.
 
 ## How the shapes are rendered
 
