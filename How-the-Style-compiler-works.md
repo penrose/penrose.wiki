@@ -103,23 +103,19 @@ The logic can be found in `initProperty` in `GenOptProblem`.
 
 ## How expressions are evaluated
 
-Evaluating a GPI
+The function `evalExpr` contains all the logic for evaluating expressions. In short, `evalExpr` recursively evaluates expressions, subject to an iteration depth (in case of cycles in the computational graph). It caches results of evaluations in the translation, and it only evaluates those sub-expressions that are needed for the overall result. The two kinds of top-level expressions that might be evaluated are either optimization function arguments (in `genObjFn`) or shape paths (in `evalShape`).
 
-Evaluating a path
+The base case of `evalExpr` is if an expression is a value or evaluates to a value, in which case it returns the value.
 
-Evaluating a field
+To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `varyMap` that maps from a varying path to its current value in the optimization. Whenever a path needs to be looked up, `lookupPropertyWithVarying` will first try to find it in `varyMap`, and default to the translation otherwise.
 
-Evaluating a property
+`evalExpr` deals with the following main cases:
+1. Evaluating an expression (inline computation or calling a system-defined computation). The expression's arguments are recursively evaluated, then the computation is performed and the result returned. 
 
-Evaluating expressions
-
-Caching
-
-Only as needed: GPIs only, or args only.
-
-evalExpr, computational graph, cycles
-
-varyMap for speed. when is it used?
+2. Evaluating a path. Since the function has the path, it can cache the result of evaluating the expression that the path points to.
+  i. Evaluating a field that is not a GPI. The expression that the field refers to is evaluated, cached, and returned.
+  ii. Evaluating a field that is a GPI. Each property path of the GPI is evaluated in turn, and each value is stored in a new property dictionary, which is returned with the updated translation.
+  iii. Evaluating a GPI property. The expression that the property refers to is evaluated, cached, and returned.
 
 ## How the shapes are rendered
 
@@ -139,7 +135,8 @@ varyMap for speed. when is it used?
 
 (TODO: write this out)
 
+* Clarify if we allow GPI properties that refer to other GPIs, e.g. `start = A`
 * Evaluating expressions at compile-time 
-* Evaluating GPIs once
+* Evaluating GPIs may not be cached?
 * Clarifying matching semantics for multiple Substance objects of the same type (lexicographic order?)
 * Internal namespace name handling
