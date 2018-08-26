@@ -14,7 +14,7 @@ Here are the main example program pairs that should work together: (written in t
 
 <p align="center"> <img src="assets/pt-in-set.png" width=200px> </p>
 
-* Sets with each pair linked: `runpenrose sub/test_local.sub sty/test_local.sty dsll/setTheory.dsl`
+* Sets with each pair linked: `runpenrose sub/threesets.sub sty/test-local.sty dsll/setTheory.dsl`
 
 Note that there are **six** arrows: one between each pair of sets. (This is without the "hello" text in the Style program.)
 
