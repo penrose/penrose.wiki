@@ -137,7 +137,7 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
 
 (TODO: write this out)
 
-* Clarify if we allow GPI properties that refer to other GPIs, e.g. `start = A`
+* Clarify if we allow GPI properties that refer to other GPIs, e.g. `start = A.shape`
 * Evaluating expressions at compile-time 
 * Evaluating GPIs may not be cached?
 * Clarifying matching semantics for multiple Substance objects of the same type (lexicographic order?)
