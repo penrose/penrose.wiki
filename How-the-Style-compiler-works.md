@@ -46,7 +46,7 @@ data Value a = ... -- Defined in Shapes: a fully-evaluated Style expression, whi
 To generate the initial state, the following steps are taken in `GenOptProblem`:
 
 1. Find the varying paths in the translation (all uninitialized floats)
-2. Find the uninitialized paths in the translation (all uninitialized non-floats **and** label dimensions (?))
+2. Find the uninitialized paths in the translation (all uninitialized non-floats **and** label dimensions (@wodeni?))
 3. Find all the paths corresponding to all properties of all GPIs
 4. Modify the translation so that all the varying fields (floats) are sampled, and no longer marked as `OPTIMIZED` (fields can't be categorical and sampled)
 5. Modify the translation so that all the GPIs' properties are sampled or instantiated with default values (including those that are not set by the user in the Style program). Sample varying properties (floats) and categorical/product properties (style, tuples, etc.) The resulting instantiated translation, after steps 4 and 5, is called `transInit`.
@@ -60,23 +60,32 @@ To generate the objective function, the following steps are taken in `GenOptProb
 3. Generate the objective function. It is a function partially applied with `transInit`, the optimization functions, and the varying paths. When fully applied with the penalty weight and the varying values (a list of floats), it creates a `varyMap` that maps from the varying path to its current value. Then it evaluates all arguments of all optimization functions, in order. [1] Then each optimization function is applied to its evaluated arguments (which are now values of the `Value a` type), and each of the resulting energies is weighted (with an extra weight if it's a constraint) and summed to yield the overall energy. [2]
 
 [1] For example, if one of the functions was `center(x.shape, y.shape.y, 1 + 2)`, it will evaluate `x.shape`, then `y.shape.y`, then `1 + 2`, recursively caching the result of each evaluation in the translation for this optimization step.
+
 [2] The gradient is taken of this overall objective function with respect to `varyingState`. Because all floats are polymorphic, autodiff is automatically taken with respect to the intermediate expressions/computations. See internal documents on the computational graph for more about how this works.
 
-## Representations of the translation
+## Representations of the state
 
-Document the three representations (translation, varying state, shapes) and information flow between them, as well as varyMap 
+It is important to know that there are **three** representations of the state stored in `State`. It is also important to understand the differences between them, and to know when each representation is produced and modified (and its changes propagated to other representations).
 
-Interaction between transInit, varyingState, varyMap, transEvaled. When one is updated, how are changes propagated? 
+The representations are:
 
-## Invariants
+1. The initialized translation
+2. The varying state
+3. The GPIs (list of shapes)
 
-The ordering of varying state must not change
+The **initialized translation** is produced in the compiler analysis phase. It is not modified by the optimizer, but may be modified by the server and front-end to update the label dimensions (stored in the uninitialized paths), since those are only known at render-time (@wodeni).
 
-Use of transInit
+The **varying state** is initialized in the compiler analysis phase after evaluating the translation. It is modified by the optimizer after each step. If the front-end receives an update to the GPIs, then it updates the varying state to match (e.g. in `updateShapes` and `dragUpdate`). NOTE: The ordering of the varying paths list must stay the same as the ordering of the varying state. In fact, neither one's order should need to change at all. This is important so that `varyMap` is created correctly.
+
+The **list of shapes** is initialized in the compiler analysis phase after evaluating the translation. After each step of the optimizer, after the varying state is updated, the translation is evaluated and the list of shapes is updated for the front-end to render. [1] The list of shapes may be updated by the front-end if the user performs a UI action (e.g. dragging or resampling), in which case the edits are propagated to the varying state and initialized translation.
+
+[1] We don't have to re-evaluate the translation after each step of the optimization. This is just for the benefit of the user so they can see each step live.
 
 ## How expressions are evaluated
 
 Evaluating a GPI
+
+Evaluating a path
 
 Evaluating a field
 
@@ -89,6 +98,8 @@ Caching
 Only as needed: GPIs only, or args only.
 
 evalExpr, computational graph, cycles
+
+varyMap for speed. when is it used?
 
 ## How properties are set by default
 
@@ -108,12 +119,15 @@ Frontend changing the state: labels, user interaction, resampling
 
 ## Debugging Style programs and the compiler
 
-Look at the compiler output and the warnings
+(TODO: write this out)
+
+Look at the compiler output and the warnings in the translation.
 
 ## Areas of improvement
 
-Evaluating expressions and GPIs once
+(TODO: write this out)
 
-Matching: pairs of two
-
-Namespaces
+* Evaluating expressions at compile-time 
+* Evaluating GPIs once
+* Clarifying matching semantics for multiple Substance objects of the same type (lexicographic order?)
+* Internal namespace name handling
