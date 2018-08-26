@@ -81,6 +81,26 @@ The **list of shapes** is initialized in the compiler analysis phase after evalu
 
 [1] We don't have to re-evaluate the translation after each step of the optimization. This is just for the benefit of the user so they can see each step live.
 
+## How the translation is initialized
+
+### Fields
+
+All varying fields (floats) are sampled from the `canvasDims` interval defined in `Shapes`. No non-varying fields are initialized. The logic can be found in `initField` in `GenOptProblem`.
+
+Labels are treated as a special case, where for a Substance object `X`, `X.label` is automatically set to its label in Substance if it exists (e.g. `Label X $\frac{1}{x^2}$`) and to the empty string if not. (@wodeni)
+
+### Shape properties
+
+Shape properties are initialized as follows:
+
+* Any property explicitly set to `OPTIMIZED` is sampled (according to the sampler defined for that property for the shape).
+* Any property that a shape must have, that is **not** specified by the Style writer, is sampled (again according to the sampler defined for that property for the shape). (For example, if the Style writer doesn't specify the radius of a circle, it's sampled according to the canvas size.) This applies to both floating and non-floating properties.
+* Any property explicitly set by the Style writer to a constant value is set to the constant value.
+* Any property explicitly set by the Style writer to an expression may be partially evaluated at compile-time as much as possible (e.g. `r = 300 / 50 + x.shape.r` may be evaluated to `r = 60 + x.shape.r`), then set to the resulting expression. (Currently we don't do compile-time evaluation.)
+* The "name" property of a shape is automatically set to its name (e.g. `X.shape`).
+
+The logic can be found in `initProperty` in `GenOptProblem`.
+
 ## How expressions are evaluated
 
 Evaluating a GPI
@@ -101,27 +121,19 @@ evalExpr, computational graph, cycles
 
 varyMap for speed. when is it used?
 
-## How properties are set by default
-
-Sampling
-
-Floats
-
-Non-float properties
-
-Front-end properties
-
 ## How the shapes are rendered
 
-Evaluating shapes for rendering
+(TODO: @wodeni?)
 
-Frontend changing the state: labels, user interaction, resampling
+* The JSON format
+* Transforming coordinates to screen space
 
 ## Debugging Style programs and the compiler
 
 (TODO: write this out)
 
-Look at the compiler output and the warnings in the translation.
+* Look at the compiler output
+* Look at the warnings in the translation
 
 ## Areas of improvement
 
