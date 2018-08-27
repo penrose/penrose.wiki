@@ -10,6 +10,8 @@ Phases 1, 2, and 3 (as well as the Style program parsing) are performed in `Styl
 
 See the design paper for the precise semantics of phases 1, 2, and 3.
 
+NOTE: we will sometimes refer to the "optimization functions," which denotes the collection of all user-specified objective and constraint functions as well as all default-generated system objective and constraint functions (e.g. `minSize` and `maxSize`).
+
 ## Generating the initial state and objective function
 
 A pair of a Substance and Style program is turned into a translation with the following type:
@@ -73,7 +75,7 @@ The representations are:
 2. The varying state
 3. The GPIs (list of shapes)
 
-The **initialized translation** is produced in the compiler analysis phase. It is not modified by the optimizer, but may be modified by the server and front-end to update the label dimensions (stored in the uninitialized paths), since those are only known at render-time (@wodeni).
+The **initialized translation** is produced in the compiler analysis phase. It is used by the objective function, which refers to it and locally updates it in order to evaluate the arguments to the optimization functions. It is not modified by the optimizer, but may be modified by the server and front-end to update the label dimensions (stored in the uninitialized paths), since those are only known at render-time (@wodeni).
 
 The **varying state** is initialized in the compiler analysis phase after evaluating the translation. It is modified by the optimizer after each step. If the front-end receives an update to the GPIs, then it updates the varying state to match (e.g. in `updateShapes` and `dragUpdate`). NOTE: The ordering of the varying paths list must stay the same as the ordering of the varying state. In fact, neither one's order should need to change at all. This is important so that `varyMap` is created correctly.
 
@@ -123,8 +125,12 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
 
 (TODO: @wodeni?)
 
-* The JSON format
+Possible discussion points:
+
+* Organization of the code and modules (`graphics.js` and other files)
+* The JSON format for shapes
 * Transforming coordinates to screen space
+* Debugging the front-end (debug flags, what is logged to console, etc.)
 
 ## Debugging Style programs and the compiler
 
