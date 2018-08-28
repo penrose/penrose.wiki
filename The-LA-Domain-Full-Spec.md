@@ -39,7 +39,7 @@ Here we demonstrate the full capabilities of the linear algebra domain of Penros
 <img width="338" alt="image" src="https://user-images.githubusercontent.com/19957447/44441037-b0863e80-a598-11e8-9223-822d63c48f08.png">
 
 ### 8. Complex Addition
-`/penrose linear-algebra-domain/nvectorsAddition-3.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
+`/penrose linear-algebra-domain/vectorsAddition-3.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`:
 
 <img width="412" alt="image" src="https://user-images.githubusercontent.com/19957447/44484163-08658980-a61b-11e8-8b8f-3e812a6d4c56.png">
 
