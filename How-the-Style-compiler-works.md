@@ -17,7 +17,7 @@ NOTE: we will sometimes refer to the "optimization functions," which denotes the
 A pair of a Substance and Style program is turned into a translation with the following type:
 
 ```
-data Translation a = Trans { trMap     :: M.Map Name (FieldDict a), 
+data Translation a = Trans { trMap     :: M.Map Name (FieldDict a),
                               warnings :: [Warning] }
 ```
 
@@ -48,7 +48,7 @@ data Value a = ... -- Defined in Shapes: a fully-evaluated Style expression, whi
 To generate the initial state, the following steps are taken in `GenOptProblem`:
 
 1. Find the varying paths in the translation (all uninitialized floats)
-2. Find the uninitialized paths in the translation (all uninitialized non-floats **and** label dimensions (@wodeni?))
+2. Find the uninitialized paths in the translation (all uninitialized non-floats **and** label dimensions, determined by `pendingProperties` in `Shape` module).
 3. Find all the paths corresponding to all properties of all GPIs
 4. Modify the translation so that all the varying fields (floats) are sampled, and no longer marked as `OPTIMIZED` (fields can't be categorical and sampled)
 5. Modify the translation so that all the GPIs' properties are sampled or instantiated with default values (including those that are not set by the user in the Style program). Sample varying properties (floats) and categorical/product properties (style, tuples, etc.) The resulting instantiated translation, after steps 4 and 5, is called `transInit`.
@@ -75,7 +75,7 @@ The representations are:
 2. The varying state
 3. The GPIs (list of shapes)
 
-The **initialized translation** is produced in the compiler analysis phase. It is used by the objective function, which refers to it and locally updates it in order to evaluate the arguments to the optimization functions. It is not modified by the optimizer, but may be modified by the server and front-end to update the label dimensions (stored in the uninitialized paths), since those are only known at render-time (@wodeni).
+The **initialized translation** is produced in the compiler analysis phase. It is used by the objective function, which refers to it and locally updates it in order to evaluate the arguments to the optimization functions. It is not modified by the optimizer, but may be modified by the server and front-end to update the label dimensions (stored in the uninitialized paths), since those are only known at render-time.
 
 The **varying state** is initialized in the compiler analysis phase after evaluating the translation. It is modified by the optimizer after each step. If the front-end receives an update to the GPIs, then it updates the varying state to match (e.g. in `updateShapes` and `dragUpdate`). NOTE: The ordering of the varying paths list must stay the same as the ordering of the varying state. In fact, neither one's order should need to change at all. This is important so that `varyMap` is created correctly. For example, anytime `varyState` is constructed using a `foldl`, check if you need to reverse the order of the list (as in `shapes2floats`).
 
@@ -89,7 +89,7 @@ The **list of shapes** is initialized in the compiler analysis phase after evalu
 
 All varying fields (floats) are sampled from the `canvasDims` interval defined in `Shapes`. No non-varying fields are initialized. The logic can be found in `initField` in `GenOptProblem`.
 
-Labels are treated as a special case, where for a Substance object `X`, `X.label` is automatically set to its label in Substance if it exists (e.g. `Label X $\frac{1}{x^2}$`) and to the empty string if not. (@wodeni)
+Labels are treated as a special case, where for a Substance object `X`, `X.label` is automatically set to its label in Substance if it exists (e.g. `Label X $\frac{1}{x^2}$`) and to the empty string if not.
 
 ### Shape properties
 
@@ -112,7 +112,7 @@ The base case of `evalExpr` is if an expression is a value or evaluates to a val
 To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `varyMap` that maps from a varying path to its current value in the optimization. Whenever a path needs to be looked up, `lookupPropertyWithVarying` will first try to find it in `varyMap`, and default to the translation otherwise.
 
 `evalExpr` deals with the following main cases:
-1. Evaluating an expression (inline computation or calling a system-defined computation). The expression's arguments are recursively evaluated, then the computation is performed and the result returned. 
+1. Evaluating an expression (inline computation or calling a system-defined computation). The expression's arguments are recursively evaluated, then the computation is performed and the result returned.
 
 2. Evaluating a path. Since the function has the path, it can cache the result of evaluating the expression that the path points to.
     1. Evaluating a field that is not a GPI. The expression that the field refers to is evaluated, cached, and returned.
@@ -123,14 +123,25 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
 
 ## How the shapes are rendered
 
-(TODO: @wodeni?)
-
 Possible discussion points:
 
-* Organization of the code and modules (`graphics.js` and other files)
+* Organization of the code: `main.js` and `graphics.js` are imported by the frontend HTML page.
+    * `main` contains:
+        * common parameters: DEBUG flag, sample interval for rendering (affects the FPS), size of the SVG canvas, and port number for the WebSocket connection
+        * server communication logic
+        * `Utils` module
+    * `graphics` contains the `Render` module
+* The JS codebase employs the [module pattern](http://www.adequatelygood.com/JavaScript-Module-Pattern-In-Depth.html):
+    * `Utils` contains miscellaneous helper functions and exposes the ones that are most commonly used functions such as `scr` to translate from math coordinates to screen coordinates
+    * `Render` contains all rendering functions that uses `Snap` and exposed one function `renderScene` (TODO: `collectLabels` is also there, which calls `tex2svg` to render the LaTeX labels using MathJax)
 * The JSON format for shapes
+    * the server and frontend communicate to each other using JSON packets over a WebSocket connection
+    * the JSON format is automatically generated by a Haskell library, [Aeson](http://hackage.haskell.org/package/aeson-1.4.0.0/docs/Data-Aeson.html), which translates from GPIs in Haskell to JSONs. Refer to the Aeson documentation for details.
 * Transforming coordinates to screen space
+    * The coordinates in Style assume the center of the canvas to be the origin, whereas Snap does not.
+    * Therefore, all positional properties, such as `x`, `y`, and `path`, of GPIs passed from the server need to be translated by some amount to reflect Style's specification precisely. This is done by calling `Utils.scr` on such properties before rendering the GPIs.
 * Debugging the front-end (debug flags, what is logged to console, etc.)
+    * When `DEBUG` is on, all debug messages will be printed in the console, which often include the JSON received, SVG elements generated for GPIs and labels, and optionally other information.
 
 ## Debugging Style programs and the compiler
 
@@ -144,7 +155,7 @@ Possible discussion points:
 (TODO: write this out)
 
 * Clarify if we allow GPI properties that refer to other GPIs, e.g. `start = A.shape`
-* Evaluating expressions at compile-time 
+* Evaluating expressions at compile-time
 * Evaluating GPIs may not be cached?
 * Clarifying matching semantics for multiple Substance objects of the same type (lexicographic order?)
 * Internal namespace name handling
