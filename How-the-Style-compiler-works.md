@@ -123,8 +123,6 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
 
 ## How the shapes are rendered
 
-Possible discussion points:
-
 * Organization of the code: `main.js` and `graphics.js` are imported by the frontend HTML page.
     * `main` contains:
         * common parameters: DEBUG flag, sample interval for rendering (affects the FPS), size of the SVG canvas, and port number for the WebSocket connection
