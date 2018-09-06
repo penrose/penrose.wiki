@@ -16,4 +16,6 @@ The binary name is `penrose` and it is located in path `X`.
 
 If you install libraries or change the project structure, you may need to update `penrose.cabal` and `stack.yaml`.
 
+If you use emacs, syntax highlighting is available for DSL, Substance, and Style files [here](https://github.com/penrose/penrose/tree/master/src/penrose-modes).
+
 NOTE: `stack` will sometimes unregister packages without warning you, resulting in having to rebuild the whole project, which takes 10-20 minutes. To check what `stack` will do beforehand, run `stack build --dry-run` or `stack build --dry-run --profile` (depending on which flags you used for the original build).
