@@ -33,6 +33,8 @@ Meant to be close to the example in the Barthe book:
 
 `runpenrose real-analysis-domain/interval-par.sub real-analysis-domain/parallel-reals2.sty real-analysis-domain/real-analysis.dsl`
 
+These are three separate samples of the same Substance program.
+
 <p align="center"> <img src="assets/func-comp-par-1.png" width=500px> </p>
 <p align="center"> <img src="assets/func-comp-par-2.png" width=500px> </p>
 <p align="center"> <img src="assets/func-comp-par-3.png" width=500px> </p>
