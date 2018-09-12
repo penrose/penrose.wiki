@@ -27,6 +27,10 @@ Note: need to comment out the interval selectors for matching to work
 
 1. Function composition
 
+Meant to be close to the example in the Barthe book:
+
+<p align="center"> <img src="assets/func-comp-barthe.png" width=500px> </p>
+
 `runpenrose real-analysis-domain/interval-par.sub real-analysis-domain/parallel-reals2.sty real-analysis-domain/real-analysis.dsl`
 
 <p align="center"> <img src="assets/func-comp-par-1.png" width=500px> </p>
