@@ -25,9 +25,11 @@ Note: need to comment out the interval selectors for matching to work
 
 ## Style 2: parallel reals
 
+Ideal Style program [here](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/parallel-reals.sty).
+
 1. Function composition
 
-Meant to be close to the example in the Barthe book:
+Aiming to get close to the example in the Barthe book:
 
 <p align="center"> <img src="assets/func-comp-barthe.png" width=500px> </p>
 
