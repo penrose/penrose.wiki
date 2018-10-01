@@ -8,8 +8,9 @@ The stack output will tell you the location `X` of the Penrose binary in the fol
 The binary name is `penrose` and it is located in path `X`.
 * [First time] Using Alloy requires running Penrose from `src`, so I recommend aliasing the command `runpenrose` to the location `X/penrose` of the binary. 
 * In a separate tab, start a server within `src/`: `python -m SimpleHTTPServer`
-* Within `src/`, start the Penrose runtime, providing a pair of Substance/Style programs: `runpenrose snap sub/surjection.sub sty/surjection.sty `
+* Within `src/`, start the Penrose runtime, providing a pair of Substance/Style programs: `runpenrose linear-algebra-domain/twoVectors.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
 * View the visualization with interactive optimization: in your browser, navigate to http://localhost:8000/front-end/client.html
+* You should get a diagram that looks similar to the first one [here](https://github.com/penrose/penrose/wiki/The-LA-Domain-Full-Spec).
 * In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.
 * Terminate the servers with `Ctrl-C` when finished.
 * Note: __Chrome is recommended as the front-end browser__
