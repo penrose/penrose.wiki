@@ -1,4 +1,4 @@
-[[assets/penrose-logo.png]]
+<img src="assets/penrose-logo.png" width=100px>
 
 [Home](Home)
 
