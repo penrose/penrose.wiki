@@ -1,4 +1,6 @@
-Notes on `parallel-reals.sty` and `parallel-reals2.sty`: [domain programs](https://github.com/penrose/penrose/tree/real-analysis/src/real-analysis-domain)
+## Notes on `parallel-reals.sty` and `parallel-reals2.sty`
+
+Domain programs can be found [here](https://github.com/penrose/penrose/tree/real-analysis/src/real-analysis-domain).
 
 We can write a Style reasonably generically and concisely to cover most of the likely RA programs and their variations. This Style works for the "parallel reals" visual representation. This is good news!
 
