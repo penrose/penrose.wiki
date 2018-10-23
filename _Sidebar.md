@@ -2,7 +2,7 @@
 
 ## Domains
 
-- [Some examples](Examples)
+- [First examples](Examples)
 - [Set theory](The-set-theory-domain)
 - [Linear algebra](The-linear-algebra-domain)
 - [Real analysis](The-real-analysis-domain)
