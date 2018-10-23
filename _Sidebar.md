@@ -1,0 +1,38 @@
+[[assets/penrose-logo.png]]
+
+## Domains
+
+- [Some examples](Examples)
+- [Set theory](The-set-theory-domain)
+- [Linear algebra](The-linear-algebra-domain)
+- [Real analysis](The-real-analysis-domain)
+
+## How the system works
+
+- [The Style compiler](How-the-Style-compiler-works)
+- [Labels](Labels-in-Penrose)
+- [Parsing](Parser-documentation)
+- [The Snap frontend](Snap-frontend)
+## For the Penrose implementer
+
+- [Building and running](Building-and-running)
+- [Terminology](Terminology)
+- [Debugging](Debugging)
+- [Testing](Testing)
+- [Parameters](Parameters)
+- [Performance and profiling](Performance-and-profiling)
+- [Writing and generating documentation](Writing-and-generating-documentation)
+- [Misc](Misc)
+
+## For the domain implementer
+
+- [Shape APIs](Shape-APIs)
+- [Extending the system](Extending-the-system)
+
+## For the end-user
+
+- _Docs coming soon!_
+
+## Projects
+
+- [Dor's docs](Dor-Work---Documentation)
