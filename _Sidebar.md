@@ -1,5 +1,7 @@
 [[assets/penrose-logo.png]]
 
+[Home](Home)
+
 ## Domains
 
 - [First examples](Examples)
