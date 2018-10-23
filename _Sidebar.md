@@ -30,6 +30,7 @@
 
 - [Shape APIs](Shape-APIs)
 - [Extending the system](Extending-the-system)
+- [Notes on implementing the real analysis domain](https://github.com/penrose/penrose/wiki/Working-notes-on-implementing-the-real-analysis-domain)
 
 ## For the end-user
 
