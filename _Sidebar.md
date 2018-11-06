@@ -23,7 +23,7 @@
 - [Testing](Testing)
 - [Parameters](Parameters)
 - [Performance and profiling](Performance-and-profiling)
-- [[React Rendering Frontend]]
+- [Frontend and adding shapes](React-Rendering-Frontend)
 - [Writing and generating documentation](Writing-and-generating-documentation)
 - [Misc](Misc)
 
