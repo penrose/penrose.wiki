@@ -22,7 +22,8 @@
 - [Debugging](Debugging)
 - [Testing](Testing)
 - [Parameters](Parameters)
-- [Performance and profiling](Performance-and-profiling)
+- [Performance and profiling](Performance-and-profiling
+- [[React Rendering Frontend]]
 - [Writing and generating documentation](Writing-and-generating-documentation)
 - [Misc](Misc)
 
