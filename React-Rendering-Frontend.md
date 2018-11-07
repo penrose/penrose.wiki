@@ -15,3 +15,35 @@ Both interfaces supply a "cleaned" `shape` object (the cleaning method at the ti
 For shapes implementing `IGPIPropsDraggable`, additional intermediate `dy` and `dx` props are supplied for the implementer to render the intermediate dragging coordinates and reconcile them on their own with their custom coordinate system. For most use cases, it is simply a matter of subtracting `dx` from the resultant `x` position on render, and adding `dy` to `y`. The implementer must also accept an `onClick` event to signal the `mouseDown` start of a drag event. Finally, to endow the shape with draggable behavior, in your export, compose the shape with `draggable(...)`, the function exported in `Draggable.tsx`. For instance, `export default draggable(Rectangle);`.
 
 Finally, for any shape, you must map the `tag` name to the component class in `componentMap.tsx`.
+
+A sample Shape, valid at this time of this writing:
+
+```jsx
+
+import * as React from "react";
+import { toScreen } from "./Util";
+import draggable from "./Draggable";
+import { IGPIPropsDraggable } from "./types";
+
+class Circle extends React.Component<IGPIPropsDraggable> {
+  public render() {
+    const props = this.props.shape;
+    const { dx, dy, onClick } = this.props;
+    const { canvasSize } = this.props;
+    const [x, y] = toScreen([props.x, props.y], canvasSize);
+    const color = props.color[0];
+    const alpha = props.color[1];
+    return (
+      <circle
+        cx={x - dx}
+        cy={y + dy}
+        r={props.r}
+        fill={color}
+        fillOpacity={alpha}
+        onMouseDown={onClick}
+      />
+    );
+  }
+}
+export default draggable(Circle);
+```
