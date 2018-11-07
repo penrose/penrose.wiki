@@ -16,7 +16,7 @@ For shapes implementing `IGPIPropsDraggable`, additional intermediate `dy` and `
 
 Finally, for any shape, you must map the `tag` name to the component class in `componentMap.tsx`.
 
-A sample shape, (Circle)[Shape-APIs#circle], valid at this time of this writing:
+A sample shape, [Circle](Shape-APIs#circle), valid at this time of this writing:
 
 ```jsx
 
