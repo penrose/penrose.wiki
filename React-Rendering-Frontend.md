@@ -8,7 +8,7 @@ Run `npm start` to open a hot-reloading environment in the browser.
 
 Each shape ([[GPI]]) is represented as a typed React component. There is typically a 1:1 relationship between GPI and component. These relationships are defined in `componentMap.tsx`.
 
-If you anticipate your shape extending simple dragging behavior a la [`Circle`](Shape-APIs#circle), [`Rectangle`](Shape-APIs#rectangle), your component should implement the `IGPIPropsDraggable` props found in `types.tsx`. Otherwise, you can implement the less complex parent, `IGPIProps`.
+If you anticipate your shape extending simple dragging behavior a la [`Circle`](Shape-APIs#circle) and [`Rectangle`](Shape-APIs#rectangle), your component should implement the `IGPIPropsDraggable` props found in `types.tsx`. Otherwise, you can implement the less complex parent, `IGPIProps`.
 
 Both interfaces supply a "cleaned" `shape` object (the cleaning method at the time of this writing is in `Util.tsx`). They also supply the `[width, height]` of the canvas, for convenience of coordinate system calculations. Optionally, the interfaces supply an `onShapeUpdate` event which, when called, sends a shape update packet directly back to the server. They also supply an optional `dragEvent` event, which sends a `dy` and `dx` back to the server if needed. The `Draggable` higher-order component uses this event.
 
