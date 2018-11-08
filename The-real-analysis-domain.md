@@ -6,6 +6,8 @@ Here are the [example spec diagrams](https://github.com/penrose/penrose/issues/9
 
 ## Style 1: perpendicular reals
 
+Here is the [Style program](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/real-analysis.sty).
+
 1. Two reals
 
 Note: need to comment out the interval selectors for matching to work
@@ -34,7 +36,7 @@ Note: the derivative is currently not computed to lie tangent to the curve, sinc
 
 ## Style 2: parallel reals
 
-Ideal Style program [here](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/parallel-reals.sty).
+Here is the [Style program](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/parallel-reals2.sty).
 
 1. Function composition
 
