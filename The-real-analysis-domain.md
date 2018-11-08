@@ -23,6 +23,15 @@ Note: need to comment out the interval selectors for matching to work
 <p align="center"> <img src="assets/func-interval-3.png" width=500px> </p>
 <p align="center"> <img src="assets/func-interval.gif" width=500px> </p>
 
+3. Point on function with derivative and integral
+
+Note: the derivative is currently not computed to lie tangent to the curve, since the internal representation of curves doesn't allow us to do that. Will be fixed when integrated with the new frontend. Also, the integral will be drawn as a path in the future.
+
+`runpenrose real-analysis-domain/point-perp.sub real-analysis-domain/real-analysis.sty real-analysis-domain/real-analysis.dsl`
+
+<p align="center"> <img src="assets/pt-deriv-int.png" width=500px> </p>
+<p align="center"> <img src="assets/pt-deriv-int.gif" width=500px> </p>
+
 ## Style 2: parallel reals
 
 Ideal Style program [here](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/parallel-reals.sty).
