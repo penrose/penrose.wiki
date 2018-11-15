@@ -105,3 +105,8 @@ export default componentMap;
 5. Move `dist/TexSVGTeX/MathJax.min.js` to the `public/` directory of the frontend.
 
 **NOTE: at the time of this writing, any dependents of the frontend have to supply their own copies of MathJax in global scope.** So when you follow these steps, put the upgraded `MathJax.min.js` in the dependents' scope too (`<script src=` etc).
+
+
+***
+
+See also: [[Common TypeScript Gotchas]]
