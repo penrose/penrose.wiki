@@ -4,6 +4,12 @@ Run `npm install` on first clone.
 
 Run `npm start` to open a hot-reloading environment in the browser.
 
+# Debug Logging
+
+A scoped logger is available throughout the entire project. It's auto-enabled in the development context, and in production, can be enabled by setting the localstorage key `debug` to `renderer:*` (in addition to any other comma-separated debug scopes you want).
+
+Use it by importing `import Log from "./Log";` anywhere. Then you can use `Log.info(message: string, source?: string)`, `Log.warn(..)`, `Log.error(..)`.
+
 # Using the Rendering Frontend as a Dependency (npm package)
 
 First, you must build a static copy of the frontend by running `npm run build-lib` in the directory. This is different from `npm run build` because the latter builds everything as a standalone website bundle, while we only want the Javascript modules.
