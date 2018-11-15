@@ -32,11 +32,17 @@ If you anticipate your shape extending simple dragging behavior a la [`Circle`](
 
 Both interfaces supply the `[width, height]` of the canvas, for convenience of coordinate system calculations (note: the width/height are not necessarily the true dimensions rendered on a page, they are just the common coordinate system of the SVG target). Optionally, the interfaces supply an `onShapeUpdate` event which, when called, sends a shape update packet directly back to the server. They also supply an optional `dragEvent` event, which sends a `dy` and `dx` back to the server if needed. The `Draggable` higher-order component uses this event.
 
+
+***
+
+
 For shapes implementing `IGPIPropsDraggable`, additional intermediate `dy` and `dx` props are supplied for the implementer to render the intermediate dragging coordinates and reconcile them on their own with their custom coordinate system. For most use cases, it is simply a matter of subtracting `dx` from the resultant `x` position on render, and adding `dy` to `y`.
 
 The implementer must also accept an `onClick` event to signal the `mouseDown` start of a drag event (if your shape has a finnicky/hard to grab bounding box, look into SVG's `pointerEvents` API, or wrap your shape in a `<g>` with a bigger width/height, use `pointerEvents="bounding-box"`, and apply the `mouseDown` event to the `<g>`).
 
 Finally, to endow the shape with draggable behavior, in your export, compose the shape with `draggable(...)`, the function exported in `Draggable.tsx`. For instance, `export default draggable(Rectangle);`.
+
+***
 
 Finally, for any shape, you must map the `tag` name to the component class in `componentMap.tsx`.
 
