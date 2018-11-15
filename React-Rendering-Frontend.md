@@ -65,3 +65,13 @@ const componentMap = {
 
 export default componentMap;
 ```
+
+# Upgrading MathJax
+
+1. `git clone https://github.com/pkra/MathJax-single-file.git` somewhere
+2. Ensure the version of MathJax you want is in the `devDependencies` of the `package.json` (change it if not)
+3. `npm install`
+4. `npm run build`
+5. Move `dist/TexSVGTeX/MathJax.min.js` to the `public/` directory of the frontend.
+
+**NOTE: at the time of this writing, any dependents of the frontend have to supply their own copies of MathJax in global scope.** So when you follow these steps, put the upgraded `MathJax.min.js` in the dependents' scope too (`<script src` src).
