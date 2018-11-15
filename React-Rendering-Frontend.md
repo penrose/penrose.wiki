@@ -48,7 +48,7 @@ Finally, for any shape, you must map the `tag` name to the component class in `c
 
 A sample shape, [`Circle`](Shape-APIs#circle), valid at this time of this writing:
 
-```jsx
+```tsx
 
 import * as React from "react";
 import { toScreen } from "./Util";
