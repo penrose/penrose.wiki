@@ -4,6 +4,26 @@ Run `npm install` on first clone.
 
 Run `npm start` to open a hot-reloading environment in the browser.
 
+# Using the Rendering Frontend as a Dependency (npm package)
+
+First, you must build a static copy of the frontend by running `npm run build-lib` in the directory. This is different from `npm run build` because the latter builds everything as a standalone website bundle, while we only want the Javascript modules.
+
+Next, you must link the built package to the global npm scope on your machine. Run `npm link`.
+
+Next, navigate to the dependent's directory and run `npm link react-renderer` to allow for importing from the renderer.
+
+You must also supply `MathJax` in the global scope of your dependent, as this is not currently included in the `build-lib` process. Simply using `<script src=...` and copying the `MathJax.min.js` file from the `public/` renderer directory should be sufficient.
+
+Now, you can include the rendering frontend using `import Renderer from "react-renderer";`. Its API is as follows:
+
+* Prop: `ws : WebSocket`: supply a websocket object to override the renderer instantiating its own redundant connection (useful if your dependent also needs to communicate with the server on the same socket).
+    * If you do this, you need to pass websocket `onmessage` events down yourself. Use a React ref and in your dependent, call the ref's `current.onMessage(e)` method.
+* Prop: `customButtons : boolean`: hides the autostep, resample, and download buttons so that you can use your own interface for them. To call the methods, use a React ref and call the ref's `current.autoStepToggle()`, `current.resample()`, and `current.download` methods, respectively.
+
+If you make changes to the rendering frontend, you usually only have to repeat the step, `npm run build-lib` in the renderer directory to trigger a hot reload for your dependents.
+
+If you restart your dependent's build process after a while and it suddenly can't resolve `react-renderer`, just run `npm link react-renderer` again.
+
 # Adding Shapes
 
 Each shape ([[GPI]]) is represented as a typed React component. There is typically a 1:1 relationship between GPI and component. These relationships are defined in `componentMap.tsx`.
