@@ -10,6 +10,10 @@ declare module "my-other-module";
 
 If necessary, restart the hot reloading process (`ctrl-c` and then `npm start` again).
 
+# npm module has no default export
+
+Instead of using `import myModule from "my-module`,  try `import * as myModule from "my-module"`.
+
 # Adding Files
 
 If you get a TypeScript compilation error after adding a new file and you have no idea why, restarting the hot reloading process usually works.
