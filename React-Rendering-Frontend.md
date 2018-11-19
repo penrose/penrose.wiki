@@ -28,7 +28,9 @@ Now, you can include the rendering frontend using `import Renderer from "react-r
 
 If you make changes to the rendering frontend, you usually only have to repeat the step, `npm run build-lib` in the renderer directory to trigger a hot reload for your dependents.
 
-If you restart your dependent's build process after a while and it suddenly can't resolve `react-renderer`, just run `npm link react-renderer` again.
+## Misc. Troubleshooting
+
+If you restart your dependent's build process after a while and it suddenly can't resolve `react-renderer`, just run `npm link react-renderer` again. This also can work if your "websocket is stuck in connecting state".
 
 # Adding Shapes
 
