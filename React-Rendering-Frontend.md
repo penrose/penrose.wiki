@@ -8,7 +8,7 @@ Run `npm start` to open a hot-reloading environment in the browser.
 
 A scoped logger is available throughout the entire project. It's auto-enabled in the development context, and in production, can be enabled by setting the localstorage key `debug` to `renderer:*` (in addition to any other comma-separated debug scopes you want).
 
-Use it by importing `import Log from "./Log";` anywhere. Then you can use `Log.info(message: string, source?: string)`, `Log.warn(..)`, `Log.error(..)`.
+Use it by importing `src/Log.ts` e.g. `import Log from "./Log";`. Then you can use `Log.info(message: string, source?: string)`, `Log.warn(..)`, `Log.error(..)`.
 
 # Using the Rendering Frontend as a Dependency (npm package)
 
@@ -24,7 +24,7 @@ Now, you can include the rendering frontend using `import Renderer from "react-r
 
 * Prop: `ws : WebSocket`: supply a websocket object to override the renderer instantiating its own redundant connection (useful if your dependent also needs to communicate with the server on the same socket).
     * If you do this, you need to pass websocket `onmessage` events down yourself. Use a React ref and in your dependent, call the ref's `current.onMessage(e)` method.
-* Prop: `customButtons : boolean`: hides the autostep, resample, and download buttons so that you can use your own interface for them. To call the methods, use a React ref and call the ref's `current.autoStepToggle()`, `current.resample()`, and `current.download` methods, respectively.
+* Prop: `customButtons : boolean`: hides the autostep, resample, and download buttons so that you can use your own interface for them. To call the methods, use a React ref and call the ref's `current.autoStepToggle()`, `current.resample()`, and `current.download()` methods, respectively.
 
 If you make changes to the rendering frontend, you usually only have to repeat the step, `npm run build-lib` in the renderer directory to trigger a hot reload for your dependents.
 
