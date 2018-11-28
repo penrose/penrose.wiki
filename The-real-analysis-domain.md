@@ -25,7 +25,13 @@ Note: need to comment out the interval selectors for matching to work
 <p align="center"> <img src="assets/func-interval-3.png" width=500px> </p>
 <p align="center"> <img src="assets/func-interval.gif" width=500px> </p>
 
-3. Point on function with derivative and integral
+3. Discontinuous function
+
+`runpenrose real-analysis-domain/discontinuous_fn.sub real-analysis-domain/real-analysis.sty real-analysis-domain/real-analysis.dsl`
+
+<p align="center"> <img src="assets/discont-fn.png" width=500px> </p>
+
+4. Point on function with derivative and integral
 
 [Substance](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/point-perp.sub), [Style](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/real-analysis.sty)
 
