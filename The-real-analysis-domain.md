@@ -29,12 +29,11 @@ Note: need to comment out the interval selectors for matching to work
 
 [Substance](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/point-perp.sub), [Style](https://github.com/penrose/penrose/blob/real-analysis/src/real-analysis-domain/real-analysis.sty)
 
-Note: the derivative is currently not computed to lie tangent to the curve, since the internal representation of curves doesn't allow us to do that. Will be fixed when integrated with the new frontend. Also, the integral will be drawn as a path in the future.
+Note: the derivative is currently not computed to lie tangent to the curve, since the internal representation of curves doesn't allow us to do that. Will be fixed when integrated with the new frontend. 
 
 `runpenrose real-analysis-domain/point-perp.sub real-analysis-domain/real-analysis.sty real-analysis-domain/real-analysis.dsl`
 
 <p align="center"> <img src="assets/pt-deriv-int.png" width=500px> </p>
-<p align="center"> <img src="assets/pt-deriv-int.gif" width=500px> </p>
 
 ## Style 2: parallel reals
 
