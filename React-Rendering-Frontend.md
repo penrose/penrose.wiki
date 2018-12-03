@@ -30,7 +30,7 @@ If you make changes to the rendering frontend, you usually only have to repeat t
 
 ## Misc. Troubleshooting
 
-If you `Cannot find module 'react-renderer` after installing a node module, or if you just restart your dependent's build process after a while and it suddenly can't resolve `react-renderer`, just run `npm link react-renderer` again. This also can work if your "websocket is stuck in connecting state".
+If you `Cannot find module 'react-renderer` after installing a node module, or if you just restart your dependent's build process after a while and it suddenly can't resolve `react-renderer`, just run `npm link react-renderer` again and restart the hot reloading process. This also can work if your "websocket is stuck in connecting state".
 
 # Adding Shapes
 
