@@ -59,7 +59,7 @@ To generate the objective function, the following steps are taken in `GenOptProb
 
 1. Find all the objective and constraint functions in the translation
 2. Create all the default objective and constraint functions
-3. Generate the objective function. It is a function partially applied with `transInit`, the optimization functions, and the varying paths. When fully applied with the penalty weight and the varying values (a list of floats), it creates a `varyMap` that maps from the varying path to its current value. Then it evaluates all arguments of all optimization functions, in order. [1] Then each optimization function is applied to its evaluated arguments (which are now values of the `Value a` type), and each of the resulting energies is weighted (with an extra weight if it's a constraint) and summed to yield the overall energy. [2]
+3. Generate the objective function. It is a function partially applied with `transInit`, the optimization functions, and the varying paths. When fully applied with the newest random generator stored in `State` (for randomization in the evaluation of computation functions), the penalty weight and the varying values (a list of floats), it creates a `varyMap` that maps from the varying path to its current value. Then it evaluates all arguments of all optimization functions, in order. [1] Then each optimization function is applied to its evaluated arguments (which are now values of the `Value a` type), and each of the resulting energies is weighted (with an extra weight if it's a constraint) and summed to yield the overall energy. [2]
 
 [1] For example, if one of the functions was `center(x.shape, y.shape.y, 1 + 2)`, it will evaluate `x.shape`, then `y.shape.y`, then `1 + 2`, recursively caching the result of each evaluation in the translation for this optimization step.
 
@@ -113,6 +113,7 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
 
 `evalExpr` deals with the following main cases:
 1. Evaluating an expression (inline computation or calling a system-defined computation). The expression's arguments are recursively evaluated, then the computation is performed and the result returned.
+    - Most of the evaluation functions also pass around a random generator of type `StdGen`, which is used for randomization in computations. Whenever a computation function is evaluated, the generator is passed into it and a new generator will be returned. Therefore, the `eval*` functions also return the new generator.
 
 2. Evaluating a path. Since the function has the path, it can cache the result of evaluating the expression that the path points to.
     1. Evaluating a field that is not a GPI. The expression that the field refers to is evaluated, cached, and returned.
@@ -122,6 +123,8 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
     3. Evaluating a GPI property. The expression that the property refers to is evaluated, cached, and returned.
 
 ## How the shapes are rendered
+
+(__TODO__: the old frontend has been deprecated. See [this page](https://github.com/penrose/penrose/wiki/React-Rendering-Frontend) for the most recent documentation)
 
 * Organization of the code: `main.js` and `graphics.js` are imported by the frontend HTML page.
     * `main` contains:
@@ -140,6 +143,14 @@ To improve lookup speed in `genObjFn`, `evalExpr` uses an optional parameter `va
     * Therefore, all positional properties, such as `x`, `y`, and `path`, of GPIs passed from the server need to be translated by some amount to reflect Style's specification precisely. This is done by calling `Utils.scr` on such properties before rendering the GPIs.
 * Debugging the front-end (debug flags, what is logged to console, etc.)
     * When `DEBUG` is on, all debug messages will be printed in the console, which often include the JSON received, SVG elements generated for GPIs and labels, and optionally other information.
+
+## Random generator
+
+As mentioned in other parts of the document, a random number generator is stored in `State` for randomization in computation functions. The generator is initialized with the initial state. Although the evaluator does return a new random generator every time `evalTranslation` is called, the random generator stored in the `State` (i.e. `rng :: StdGen`) is __only renewed upon resampling__. The rationale for this choice is that we would like to have consistent computation results within an optimization session (i.e. from sampling of initial state to convergence). Otherwise, randomly generated values will be different at each step of the optimization, which is not preferred.
+
+The newly returned generator is discarded in all other circumstances, most notably:
+* `step` 
+* all related functions (e.g. `stepShapes`)
 
 ## Debugging Style programs and the compiler
 
