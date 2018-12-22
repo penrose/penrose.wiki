@@ -14,6 +14,6 @@ If necessary, restart the hot reloading process (`ctrl-c` and then `npm start` a
 
 Instead of using `import myModule from "my-module`,  try `import * as myModule from "my-module"`.
 
-# Adding files
+# Adding files (invalid source file error)
 
 If you get a TypeScript compilation error after adding a new file and you have no idea why, restarting the hot reloading process usually works.
