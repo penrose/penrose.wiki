@@ -44,11 +44,9 @@ Both interfaces supply the `[width, height]` of the canvas, for convenience of c
 ***
 
 
-For shapes implementing `IGPIPropsDraggable`, additional intermediate `dy` and `dx` props are supplied for the implementer to render the intermediate dragging coordinates and reconcile them on their own with their custom coordinate system. For most use cases, it is simply a matter of subtracting `dx` from the resultant `x` position on render, and adding `dy` to `y`.
+For shapes implementing `IGPIPropsDraggable`, the implementer must accept an `onClick` event to signal the `mouseDown` start of a drag event (if your shape has a finnicky/hard to grab bounding box, look into SVG's `pointerEvents` API, or wrap your shape in a `<g>` with a bigger width/height, use `pointerEvents="bounding-box"`, and apply the `mouseDown` event to the `<g>`).
 
-The implementer must also accept an `onClick` event to signal the `mouseDown` start of a drag event (if your shape has a finnicky/hard to grab bounding box, look into SVG's `pointerEvents` API, or wrap your shape in a `<g>` with a bigger width/height, use `pointerEvents="bounding-box"`, and apply the `mouseDown` event to the `<g>`).
-
-Finally, to endow the shape with draggable behavior, in your export, compose the shape with `draggable(...)`, the function exported in `Draggable.tsx`. For instance, `export default draggable(Rectangle);`.
+To endow the shape with draggable behavior, in your export, compose the shape with `draggable(...)`, the function exported in `Draggable.tsx`. For instance, `export default draggable(Rectangle);`.
 
 ***
 
@@ -66,15 +64,15 @@ import { IGPIPropsDraggable } from "./types";
 class Circle extends React.Component<IGPIPropsDraggable> {
   public render() {
     const props = this.props.shape;
-    const { dx, dy, onClick } = this.props;
+    const { onClick } = this.props;
     const { canvasSize } = this.props;
     const [x, y] = toScreen([props.x, props.y], canvasSize);
     const color = props.color[0];
     const alpha = props.color[1];
     return (
       <circle
-        cx={x - dx}
-        cy={y + dy}
+        cx={x}
+        cy={y}
         r={props.r}
         fill={color}
         fillOpacity={alpha}
