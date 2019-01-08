@@ -1,4 +1,4 @@
-To develop for the React Rendering Frontend (at the time of this writing, located in `src/react-renderer` in the `end-user` branch), get set up with Typescript and Node.
+To develop for the React Rendering Frontend (at the time of this writing, located in `src/react-renderer` in the `end-user` branch), get set up with Typescript (usually `npm install -g typescript`) and Node.
 
 Run `npm install` on first clone.
 
