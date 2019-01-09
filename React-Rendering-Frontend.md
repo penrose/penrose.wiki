@@ -22,9 +22,9 @@ You must also supply `MathJax` in the global scope of your dependent, as this is
 
 Now, you can include the rendering frontend using `import Renderer from "react-renderer";`. Its API is as follows:
 
-* Prop: `ws : WebSocket`: supply a websocket object to override the renderer instantiating its own redundant connection (useful if your dependent also needs to communicate with the server on the same socket).
-    * If you do this, you need to pass websocket `onmessage` events down yourself. Use a React ref and in your dependent, call the ref's `current.onMessage(e)` method.
-* Prop: `customButtons : boolean`: hides the autostep, resample, and download buttons so that you can use your own interface for them. To call the methods, use a React ref and call the ref's `current.autoStepToggle()`, `current.resample()`, and `current.download()` methods, respectively.
+* Prop: `lock: boolean`: disables user interactions (e,g drags). Useful for moments when the optimizer is busy.
+* Prop: `sendPacket(packet: string): void`: the canvas wants to send a WebSocket packet to the server. Passing it through is critical.
+* Method: `onMessage(e: MessageEvent): void`: You need to pass websocket `onmessage` events down yourself. Use a React ref and in your dependent, call the ref's `current.onMessage(e)` method.
 
 If you make changes to the rendering frontend, you usually only have to repeat the step, `npm run build-lib` in the renderer directory to trigger a hot reload for your dependents.
 
