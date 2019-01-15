@@ -1,0 +1,1 @@
+How does one model a domain? Roughly, the principle is that types are nouns, functions are verbs, and predicates are adjectives.
