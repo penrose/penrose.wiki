@@ -29,6 +29,7 @@
 
 ## For the domain implementer
 
+- [Writing an Element program](Writing-an-Element-program)
 - [Shape APIs](Shape-APIs)
 - [Extending the system](Extending-the-system)
 - [Notes on implementing the real analysis domain](https://github.com/penrose/penrose/wiki/Working-notes-on-implementing-the-real-analysis-domain)
