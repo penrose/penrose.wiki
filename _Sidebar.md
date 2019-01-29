@@ -14,7 +14,8 @@
 - [The Style compiler](How-the-Style-compiler-works)
 - [Labels](Labels-in-Penrose)
 - [Parsing](Parser-documentation)
-- [The Snap frontend](Snap-frontend)
+- [Syntactic sugar](Syntactic-sugar)
+
 ## For the Penrose implementer
 
 - [Building and running](Building-and-running)
