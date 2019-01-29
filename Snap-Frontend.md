@@ -1,1 +1,0 @@
-This page introduces our first supported frontend renderer based on [Snap.svg](http://snapsvg.io/).
