@@ -56,3 +56,8 @@ main = do
 * In the browser, use `console.log` (making sure the console displays all debug output).
 * Try `git bisect` or `git blame` to see how far back the bug goes or when it was introduced.
 * Did you forget a `break` statement in Javascript?
+
+
+---
+
+See also: [[Debugging Graphically]]
