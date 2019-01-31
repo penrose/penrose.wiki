@@ -67,6 +67,9 @@ Questions that require more discussion or to be addressed in future development:
 - To solve this, we first have to know the best way to represent Bezier curves in our Runtime? Currently, we only represent them as a list of point, which could be insufficient for optimization purposes 
 - We still need to parse the SVGs of TeX labels back into our Runtime representation in order to optimize them. Here's an SVG parser library I found: [svg-parser](https://github.com/elaye/svg-parser).
 
+## What happens if there are no labels?
+
+* Currently we automatically delete Text GPIs (in the Style translation) that use a label that has been specified to be `NoLabel` in Substance. (We do this to reduce the number of varying floats in the optimization.) However this strategy can lead to runtime access errors if another expression (e.g. an objective) refers to the Text GPI that has been auto-deleted.
 * In Style, how to design a mechanism for “don’t make a labeling objective in Style if A does not have a label”? Below are possible solutions:
   * `if x.labeled`, where `labeled` is a built-in field in a Substance object
   ```
