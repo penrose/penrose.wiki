@@ -2,7 +2,7 @@ You can find the real analysis DSL, Substance, and Style programs [here](https:/
 
 Here are the [example spec diagrams](https://github.com/penrose/penrose/issues/90).
 
-Here are some Penrose diagrams.
+Here are the corresponding Penrose diagrams.
 
 `runpenrose real-analysis-domain/spec-RA.sub real-analysis-domain/perpendicular-RA.sty real-analysis-domain/real-analysis.dsl`
 
