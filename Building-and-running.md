@@ -1,5 +1,6 @@
 Quick start: (tested on recent Macs with the latest GHC)
 
+_(We refer to the project root directory as `TOP` in this document)_
 * Navigate to `src/`
 * Compile the system by running `stack build` in `TOP`: <br />
 The stack output will tell you the location `X` of the Penrose binary in the following format: 
