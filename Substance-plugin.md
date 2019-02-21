@@ -8,17 +8,19 @@ Add `plugin "name"` as one line at the top of Style.
 
 ### For domain implementers: how to add a plugin
 
-Register the plugin in `Plugins` by adding an entry with the plugin name and a command to run to invoke the plugin. Recompile Penrose.
+Currently plugins live in `src/plugins`, each in its own directory. Make a directory there and compile your plugin if needed.
 
-Currently plugins live in `src/plugins`, each in its own directory. Compile your plugin if needed.
+Register the plugin in `Plugins` by adding an entry with the plugin name and a command to run to invoke the plugin. Recompile Penrose.
 
 Plugins read from `Sub-user.json` in their own directory and write to `Sub-instantiated.sub` in their own directory.
 
-Penrose sends the plugin a **JSON representation of the Substance program** via the file path above.
+Penrose sends the plugin a **JSON representation of the Substance program** via the file path above. Penrose expects a **desugared Substance program** back in the file path above.
 
-Penrose expects a **desugared Substance program** back in the file path above.
+### How Penrose handles plugins
 
-The Substance JSON schema is defined as the Haskell datatype `SubSchema` in `SubstanceJSON`.
+The Substance JSON schema is defined as the Haskell datatype `SubSchema` in `SubstanceJSON`. 
+
+Penrose will append the desugared Substance program to the original Substance program and parse + check the whole thing again.
 
 ### Plugin design pattern
 
