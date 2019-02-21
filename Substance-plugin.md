@@ -29,11 +29,9 @@ Instantiate all objects, then make sure the objects satisfy the constraints, kee
 ### Assumptions
 
 * JSON order may not correspond to Substance program order, so treat it as unordered
-* Plugin writer can refer to the Element program for the types of predicates and functions
+* Plugin writer will refer to the Element program for the names and types
 * Plugin writer never has to deal with nested expressions (Substance compiler handles naming intermediate expressions)
-* Plugin writer gets the binds, but it's only bound to one thing
-* Convention that first arg for predicates is the name, then args
-* Convention that first arg for functions is the bound name, then function name and args
+* Plugin writer gets the names of bound variables (such as `v` in `v := f(a, b)`)
 
 ### Example of what's sent to a plugin
 
