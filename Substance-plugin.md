@@ -14,7 +14,9 @@ Currently plugins live in `src/plugins`, each in its own directory. Compile your
 
 Plugins read from `Sub-user.json` in their own directory and write to `Sub-instantiated.sub` in their own directory.
 
-We send the plugin a JSON representation of the Substance program via the file path above, then expect a Substance program back in the file path above.
+Penrose sends the plugin a **JSON representation of the Substance program** via the file path above.
+
+Penrose expects a **desugared Substance program** back in the file path above.
 
 The Substance JSON schema is defined as the Haskell datatype `SubSchema` in `SubstanceJSON`.
 
