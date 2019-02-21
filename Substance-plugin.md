@@ -4,11 +4,11 @@ This page defines the interface between the Penrose runtime and an external plug
 
 ### For Substance-writers: how to use a plugin
 
-You can find the list of supported plugins in `Plugins`. To use one, add `plugin "name"` as one line at the top of Style. Penrose currently only supports using no plugins or 1 plugin.
+You can find the list of supported plugins in [`Plugins`](https://github.com/penrose/penrose/tree/plugin/src/plugins). To use one, add `plugin "name"` as one line at the top of Style. Penrose currently only supports using no plugins or 1 plugin.
 
 ### For domain implementers: how to add a plugin
 
-Currently plugins live in `src/plugins`, each in its own directory. Make a directory there and compile your plugin if needed.
+Currently plugins live in [`src/plugins`](https://github.com/penrose/penrose/blob/plugin/src/Plugins.hs), each in its own directory. Make a directory there and compile your plugin if needed.
 
 Register the plugin in `Plugins` by adding an entry with the plugin name, the path to the plugin, and a command to run to invoke the plugin from that path. For example: `("ddgjs", ("plugins/mesh-plugin", "node mesh-plugin.js"))`. Recompile Penrose.
 
