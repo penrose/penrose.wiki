@@ -10,7 +10,7 @@ Add `plugin "name"` as one line at the top of Style.
 
 Currently plugins live in `src/plugins`, each in its own directory. Make a directory there and compile your plugin if needed.
 
-Register the plugin in `Plugins` by adding an entry with the plugin name and a command to run to invoke the plugin. Recompile Penrose.
+Register the plugin in `Plugins` by adding an entry with the plugin name, the path to the plugin, and a command to run to invoke the plugin from that path. For example: `(ddgjs", ("plugins/mesh-plugin", "node mesh-plugin.js"))`. Recompile Penrose.
 
 Plugins read from `Sub-user.json` in their own directory and write to `Sub-instantiated.sub` in their own directory.
 
