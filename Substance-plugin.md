@@ -28,7 +28,7 @@ Instantiate all objects, then make sure the objects satisfy the constraints, kee
 
 ### Assumptions
 
-Most importantly, **Plugin writers are responsible for respecting the Substance specification**.
+Most importantly, **plugin writers are responsible for respecting the Substance specification**.
 
 For example, if a Substance writer writes
 ```
