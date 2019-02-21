@@ -28,6 +28,17 @@ Instantiate all objects, then make sure the objects satisfy the constraints, kee
 
 ### Assumptions
 
+Most importantly, **Plugin writers are responsible for respecting the Substance specification**.
+
+For example, if a Substance writer writes
+```
+Graph G
+Graph C := CycleIn(G)
+```
+
+Then plugins that instantiate the graph `G` with a concrete data structure are responsible for making sure that `G` has a cycle and that the cycle is named `C`.
+
+Other assumptions and conventions:
 * JSON order may not correspond to Substance program order, so treat it as unordered
 * Plugin writer will refer to the Element program for the names and types
 * Plugin writer never has to deal with nested expressions (Substance compiler handles naming intermediate expressions)
