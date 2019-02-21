@@ -4,7 +4,7 @@ This page defines the interface between the Penrose runtime and an external plug
 
 ### For Substance-writers: how to use a plugin
 
-Add `plugin "name"` as one line at the top of Style.
+Add `plugin "name"` as one line at the top of Style. Penrose currently only supports using no plugins or 1 plugin.
 
 ### For domain implementers: how to add a plugin
 
