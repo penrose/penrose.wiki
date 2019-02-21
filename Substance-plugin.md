@@ -12,9 +12,11 @@ Register the plugin in `Plugins` by adding an entry with the plugin name and a c
 
 Currently plugins live in `src/plugins`, each in its own directory. Compile your plugin if needed.
 
-Plugins read from `Sub-user.sub` in their own directory and write to `Sub-instantiated.sub` in their own directory.
+Plugins read from `Sub-user.json` in their own directory and write to `Sub-instantiated.sub` in their own directory.
 
 We send the plugin a JSON representation of the Substance program via the file path above, then expect a Substance program back in the file path above.
+
+The Substance JSON schema is defined as the Haskell datatype `SubSchema` in `SubstanceJSON`.
 
 ### Plugin design pattern
 
@@ -22,6 +24,7 @@ Instantiate all objects, then make sure the objects satisfy the constraints, kee
 
 ### Assumptions
 
+* JSON order may not correspond to Substance program order, so treat it as unordered
 * Plugin writer can refer to the Element program for the types of predicates and functions
 * Plugin writer never has to deal with nested expressions (Substance compiler handles naming intermediate expressions)
 * Plugin writer gets the binds, but it's only bound to one thing
@@ -74,28 +77,66 @@ Substance AST:
 JSON schema that's sent to plugin:
 
 ```
-{ 
-  objects :
-    [  0: ["Set", "A"]
-       1: ["Set", "B"]
-       2: ["Set", "C"]
-       3: ["Point", "p"]
+{
+  "constraints": {
+    "predicates": [
+      {
+        "pargNames": [
+          "C",
+          "p"
+        ],
+        "pname": "PointIn"
+      },
+      {
+        "pargNames": [
+          "A",
+          "B"
+        ],
+        "pname": "IsSubset"
+      }
+    ],
+    "functions": [
+      {
+        "fargNames": [
+          "p",
+          "C"
+        ],
+        "fname": "AddPoint",
+        "varName": "C"
+      },
+      {
+        "fargNames": [
+          "A",
+          "B"
+        ],
+        "fname": "Union",
+        "varName": "C"
+      }
     ]
-
-  constraints : 
-    { predicates: 
-      [ 0: ["IsSubset", "A", "B"],
-	1: ["PointIn", "C", "p"]
-      ],
-
-      functions: 
-      [ 0: ["C", "Union", "A", "B"],
-	1: ["C", "AddPoint", "p", "C"]
-      ]
+  },
+  "objects": [
+    {
+      "objName": "p",
+      "objType": "Point"
+    },
+    {
+      "objName": "C",
+      "objType": "Set"
+    },
+    {
+      "objName": "B",
+      "objType": "Set"
+    },
+    {
+      "objName": "A",
+      "objType": "Set"
     }
+  ]
 }
 ```
 
 ### Questions
 
-What to do about subtyping?
+* What to do about subtyping?
+* How to convert Substance forms that are currently not handles? (e.g. binding a variable, deconstructor, predicate inequality)
+* Converting parametrized types?
