@@ -10,7 +10,7 @@ You can find the list of supported plugins in [`Plugins`](https://github.com/pen
 
 Currently plugins live in [`src/plugins`](https://github.com/penrose/penrose/blob/plugin/src/Plugins.hs), each in its own directory. Make a directory there and compile your plugin if needed.
 
-Register the plugin in `Plugins` by adding an entry with the plugin name, the path to the plugin, and a command to run to invoke the plugin from that path. For example: `("ddgjs", ("plugins/mesh-plugin", "node mesh-plugin.js"))`. Recompile Penrose.
+Register the plugin in `Plugins` by adding an entry with the plugin name, the path to the plugin, and a command to run to invoke the plugin from that path. For example: `("ddgjs", ("plugins/mesh-plugin", "node mesh-plugin.js"))` (here is the source for the [mesh plugin](https://github.com/penrose/penrose/blob/plugin/src/plugins/mesh-plugin/mesh-plugin.js)). Recompile Penrose. 
 
 Plugins read from `Sub-user.json` in their own directory and write to `Sub-instantiated.sub` in their own directory.
 
@@ -87,7 +87,7 @@ Substance AST:
 ]
 ```
 
-JSON schema that's sent to plugin:
+JSON schema that's sent to plugin: (TODO: add Substance values and their types to schema)
 
 ```
 {
