@@ -153,3 +153,4 @@ JSON schema that's sent to plugin: (TODO: add Substance values and their types t
 * What to do about subtyping?
 * How to convert Substance forms that are currently not handles? (e.g. binding a variable, deconstructor, predicate inequality)
 * Converting parametrized types?
+* Eventually we want to support Substance programs that use multiple Element programs. How does that interact w/ using multiple plugins?
