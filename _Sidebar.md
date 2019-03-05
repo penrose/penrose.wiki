@@ -33,7 +33,7 @@
 - [Writing an Element program](Writing-an-Element-program)
 - [Shape APIs](Shape-APIs)
 - [Extending the system](Extending-the-system)
-- [Adding a Substance plugin](Adding-a-Substance-plugin)
+- [Adding a Substance plugin](Adding-and-using-Substance-plugins)
 - [Notes on implementing the real analysis domain](https://github.com/penrose/penrose/wiki/Working-notes-on-implementing-the-real-analysis-domain)
 
 ## For the end-user
