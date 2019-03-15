@@ -7,6 +7,8 @@ See instructions [here](https://github.com/penrose/penrose/blob/9fdeb5b540703318
 This has been tested on recent Macs with the latest GHC.
 
 _(We refer to the project root directory as `TOP` in this document)_
+
+* Clone the Penrose repository's master branch
 * Navigate to `src/`
 * Compile the system by running `stack build` in `TOP`: <br />
 The stack output will tell you the location `X` of the Penrose binary in the following format: 
