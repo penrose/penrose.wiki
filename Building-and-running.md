@@ -1,4 +1,10 @@
-Quick start: (tested on recent Macs with the latest GHC)
+## To use the Penrose development environment in Docker
+
+See instructions [here](https://github.com/penrose/penrose/blob/9fdeb5b540703318eafd4fa103272621fc997bd8/docker/README.md).
+
+## To install the Penrose development environment locally
+
+This has been tested on recent Macs with the latest GHC.
 
 _(We refer to the project root directory as `TOP` in this document)_
 * Navigate to `src/`
