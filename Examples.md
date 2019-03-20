@@ -2,7 +2,7 @@ Here are the main example program pairs that should work together: (written in t
 
 ## Simpler examples
 
-* One subset relationship: `runpenrose sub/twosets.sub sty/venn_comp.sty dsll/setTheory.dsl`
+* One subset relationship: `runpenrose sub/twosets.sub sty/venn.sty dsll/setTheory.dsl`
 
 <p align="center"> <img src="assets/one-subset.png" width=200px> </p>
 
