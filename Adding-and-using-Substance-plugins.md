@@ -14,7 +14,9 @@ Register the plugin in `Plugins` by adding an entry with the plugin name, the pa
 
 Plugins read from `Sub-user.json` in their own directory and write to `Sub-instantiated.sub` in their own directory.
 
-Penrose sends the plugin a **JSON representation of the Substance program** via the file path above. Penrose expects a **desugared Substance program** back in the file path above.
+Penrose sends the plugin a **JSON representation of the Substance program** via the file path above. Penrose expects a **desugared Substance program** back in the file path above. 
+
+Optionally, a plugin can output some values for a Style program to access. If a plugin named `plugin` outputs the file `value.json` following the schema `[StyVal]` defined in `SubstanceJSON`, then the values can be accessed in Style by the expression `plugin[string1][string2]`, for example `ddg[X.name]["x"]`. All values must be floating-point values for now.
 
 ### How Penrose handles plugins
 
@@ -24,7 +26,7 @@ Penrose will append the desugared Substance program to the original Substance pr
 
 ### Plugin design pattern
 
-Instantiate all objects, then make sure the objects satisfy the constraints, keeping some state along the way.
+Instantiate all objects, then make sure the objects satisfy the constraints, keeping some state along the way. For an example plugin and its approach, see `plugins/mesh-plugin/mesh-plugin.js`.
 
 ### Assumptions
 
@@ -146,6 +148,156 @@ JSON schema that's sent to plugin: (TODO: add Substance values and their types t
     }
   ]
 }
+```
+
+Example of `values.json` output for Style: (this is from the mesh plugin)
+
+```
+[
+  {
+    "nameVals": [
+      {
+        "propertyVal": -0.030517175058609514,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.22126884822375148,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K2_V3"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": -0.6160663027512623,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.10231779964600873,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K2_V4"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": -0.4773526601358564,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.7898209792012536,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K2_V1"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": 0.39444688949943707,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": -0.21759831048711886,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "j"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": -0.4389842283703116,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.37520412677253834,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K2_V0"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": -0.8148158801935028,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.32139702847899976,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K1_V0"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": 0.2353968693995263,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.5728854725993271,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K1_V5"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": 0.46395166109246766,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.9106473932316628,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K1_V4"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": -0.9319163965912227,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.5177498655768216,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "i"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": 0.06458739945363945,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": 0.003312517629638023,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K1_V2"
+  },
+  {
+    "nameVals": [
+      {
+        "propertyVal": -0.49822360746143435,
+        "propertyName": "x"
+      },
+      {
+        "propertyVal": -0.4081995633582829,
+        "propertyName": "y"
+      }
+    ],
+    "subName": "K1_V1"
+  }
+]
 ```
 
 ### Questions
