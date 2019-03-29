@@ -22,6 +22,7 @@
 - [Building and running](Building-and-running)
 - [Terminology](Terminology)
 - [Debugging](Debugging)
+- [Working with the optimizer](Working-with-the-optimizer)
 - [Testing](Testing)
 - [Parameters](Parameters)
 - [Performance and profiling](Performance-and-profiling)
