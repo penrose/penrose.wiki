@@ -183,19 +183,6 @@ Example of `values.json` output for Style: (this is from the mesh plugin)
   {
     "nameVals": [
       {
-        "propertyVal": -0.4773526601358564,
-        "propertyName": "x"
-      },
-      {
-        "propertyVal": 0.7898209792012536,
-        "propertyName": "y"
-      }
-    ],
-    "subName": "K2_V1"
-  },
-  {
-    "nameVals": [
-      {
         "propertyVal": 0.39444688949943707,
         "propertyName": "x"
       },
@@ -206,97 +193,7 @@ Example of `values.json` output for Style: (this is from the mesh plugin)
     ],
     "subName": "j"
   },
-  {
-    "nameVals": [
-      {
-        "propertyVal": -0.4389842283703116,
-        "propertyName": "x"
-      },
-      {
-        "propertyVal": 0.37520412677253834,
-        "propertyName": "y"
-      }
-    ],
-    "subName": "K2_V0"
-  },
-  {
-    "nameVals": [
-      {
-        "propertyVal": -0.8148158801935028,
-        "propertyName": "x"
-      },
-      {
-        "propertyVal": 0.32139702847899976,
-        "propertyName": "y"
-      }
-    ],
-    "subName": "K1_V0"
-  },
-  {
-    "nameVals": [
-      {
-        "propertyVal": 0.2353968693995263,
-        "propertyName": "x"
-      },
-      {
-        "propertyVal": 0.5728854725993271,
-        "propertyName": "y"
-      }
-    ],
-    "subName": "K1_V5"
-  },
-  {
-    "nameVals": [
-      {
-        "propertyVal": 0.46395166109246766,
-        "propertyName": "x"
-      },
-      {
-        "propertyVal": 0.9106473932316628,
-        "propertyName": "y"
-      }
-    ],
-    "subName": "K1_V4"
-  },
-  {
-    "nameVals": [
-      {
-        "propertyVal": -0.9319163965912227,
-        "propertyName": "x"
-      },
-      {
-        "propertyVal": 0.5177498655768216,
-        "propertyName": "y"
-      }
-    ],
-    "subName": "i"
-  },
-  {
-    "nameVals": [
-      {
-        "propertyVal": 0.06458739945363945,
-        "propertyName": "x"
-      },
-      {
-        "propertyVal": 0.003312517629638023,
-        "propertyName": "y"
-      }
-    ],
-    "subName": "K1_V2"
-  },
-  {
-    "nameVals": [
-      {
-        "propertyVal": -0.49822360746143435,
-        "propertyName": "x"
-      },
-      {
-        "propertyVal": -0.4081995633582829,
-        "propertyName": "y"
-      }
-    ],
-    "subName": "K1_V1"
-  }
+  ...
 ]
 ```
 
