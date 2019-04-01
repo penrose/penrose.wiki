@@ -13,9 +13,9 @@ To rebuild after a pull or checkout
 * Run `npm link` in react-renderer
 * Run `npm link react-renderer` in ide-frontend
 
-After making changes to renderer
-* Run `npm run build-lib` in react-renderer
-* Then it'll hot reload
+After making changes to renderer while it's running
+* Save file, then it'll hot reload
+* (When do we need to do `npm run build-lib` in react-renderer? Not sure.)
 
 Run either frontend
 * Run `npm start` in react-renderer or ide-frontend
