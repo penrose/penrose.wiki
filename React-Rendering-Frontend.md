@@ -4,6 +4,22 @@ Run `npm install` on first clone.
 
 Run `npm start` to open a hot-reloading environment in the browser.
 
+# Working with the renderers
+
+To rebuild after a pull or checkout
+* Run `npm install` in react-renderer
+* Run `npm install` in ide-frontend
+* Run `npm run build-lib` in react-renderer
+* Run `npm link` in react-renderer
+* Run `npm link react-renderer` in ide-frontend
+
+After making changes to renderer
+* Run `npm run build-lib` in react-renderer
+* Then it'll hot reload
+
+Run either frontend
+* Run `npm start` in react-renderer or ide-frontend
+
 # Debug Logging
 
 A scoped logger is available throughout the entire project. It's auto-enabled in the development context, and in production, can be enabled by setting the localstorage key `debug` to `renderer:*` (in addition to any other comma-separated debug scopes you want).
