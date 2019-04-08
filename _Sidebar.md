@@ -10,6 +10,10 @@
 - [Real analysis](The-real-analysis-domain)
 - [Meshes](The-mesh-domain)
 
+## Penrose Official User Guide (POUG)
+
+- _Coming soon!_
+
 ## How the system works
 
 - [The Style compiler](How-the-Style-compiler-works)
@@ -37,10 +41,6 @@
 - [Extending the system](Extending-the-system)
 - [Adding and using Substance plugins](Adding-and-using-Substance-plugins)
 - [Notes on implementing the real analysis domain](https://github.com/penrose/penrose/wiki/Working-notes-on-implementing-the-real-analysis-domain)
-
-## Penrose Official User Guide (POUG)
-
-- _Coming soon!_
 
 ## Projects
 
