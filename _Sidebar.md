@@ -38,9 +38,9 @@
 - [Adding and using Substance plugins](Adding-and-using-Substance-plugins)
 - [Notes on implementing the real analysis domain](https://github.com/penrose/penrose/wiki/Working-notes-on-implementing-the-real-analysis-domain)
 
-## For the end-user
+## Penrose Official User Guide (POUG)
 
-- _Docs coming soon!_
+- _Coming soon!_
 
 ## Projects
 
