@@ -31,6 +31,7 @@
 - [Parameters](Parameters)
 - [Performance and profiling](Performance-and-profiling)
 - [Frontend and adding shapes](React-Rendering-Frontend)
+- [Porting a shape to use the new transforms](Porting-a-shape)
 - [Writing and generating documentation](Writing-and-generating-documentation)
 - [Misc](Misc)
 
