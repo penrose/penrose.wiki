@@ -36,7 +36,7 @@ Let's say the shape name is called `x` (e.g. `x = AnchorPoint`). Here are the st
 * add new cases in `findComputedProperty` to compute the `transformation` and `polygon` properties 
   * this may need a bit of thought, e.g. a Line is ported as a polygon, not a polyline, because a line can have a thickness. Or a shape may have a fill, and if it doesn't have a fill, it should be a polygon with a hole in it.
 * recompile the system
-* make a test Style program called `sty/transform-x.sty` (usually I test it with `sub/twosets.sub`), style the Substance objects with a new shape called `xTransform`, and test that the system can run with the new Style program. Fix any runtime errors that happen.
+* make a test Style program called `sty/transform-x.sty` (usually I test it with `sub/twosets.sub`), style the Substance objects with a new shape called `xTransform`, and test that the system can run with the new Style program. This is to catch any compiler runtime errors.
 
 ## Porting a shape in the frontend
 
@@ -56,4 +56,4 @@ Now we want to draw the new shape in the frontend. The frontend is located in `r
 * test that shape is drawn correctly in the frontend
   * with and without default transforms and custom transforms
 * test that the polygon looks correct in the frontend
-* test that the energies work on the transformed shapes
+* test that the energies work on the transformed shapes (this is to catch any optimization runtime errors)
