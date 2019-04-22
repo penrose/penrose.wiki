@@ -7,7 +7,7 @@ runpenrose --config=opt-config/test.json sub/twosets.sub sty/transform-rect.sty 
 A configuration looks like this:
 
 ```
-{"useSecondOrder": false}
+{ "optMethod": "BFGS" }
 ```
 
 If no configuration is specified, the system uses `opt-config/default.json`.
