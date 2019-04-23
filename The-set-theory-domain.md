@@ -1,5 +1,5 @@
 Here we demonstrate the full capabilities of the set theory domain of Penrose. for that, we implemented the following generic files:
-* `set-theory.dsl`
+* `setTheory.dsl`
 * `set-theory-venn.sty`
 * `set-theory-tree.sty`
 
