@@ -8,6 +8,8 @@ To view the report: `src/` will contain a file called `penrose.prof`
 
 Take a look at the Haskell [performance checklist](https://github.com/haskell-perf/checklist) too.
 
+To use GHC flags: `stack build --profile --ghc-options="-Wall -Werror -O3"`
+
 ## To get better Haskell reports
 
 Try inlining functions, using `seq` to force evaluation, and setting cost centers. Also see the GHC guide on [profiling](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/profiling.html).
