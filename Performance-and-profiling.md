@@ -6,6 +6,8 @@ To run it: `stack exec -- <path-to-penrose-binary> +RTS -p -RTS <command-line fl
 
 To view the report: `src/` will contain a file called `penrose.prof` 
 
+Take a look at the Haskell [performance checklist](https://github.com/haskell-perf/checklist) too.
+
 ## To get better Haskell reports
 
 Try inlining functions, using `seq` to force evaluation, and setting cost centers. Also see the GHC guide on [profiling](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/profiling.html).
