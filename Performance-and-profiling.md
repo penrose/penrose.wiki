@@ -4,11 +4,19 @@ To build the system: `stack build --profile`
 
 To run it: `stack exec -- <path-to-penrose-binary> +RTS -p -RTS <command-line flags>`
 
-To view the report: `src/` will contain a file called `penrose.prof` 
+To view the profile: `src/` will contain a file called `penrose.prof` 
+
+## Performance
 
 Take a look at the Haskell [performance checklist](https://github.com/haskell-perf/checklist) too.
 
 To use GHC flags: `stack build --profile --ghc-options="-Wall -Werror -O3"`
+
+[Haskell performance resource](https://wiki.haskell.org/Performance)
+
+[Haskell performance suffers with overloading](https://wiki.haskell.org/Performance/Overloading)
+
+Strategy from ["High-performance Haskell"](https://www.dropbox.com/s/jnjwledvugna5ed/Screenshot%202019-04-30%2015.39.00.png?dl=0)
 
 ## To get better Haskell reports
 
