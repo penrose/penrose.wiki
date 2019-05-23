@@ -10,6 +10,7 @@ _(We refer to the project root directory as `TOP` in this document)_
 
 * Clone the Penrose repository's master branch
 * Navigate to `src/`
+* Run `stack install alex happy` to install Alex and Happy, which are external dependencies required by our system.
 * Compile the system by running `stack build` in `TOP`: <br />
 The stack output will tell you the location `X` of the Penrose binary in the following format: 
 "...Installing executable(s) in `X`".
