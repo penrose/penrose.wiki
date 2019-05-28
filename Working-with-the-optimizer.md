@@ -16,6 +16,10 @@ Available parameters can be found in the `OptConfig` type defined in `GenOptProb
 
 All functions involved in the optimization are passed a `config` parameter containing the configuration values passed in at runtime.
 
+# Parameters
+
+L-BFGS has a tunable parameter `defaultBfgsMemSize`: the number of correction vectors to store (higher m = more memory). The number is empirically determined (see Nocedal). With `m=0` it reduces to gradient descent; if `numSteps < m` then it's Newton's method. Try changing `m` if the optimization is behaving weirdly.
+
 TODO
 - optimization policies
 - output
