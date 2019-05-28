@@ -49,7 +49,7 @@ The positions of the camera and sphere in 3D are hardcoded, as is the direction 
 
 The diagram is drawn in 2D by doing the following:
 1. Translating in 3D so the camera is at the origin
-2. Doing a perspective projection (mapping `(x,y,z)` to `(x/z, y/z)`)--after step 1, this implicitly projects the sphere on a projective plane `z=1` (note: be careful that the sphere is at a sufficient distance from the projective plane)
+2. Doing a perspective projection (mapping `(x,y,z)` to `(x/z, y/z)`). After step 1, this divide implicitly projects the sphere on a projective plane `z=1`. (Note: be careful that the sphere is at a sufficient distance from the projective plane.)
 3. Multiplying by an arbitrary constant to convert from math space to screen space
 
 The diagram below shows the configuration of the objects after step 1.
@@ -58,7 +58,7 @@ The diagram below shows the configuration of the objects after step 1.
 
 A point on the sphere is rendered as a circle whose radius is scaled linearly, from the min/max `z` of the sphere to an arbitrary range such that the radius is larger as the point is closer to the camera.
 
-An arc is rendered by projecting each of its sample points to 2D and creating an open path.
+An arc is rendered by projecting each of its sample points to 2D and creating an open path connecting those points.
 
 Optimization can be performed on the 3D objects or on their projected 2D shapes.
 
