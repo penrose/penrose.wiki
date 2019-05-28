@@ -26,7 +26,7 @@ TODO
 
 `runpenrose geometry-domain/teaser.sub geometry-domain/spherical.sty geometry-domain/geometry.dsl`
 
-![image](https://user-images.githubusercontent.com/2762356/58450146-88e17b00-80c2-11e9-8061-13291af61381.png)
+![image](https://user-images.githubusercontent.com/2762356/58450309-3bb1d900-80c3-11e9-800c-9a359ae02961.png)
 
 TODO
 - [ ] drastically improve labeling
