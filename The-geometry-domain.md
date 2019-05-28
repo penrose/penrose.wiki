@@ -33,11 +33,17 @@ Domain files: https://github.com/penrose/penrose/tree/geometry/src/geometry-doma
 
 ## Spherical style
 
+`runpenrose geometry-domain/teaser.sub geometry-domain/spherical.sty geometry-domain/geometry.dsl`
+
 [see here](https://docs.google.com/presentation/d/1qcnKilkibXjoAf2nnjXkpMCPwx5eJ_YCfmoWjhQUCiA/edit#slide=id.g5a0581b6a5_0_102)
 
 ## Hyperbolic style
 
 TODO
+
+# Implementation
+
+![image](https://user-images.githubusercontent.com/2762356/58449995-d5788680-80c1-11e9-8375-f19ad2e83fc5.png)
 
 # Notes
 
