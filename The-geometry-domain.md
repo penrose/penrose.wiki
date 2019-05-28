@@ -71,6 +71,7 @@ https://pen-rose.slack.com/archives/C2EV1PHUH/p1530625935000426
 
 # Related work
 
+Fancy Euclid's "Elements" in TeX https://m.habr.com/ru/post/452520/
 https://en.wikipedia.org/wiki/Absolute_geometry
 http://poincare.matf.bg.ac.rs/~janicic/papers/2010-jar-gclc.pdf
 http://poincare.matf.bg.ac.rs/~janicic//gclc/
