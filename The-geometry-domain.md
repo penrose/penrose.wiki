@@ -31,6 +31,7 @@ TODO
 TODO
 - [ ] drastically improve labeling
 - [ ] make diagram look more 3D (e.g. visibility tests, shadows)
+- [ ] more general renderer
 
 ## Hyperbolic style
 
