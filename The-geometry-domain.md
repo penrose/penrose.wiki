@@ -38,7 +38,28 @@ TODO
 
 # Implementation
 
+This style draws a sphere of radius 1.
+
+The spherical style is implemented by performing spherical geometry operations in 3D Cartesian coordinates (XYZ, not polar coordinates, since polar coordinates are very poorly behaved for optimization) and enforcing that all points on the sphere have norm 1.
+
+An arc on a sphere, between two points `p` and `q` on the sphere, is drawn by walking the great circle including those points. This is done by forming an orthonormal basis at `p` and walking to `q`. Note that on a unit sphere, the angle between points is the length of the arc between them.
+
+The positions of the camera and sphere in 3D are hardcoded, as is the direction of the camera and the screen transform. The sphere is located at the origin with a radius of 1, and the camera is located at `(0, 0, -3)` looking down the positive z-axis, so the camera is at a distance of 2 from the sphere. 
+
+The diagram is drawn in 2D by doing the following:
+1. Translating in 3D so the camera is at the origin
+2. Doing a perspective projection (mapping `(x,y,z)` to `(x/z, y/z)`)--after step 1, this implicitly projects the sphere on a projective plane `z=1` (note: be careful that the sphere is at a sufficient distance from the projective plane)
+3. Multiplying by an arbitrary constant to convert from math space to screen space
+
+The diagram below shows the configuration of the objects after step 1.
+
 ![image](https://user-images.githubusercontent.com/2762356/58449995-d5788680-80c1-11e9-8375-f19ad2e83fc5.png)
+
+A point on the sphere is rendered as a circle whose radius is scaled linearly, from the min/max `z` of the sphere to an arbitrary range such that the radius is larger as the point is closer to the camera.
+
+An arc is rendered by projecting each of its sample points to 2D and creating an open path.
+
+Optimization can be performed on the 3D objects or on their projected 2D shapes.
 
 # Notes
 
