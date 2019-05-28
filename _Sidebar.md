@@ -10,6 +10,7 @@
 - [Real analysis](The-real-analysis-domain)
 - [Meshes](The-mesh-domain)
 - [Geometry](The-geometry-domain)
+- [Raytracing](The-raytracing-domain)
 - [All paths for testing](Paths-for-testing)
 
 ## Penrose Official User Guide (POUG)
