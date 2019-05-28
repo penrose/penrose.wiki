@@ -1,11 +1,3 @@
-# TODO
-
-Euclidean
-- [ ] Calculate angle bisector
-- [ ] Clean up code with 2-tuples
-- [ ] Draw bisector angle mark
-- [ ] Labels
-
 # Motivation
 
 * 3 different styles that give insight into the math
@@ -14,13 +6,6 @@ Euclidean
 * Lots of comparison libraries for evaluation
 * Can deploy the domain, e.g. to create the illustrated Euclid's elements
 * Makes for a great teaser figure
-
-# Design
-
-![image](https://user-images.githubusercontent.com/2762356/57315494-b0e04e80-70c1-11e9-9508-0ca72a75345b.png)
-![image](https://user-images.githubusercontent.com/2762356/57315508-b9d12000-70c1-11e9-8273-2e9d76e193a4.png)
-
-# Examples
 
 Domain files: https://github.com/penrose/penrose/tree/geometry/src/geometry-domain
 
@@ -31,11 +16,21 @@ Domain files: https://github.com/penrose/penrose/tree/geometry/src/geometry-doma
 ![image](https://user-images.githubusercontent.com/2762356/57315322-5646f280-70c1-11e9-8494-7ac326f97857.png)
 ![image](https://user-images.githubusercontent.com/2762356/57315333-5fd05a80-70c1-11e9-97a6-344694751f4f.png)
 
+TODO
+- [ ] Calculate angle bisector
+- [ ] Clean up code with 2-tuples
+- [ ] Draw bisector angle mark
+- [ ] Labels
+
 ## Spherical style
 
 `runpenrose geometry-domain/teaser.sub geometry-domain/spherical.sty geometry-domain/geometry.dsl`
 
-[see here](https://docs.google.com/presentation/d/1qcnKilkibXjoAf2nnjXkpMCPwx5eJ_YCfmoWjhQUCiA/edit#slide=id.g5a0581b6a5_0_102)
+![image](https://user-images.githubusercontent.com/2762356/58450146-88e17b00-80c2-11e9-8061-13291af61381.png)
+
+TODO
+- [ ] drastically improve labeling
+- [ ] make diagram look more 3D (e.g. visibility tests, shadows)
 
 ## Hyperbolic style
 
