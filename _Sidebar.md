@@ -9,6 +9,7 @@
 - [Linear algebra](The-linear-algebra-domain)
 - [Real analysis](The-real-analysis-domain)
 - [Meshes](The-mesh-domain)
+- [Geometry](The-geometry-domain)
 
 ## Penrose Official User Guide (POUG)
 
