@@ -71,10 +71,13 @@ A varying value is a value in the translation that is ultimately optimized. The 
 
 * If the path is to a field:
   * If the field is not a GPI (e.g. `X.val`), then if the Style-writer explicitly said it was varying (e.g. `X.val = ?`), then it's varying. Otherwise it's not (e.g. `X.val = f(Y.val)`).
-  * Otherwise, the path must be to a GPI (e.g. `X.shape = Circle { ... }`). A GPI is not a value in itself. So, we should look for every single continuous numeric property that the GPI could have and check if they are varying. For example, a `Circle` GPI has continuous base numeric properties `x`, `y`, `r`, and `strokeWidth`.
+  * Otherwise, the path must be to a GPI (e.g. `X.shape = Circle { ... }`). A GPI is not a value in itself. So, we should look for every single continuous numeric property that the GPI could have and check if they are varying. 
 
-* If the path is to a continuous numeric property: (for example, if the Style writer wrote `X.shape = Circle { x = ?; r = 10.0 }`, then we would look at all the properties of the circle, such as `X.shape.x`)
-  * If the property has not set by the Style writer and it's not an unoptimized numeric property, then it's varying, e.g. `X.shape.y` in the example. (An unoptimized numeric property is one that it's unintuitive to optimize even if left undeclared, so `X.shape.strokeWidth` would not be counted as varying. Instead, it's initialized with a sensible constant value.)
+For example, a `Circle` GPI has continuous base numeric properties `x`, `y`, `r`, and `strokeWidth`.
+If the Style writer wrote `X.shape = Circle { x = ?; r = 10.0 }`, then we would look at all the properties of the Circle GPI, including the ones that the Style writer did not set: `X.shape.x`, `X.shape.y`, `X.shape.r`, and `X.shape.strokeWidth`.
+
+* If the path is to a continuous numeric property: 
+  * If the property was NOT set by the Style writer and it's not an unoptimized numeric property, then it's varying, e.g. `X.shape.y` in the example. (An unoptimized numeric property is one that it's unintuitive to optimize even if left undeclared, so `X.shape.strokeWidth` would not be counted as varying. Instead, it's initialized with a sensible constant value.)
   * Otherwise, only if the property has been set by the Style writer to be varying (e.g. `X.shape.x` in the example would count), then it's varying. So in the example, `X.shape.r` is not varying, because it's been set to a constant.
 
 NOTE: this policy may become more complicated to deal with the degrees of freedom in the new transform system, as well as derived properties.
