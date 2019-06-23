@@ -47,7 +47,7 @@ data Value a = ... -- Defined in Shapes: a fully-evaluated Style expression, whi
 
 To generate the initial state, the following steps are taken in `GenOptProblem`:
 
-1. Find the varying paths in the translation (all uninitialized floats)
+1. Find the varying paths in the translation (basically, all uninitialized floats--though see the next section for more detail)
 2. Find the uninitialized paths in the translation (all uninitialized non-floats **and** label dimensions, determined by `pendingProperties` in `Shape` module).
 3. Find all the paths corresponding to all properties of all GPIs
 4. Modify the translation so that all the varying fields (floats) are sampled, and no longer marked as `OPTIMIZED` (fields can't be categorical and sampled)
@@ -64,6 +64,20 @@ To generate the objective function, the following steps are taken in `GenOptProb
 [1] For example, if one of the functions was `center(x.shape, y.shape.y, 1 + 2)`, it will evaluate `x.shape`, then `y.shape.y`, then `1 + 2`, recursively caching the result of each evaluation in the translation for this optimization step.
 
 [2] The gradient is taken of this overall objective function with respect to `varyingState`. Because all floats are polymorphic, autodiff is automatically taken with respect to the intermediate expressions/computations. See internal documents on the computational graph for more about how this works.
+
+## How varying values are determined
+
+A varying value is a value in the translation that is ultimately optimized. The function `findVarying` determines what values are varying by walking along every path in the translation and looking at what kind of path it is.
+
+* If the path is to a field:
+  * If the field is not a GPI (e.g. `X.val`), then if the Style-writer explicitly said it was varying (e.g. `X.val = ?`), then it's varying. Otherwise it's not (e.g. `X.val = f(Y.val)`).
+  * Otherwise, the path must be to a GPI (e.g. `X.shape = Circle { ... }`). A GPI is not a value in itself. So, we should look for every single continuous numeric property that the GPI could have and check if they are varying. For example, a `Circle` GPI has continuous base numeric properties `x`, `y`, `r`, and `strokeWidth`.
+
+* If the path is to a continuous numeric property: (for example, if the Style writer wrote `X.shape = Circle { x = ?; r = 10.0 }`, then we would look at all the properties of the circle, such as `X.shape.x`)
+  * If the property has not set by the Style writer and it's not an unoptimized numeric property, then it's varying, e.g. `X.shape.y` in the example. (An unoptimized numeric property is one that it's unintuitive to optimize even if left undeclared, so `X.shape.strokeWidth` would not be counted as varying. Instead, it's initialized with a sensible constant value.)
+  * Otherwise, only if the property has been set by the Style writer to be varying (e.g. `X.shape.x` in the example would count), then it's varying. So in the example, `X.shape.r` is not varying, because it's been set to a constant.
+
+NOTE: this policy may become more complicated to deal with the degrees of freedom in the new transform system, as well as derived properties.
 
 ## Representations of the state
 
