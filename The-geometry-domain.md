@@ -65,18 +65,29 @@ Optimization can be performed on the 3D objects or on their projected 2D shapes.
 # Notes
 
 http://www.cs.cmu.edu/~kmcrane/Projects/Other/ConformalGeometryOfSimplicialSurfaces.pdf (Figure 15)
+
 ftp://ftp.math.tu-berlin.de/pub/Lehre/GeometryI/WS07/geometry1_ws07.pdf
+
 https://pen-rose.slack.com/archives/C2EV1PHUH/p1530381342000010
+
 https://pen-rose.slack.com/archives/C2EV1PHUH/p1530625935000426
 
 # Related work
 
 Fancy Euclid's "Elements" in TeX https://m.habr.com/ru/post/452520/
+
 https://en.wikipedia.org/wiki/Absolute_geometry
+
 http://poincare.matf.bg.ac.rs/~janicic/papers/2010-jar-gclc.pdf
+
 http://poincare.matf.bg.ac.rs/~janicic//gclc/
+
 http://www.eukleides.org/circle.html
+
 https://www.c82.net/euclid/book1/
+
 http://euclid.js.org/parse.html
+
 https://rabbitear.org/docs/math.php
+
 http://www.anandthakker.net/
