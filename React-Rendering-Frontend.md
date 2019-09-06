@@ -20,6 +20,7 @@ After making changes to renderer while it's running
 
 Run either frontend
 * Run `npm start` in react-renderer or ide-frontend
+* For the IDE, you should concurrently run `bash scripts/domain-server.sh` in the `penrose/` dir yourself. Doing this automatically is planned in the future.
 
 # Debug Logging
 
