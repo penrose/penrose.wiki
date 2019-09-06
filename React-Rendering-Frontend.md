@@ -10,18 +10,18 @@ If you haven't done so yet, clone `penrose-ide` at the same level as `penrose`.
 
 To rebuild after a pull or checkout
 * Run `npm install` in react-renderer
-* Run `npm install` in ide-frontend
+* Run `npm install` in penrose-ide
 * Run `npm install` in substance-languageservice
 * Run `npm run build-lib` in react-renderer
 * Run `npm link` in react-renderer
-* Run `npm link react-renderer` in ide-frontend
+* Run `npm link react-renderer` in penrose-ide
 
 After making changes to renderer while it's running
 * Save file, then it'll hot reload
 * Run `npm run build-lib` to load changes in `react-renderer`
 
 Run either frontend
-* Run `npm start` in react-renderer or ide-frontend
+* Run `npm start` in react-renderer or penrose-ide
 * For the IDE, you should concurrently run `bash scripts/domain-server.sh` in the `penrose/` dir yourself. Doing this automatically is planned in the future.
 
 # Debug Logging
