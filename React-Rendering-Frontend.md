@@ -6,6 +6,8 @@ Run `npm start` to open a hot-reloading environment in the browser.
 
 # Working with the renderers
 
+If you haven't done so yet, clone `penrose-ide` at the same level as `penrose`.
+
 To rebuild after a pull or checkout
 * Run `npm install` in react-renderer
 * Run `npm install` in ide-frontend
