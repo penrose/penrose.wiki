@@ -35,3 +35,10 @@ NOTE: `stack` will sometimes unregister packages without warning you, resulting 
 
 * [First time] execute `make` in `src/`
 
+## If you've already got everything set up
+
+```
+stack build [--profile] [--fast]
+stack install [--profile] [--fast]
+[Penrose executable] [args]
+```
