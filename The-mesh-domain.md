@@ -1,4 +1,6 @@
-See pull request [here](https//github.com/penrose/penrose/pull/187).
+See notes [here](https://www.cs.cmu.edu/~kmcrane/Projects/DDG/paper.pdf) (p7).
+
+See pull request [here](www.github.com/penrose/penrose/pull/187).
 
 `runpenrose mesh-domain/Figure1.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
 
