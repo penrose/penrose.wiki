@@ -2,7 +2,11 @@ To list new style/substance/domain programs in the IDE, encode it in the registr
 
 # Custom branch
 
-If you want to see your changes that aren't on `master`, navigate to the IDE url but with `?branch=mybranch` at the end, where your desired branch is `mybranch`.
+If you want to see your changes that aren't on `master`, navigate to the IDE url but with
+
+```?branch=mybranch```
+
+at the end, where your desired branch is `mybranch`.
 
 # Adding a substance program
 
