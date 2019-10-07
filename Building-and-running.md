@@ -1,3 +1,10 @@
+## If you've already got everything set up
+
+```
+stack install [--profile] [--fast]
+[Penrose executable] [args]
+```
+
 ## To use the Penrose development environment in Docker
 
 See instructions [here](https://github.com/penrose/penrose/blob/9fdeb5b540703318eafd4fa103272621fc997bd8/docker/README.md).
@@ -34,11 +41,3 @@ NOTE: `stack` will sometimes unregister packages without warning you, resulting 
 ## Alloy support (currently deprecated)
 
 * [First time] execute `make` in `src/`
-
-## If you've already got everything set up
-
-```
-stack build [--profile] [--fast]
-stack install [--profile] [--fast]
-[Penrose executable] [args]
-```
