@@ -32,7 +32,7 @@ Edit `examples/styleLibrary.json` with an object satisfying the following keys:
 
 * `label`: the style program's name (can include spaces)
 
-* `icon`: Optional, but strongly recommended. It should be a square and have the properties `width="100%" height="100%"` in `<svg width="100%" height="100%"...`. [Follow the procedures for adding an image](#Adding-an-image).
+* `icon`: Optional, but strongly recommended icon URL. It should be a square and have the properties `width="100%" height="100%"` in `<svg width="100%" height="100%"...`. [Follow the procedures for adding an image](#Adding-an-image).
 
 * `element`: The ID of the element program this `.sty` requires. Find this correspondence with the `value` and `label` keys in `examples/elementLibrary.json`
 
@@ -48,7 +48,7 @@ Edit `examples/elementLibrary.json` with an object satisfying the following keys
 
 * `label`: the domain's name (can include spaces)
 
-* `icon`: Optional, but strongly recommended. It should be a square and have the properties `width="100%" height="100%"` in `<svg width="100%" height="100%"...`. [Follow the procedures for adding an image](#Adding-an-image).
+* `icon`: Optional, but strongly recommended icon URL. It should be a square and have the properties `width="100%" height="100%"` in `<svg width="100%" height="100%"...`. [Follow the procedures for adding an image](#Adding-an-image).
 
 * `uri`: the relative path to the `.dsl` file from `examples/`
 
