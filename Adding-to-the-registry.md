@@ -38,6 +38,8 @@ Edit `examples/styleLibrary.json` with an object satisfying the following keys:
 
 * `uri`: the relative path to the `.sty` file from `examples/`
 
+The style should appear everywhere styles are listed.
+
 # Adding a domain program
 
 Edit `examples/elementLibrary.json` with an object satisfying the following keys:
@@ -50,7 +52,7 @@ Edit `examples/elementLibrary.json` with an object satisfying the following keys
 
 * `uri`: the relative path to the `.dsl` file from `examples/`
 
-The substance should appear in the IDE's `examples` tab.
+The domain should appear everywhere domains are listed.
 
 # Adding an image
 
