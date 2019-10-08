@@ -6,7 +6,7 @@ If you want to see your changes that aren't on `master`, navigate to the IDE url
 
 ```?branch=mybranch```
 
-at the end, where your desired branch is `mybranch`.
+at the end, where your desired branch is `mybranch`. Here's an example: `https://use.penrose.ink/?branch=paper-example`
 
 # Adding a substance program
 
