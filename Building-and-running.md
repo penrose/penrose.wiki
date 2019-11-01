@@ -1,8 +1,10 @@
 ## If you've already got everything set up
 
+Navigate to `penrose/examples` and run the following:
+
 ```
 stack install [--profile] [--fast]
-.../penrose/examples/> [Penrose executable] [args]
+[Penrose executable] [sub] [sty] [domain]
 ```
 
 ## To use the Penrose development environment in Docker
