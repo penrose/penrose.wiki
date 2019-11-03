@@ -4,7 +4,9 @@ To build the system: `stack build --profile`
 
 To run it: `stack exec -- <path-to-penrose-binary> +RTS -p -RTS <command-line flags>`
 
-To view the profile: `src/` will contain a file called `penrose.prof` 
+e.g. `stack exec -- /Users/$USERNAME/.local/bin/penrose +RTS -p -RTS linear-algebra-domain/vectorsAddition-3.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+
+To view the profile: `examples/` will contain a file called `penrose.prof` 
 
 ## Performance
 
