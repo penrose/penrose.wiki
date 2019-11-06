@@ -36,6 +36,7 @@
 - [Frontend and adding shapes](React-Rendering-Frontend)
 - [Porting a shape to use the new transforms](Porting-a-shape)
 - [Writing and generating documentation](Writing-and-generating-documentation)
+- [Adding examples to the deployed IDE](Adding-new-Penrose-examples-(on-a-branch)-to-the-deployed-IDE)
 - [Misc](Misc)
 
 ## For the domain implementer
