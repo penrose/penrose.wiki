@@ -318,6 +318,10 @@ Set x {
 ```
 - For every `Set`, there are two shapes associated with it, labed as `shape` and `arr`
 
+## Syntactic sugar
+
+The list of tokens is defined in `SubstanceTokenizer.x`. If the lexing fails, try adding any symbols used in the new syntactic sugar to the list of symbols and recompile the system.
+
 ## TODO list
 
 - Better internal naming convention for Substance constraints
