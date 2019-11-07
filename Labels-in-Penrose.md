@@ -7,6 +7,13 @@ f: A -> B
 AutoLabel A, B
 Label f $\sum_i^n \frac{x^2}{10}$
 ```
+
+To set a label in Style, you'll need to escape symbols, but otherwise things work normally. For example, to set a custom label:
+
+```
+override f.text.string = "\\text{surjection}"
+```
+
 ## Label DSL spec
 
 * We support three kinds of statements in our labeling DSL: 
