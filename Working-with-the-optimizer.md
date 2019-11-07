@@ -25,3 +25,7 @@ TODO
 - output
 - weights
 - debugging
+
+# Writing objectives and constraints
+
+The asymptotic behavior of the function can matter a great deal (e.g. x^2 vs x^2), as seen [here](https://github.com/penrose/penrose/pull/278#discussion_r343318464).
