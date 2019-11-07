@@ -23,6 +23,8 @@ gradf state -- see the NaNs
 * Did you swap or mistype `x` and `y` or a coordinate index?
 * **WARNING: may rebuild all dependencies**: Try compiling with `stack build --profile`, which will give stack traces when errors are thrown
 * Try asking GHC to show type defaults: `stack build --ghc-options -Wtype-defaults`
+* Load a module to test functions: `stack ghci [--profile]; :l Penrose.ModuleName`
+* For runtime errors, run the binary with a stack trace, for example: [more info](https://wiki.haskell.org/Debugging) `stack exec -- /Users/USERNAME/.local/bin/penrose +RTS -p -xc -RTS examples/geometry-domain/teaser.sub examples/geometry-domain/hyperbolic.sty examples/geometry-domain/geometry.dsl`
 
 ### Debugging optimization
 
