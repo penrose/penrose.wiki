@@ -37,6 +37,8 @@ TODO
 
 We draw in the Poincare disk model. A point lies on the hyperboloid of two sheets: `x^2 + y^2 - z^2 = -1`, where `z > 0`. That is, `<p, p>_L = 1` (where `<., .>_L` denotes the Lorenz inner product).
 
+The overall approach here is very close to that of measuring quantities on a sphere using geodesics.
+
 **To draw a point on the hyperboloid**, we construct a point that satisfies the hyperboloid by construction: the `x` and `y` coordinate are varying, and the `z` coordinate is calculated to lie on the hyperboloid. Then, since the points that are sampled are liable to look like ideal points (because `x` and `y` are much larger than one, we optimize the norm squared of `[x,y]` to be less than some constant (currently `5`). 
 
 Then we project the point on the hyperboloid into screen space as follows:
@@ -65,19 +67,20 @@ Then we project the point on the hyperboloid into screen space as follows:
 
 **To draw a perpendicular mark**, this is actually a little tricky because the mark needs to look perpendicular in 2D space, so we actually walk along the two "legs" of the perpendicular rays in hyperboloid space, project them into screen space, and then draw the perpendicular mark in screen space.
 
-**To measure an angle given three vectors on the hyperboloid**, use the hyperbolic law of cosines.
+**To find the tangent plane at a point on the hyperboloid**: note that the tangent plane is defined by two basis vectors `(e1, e2)` at a point `p`. To find those two basis vectors, given two other points `q` and `r` on the hyperboloid:
 
-**To find the tangent vectors at a point**, TODO.
+- Find the tangent vectors `tq` and `tr` toward each of those points via hyperbolic Gram-Schmidt (which yields a vector in the plane of each of those points). 
+- Then the first basis vector is either tangent vector, you can Lorentz-cross-product the tangents to get a normal, then Lorentz-cross-product the first two again to get the second (orthogonal) basis vector.
 
-**To draw an arc of a circle centerd at a point** (e.g. angle mark), 
+Note that using those basis vectors to walk a geodesic will move from `e1` toward `e2`.
 
-- Given the basis `(e1, e2)` (found via the hyperbolic Gram-Schmidt procedure earlier), we can get a vector `e` in the tangent plane at angle `theta` from `e1` towards `e2` by
- 
-`e = e1*cos(theta) + e2*sin(theta)`. (Maybe you have to normalize here to make sure that it's unit?) [NOTE: NOT cosh, sinh]
+**To measure an angle between two geodesics, given three vectors on the hyperboloid**, use the hyperbolic law of cosines. (Not sure why the implementation required two legs of the triangle to be equal)
 
-- From here, use the arc length parameterized geodesics we have. They say that the point at distance `r` from `P` in the direction of the unit tangent vector e is:
- 
-`P * cosh(r) + e * sinh(r) `
+**To draw an arc of a circle centered at a point** (e.g. angle mark), 
+
+- Given the basis `(e1, e2)` (found via the hyperbolic Gram-Schmidt procedure earlier), we can get a vector `e` in the tangent plane at angle `theta` from `e1` towards `e2` by `e = e1*cos(theta) + e2*sin(theta)`. (Maybe you have to normalize here to make sure that it's unit?)
+
+- From here, use the arc length parameterized geodesics we have. They say that the point at distance `r` from `P` in the direction of the unit tangent vector e is: `P * cosh(r) + e * sinh(r) `
  
 - So, feed `e` into `P*cosh(r) + e*sinh(r)` to get the point at radius `r` and angle `theta`. 
 
@@ -87,7 +90,7 @@ Then we project the point on the hyperboloid into screen space as follows:
 
 **To draw an angle wedge**, also walk along the legs of the angle, but reverse one of the paths.
 
-**To label the points**:
+**To label the points via optimization**:
 
 * For making sure text doesn't overlap curve: first, downsample the curve, then make a repel objective between every point sample and the center of the text bbox
 * I still use the constraint that places a text box at a distance from a vertex via the signed distance from bbox to point. (So this is NOT point-to-point. It's too hard to get that nice placement with repel and near objectives only, which are imprecise.) I just lowered the padding factor
@@ -99,11 +102,11 @@ Also everything is still all jointly optimized.
 
 (Another note about repel objectives: they tend to "add up" to extra padding where curves intersect, whereas constraints give better visual results)
 
-Notes:
+**Implementation notes**:
 * Note that the distance, norm, angle, dot product, cross product, projection, Gram-Schmidt, etc. all have to be done differently in Lorenz space, and they all have to use the right implementation (flipping the last sign).
 * To calculate the norm of a vector, take the absolute value before you sqrt, otherwise the norm may be negative (?).
 
-Related docs: 
+**Related docs**: 
 * [Messy notes](https://docs.google.com/document/d/18H3ieQK3B3SlnwMDxDJUMEbzbCGfMa_E6A-mmUqEclg/edit)
 * [GitHub issue](https://github.com/penrose/TOG-2019/issues/5)
 * [Hyperbolic grid & question about drawing circles in Poincaré model](https://groups.google.com/forum/#!topic/penrose-team/scf1jlHITEs)
