@@ -37,32 +37,71 @@ TODO
 
 We draw in the Poincare disk model. A point lies on the hyperboloid of two sheets: `x^2 + y^2 - z^2 = -1`, where `z > 0`. That is, `<p, p>_L = 1` (where `<., .>_L` denotes the Lorenz inner product).
 
-**To draw a point on the hyperboloid**, we construct a point that satisfies the hyperboloid by construction: the `x` and `y` coordinate are varying, and the `z` coordinate is calculated to lie on the hyperboloid. Then, since the points that are sampled are liable to look like ideal points (because `x` and `y` are much larger than one, we optimize the norm squared of `[x,y]` to be less than some constant (currently `5`).
+**To draw a point on the hyperboloid**, we construct a point that satisfies the hyperboloid by construction: the `x` and `y` coordinate are varying, and the `z` coordinate is calculated to lie on the hyperboloid. Then, since the points that are sampled are liable to look like ideal points (because `x` and `y` are much larger than one, we optimize the norm squared of `[x,y]` to be less than some constant (currently `5`). 
 
-**To draw a geodesic (shortest path) between two points**, it's very similar to the sphere. 
+Then we project the point on the hyperboloid into screen space as follows:
 
-**To draw a perpendicular bisector of a geodesic**, 
+- project it onto the Poincare disk: `[x, y, z] |-> [x / (z + 1), y / (z + 1)]`
+- convert from math space to screen space by multiplying `[x, y]` by a constant (currently `200`)
 
-**To draw a perpendicular mark**,
+**To understand a vector on the hyperboloid**, imagine the line from the origin to the point on the hyperboloid in R^2.
 
-**To draw an arc of a circle** (e.g. angle mark), 
+**To draw a geodesic (shortest path) between two points**, it's very similar to the sphere. Basically we "slice" the hyperboloid in their shared plane and use an arc-length parametrization to walk the hyperboloid along that slice.
 
-- Given the basis (e1,e2) we can get a vector e in the tangent plane at angle theta from e1 towards e2 by
+- Denote the Lorenz inner product `x1y1 + x2y2 - x3y3` as <`x, y>L`.
+- Assuming `a` and `b` lie on the hyperboloid (`x^2 + y^2 - z^2 = -1`, `z > 0`)
+- For a vector `v` on the hyperboloid, `<v, v>L = -1`
+- If we start with two vectors `a`, `b` on the hyperboloid, then we find an orthonormal basis for the plane that they span by using Gram-Schmidt:
+  - `e1 = a`
+  - `e2 = normalize(b + <a, b>L * a)`
+  - (note the sign change: `b + proj_a(b)`, NOT `-`)
+- `e2` is the unit tangent vector at `a` in the direction of `b`. (This is a general method for finding that tangent vector)
+- (See the picture on the blackboard)
+- Then we walk starting at `a` to `b`, using `e1 cosh d + e2 sinh d`, where `d` is the hyperbolic distance between `a` and `b`
+
+**To draw a triangle**, we draw three geodesics.
+
+**To draw a perpendicular bisector of a geodesic**, we first walk halfway along the geodesic. Then, we turn 90 degrees and walk by some length in that direction. To turn 90 degrees, we can just use the Lorenz cross product (which just changes the sign of the last element of a normal cross product), normalized.
+
+**To draw a perpendicular mark**, this is actually a little tricky because the mark needs to look perpendicular in 2D space, so we actually walk along the two "legs" of the perpendicular rays in hyperboloid space, project them into screen space, and then draw the perpendicular mark in screen space.
+
+**To measure an angle given three vectors on the hyperboloid**, use the hyperbolic law of cosines.
+
+**To find the tangent vectors at a point**, TODO.
+
+**To draw an arc of a circle centerd at a point** (e.g. angle mark), 
+
+- Given the basis `(e1, e2)` (found via the hyperbolic Gram-Schmidt procedure earlier), we can get a vector `e` in the tangent plane at angle `theta` from `e1` towards `e2` by
  
 `e = e1*cos(theta) + e2*sin(theta)`. (Maybe you have to normalize here to make sure that it's unit?) [NOTE: NOT cosh, sinh]
 
-- From here, use the arc length parameterized geodesics we have. They say that the point at distance r from P in the direction of the unit tangent vector e is:
+- From here, use the arc length parameterized geodesics we have. They say that the point at distance `r` from `P` in the direction of the unit tangent vector e is:
  
-`P*cosh(r) + e*sinh(r) `
+`P * cosh(r) + e * sinh(r) `
  
-- So, feed e (?) into P*cosh(r) + e*sinh(r) to get the point at radius r and angle theta. 
+- So, feed `e` into `P*cosh(r) + e*sinh(r)` to get the point at radius `r` and angle `theta`. 
 
-- Now vary theta to get your arc.
+- Now vary `theta` to get your arc.
 
-**To draw an angle bisector**, 
+**To draw an angle bisector**, use the arc function but just walk halfway.
+
+**To draw an angle wedge**, also walk along the legs of the angle, but reverse one of the paths.
+
+**To label the points**:
+
+* For making sure text doesn't overlap curve: first, downsample the curve, then make a repel objective between every point sample and the center of the text bbox
+* I still use the constraint that places a text box at a distance from a vertex via the signed distance from bbox to point. (So this is NOT point-to-point. It's too hard to get that nice placement with repel and near objectives only, which are imprecise.) I just lowered the padding factor
+* Pointwise repel between all vertices (not labels, just points) so the diagram looks more spread-out
+
+Note that all curves are generated in hyperbolic space, so points in screen space are going to "bunch" near the ends, which might interfere w/ any pointwise methods; I don't resample the curve uniformly by arc length.
+
+Also everything is still all jointly optimized.
+
+(Another note about repel objectives: they tend to "add up" to extra padding where curves intersect, whereas constraints give better visual results)
 
 Notes:
-* To calculate the norm of a vector, take the absolute value before you sqrt, otherwise the norm may be negative (?)
+* Note that the distance, norm, angle, dot product, cross product, projection, Gram-Schmidt, etc. all have to be done differently in Lorenz space, and they all have to use the right implementation (flipping the last sign).
+* To calculate the norm of a vector, take the absolute value before you sqrt, otherwise the norm may be negative (?).
 
 Related docs: 
 * [Messy notes](https://docs.google.com/document/d/18H3ieQK3B3SlnwMDxDJUMEbzbCGfMa_E6A-mmUqEclg/edit)
