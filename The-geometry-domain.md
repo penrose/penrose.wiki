@@ -35,9 +35,9 @@ TODO
 
 ## Hyperbolic style
 
-We draw in the (TODO) model.
+We draw in the Poincare disk model. A point lies on the hyperboloid of two sheets: `x^2 + y^2 - z^2 = -1`, where `z > 0`. That is, `<p, p>_L = 1` (where `<., .>_L` denotes the Lorenz inner product).
 
-**To draw a point on the hyperboloid**, 
+**To draw a point on the hyperboloid**, we construct a point that satisfies the hyperboloid by construction: the `x` and `y` coordinate are varying, and the `z` coordinate is calculated to lie on the hyperboloid. Then, since the points that are sampled are liable to look like ideal points (because `x` and `y` are much larger than one, we optimize the norm squared of `[x,y]` to be less than some constant (currently `5`).
 
 **To draw a geodesic (shortest path) between two points**, it's very similar to the sphere. 
 
@@ -64,7 +64,10 @@ We draw in the (TODO) model.
 Notes:
 * To calculate the norm of a vector, take the absolute value before you sqrt, otherwise the norm may be negative (?)
 
-More messy notes: [Doc](https://docs.google.com/document/d/18H3ieQK3B3SlnwMDxDJUMEbzbCGfMa_E6A-mmUqEclg/edit)
+Related docs: 
+* [Messy notes](https://docs.google.com/document/d/18H3ieQK3B3SlnwMDxDJUMEbzbCGfMa_E6A-mmUqEclg/edit)
+* [GitHub issue](https://github.com/penrose/TOG-2019/issues/5)
+* [Hyperbolic grid & question about drawing circles in Poincaré model](https://groups.google.com/forum/#!topic/penrose-team/scf1jlHITEs)
 
 # Implementation
 
