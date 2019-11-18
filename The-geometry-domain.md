@@ -35,7 +35,36 @@ TODO
 
 ## Hyperbolic style
 
-TODO
+We draw in the (TODO) model.
+
+**To draw a point on the hyperboloid**, 
+
+**To draw a geodesic (shortest path) between two points**, it's very similar to the sphere. 
+
+**To draw a perpendicular bisector of a geodesic**, 
+
+**To draw a perpendicular mark**,
+
+**To draw an arc of a circle** (e.g. angle mark), 
+
+- Given the basis (e1,e2) we can get a vector e in the tangent plane at angle theta from e1 towards e2 by
+ 
+`e = e1*cos(theta) + e2*sin(theta)`. (Maybe you have to normalize here to make sure that it's unit?) [NOTE: NOT cosh, sinh]
+
+- From here, use the arc length parameterized geodesics we have. They say that the point at distance r from P in the direction of the unit tangent vector e is:
+ 
+`P*cosh(r) + e*sinh(r) `
+ 
+- So, feed e (?) into P*cosh(r) + e*sinh(r) to get the point at radius r and angle theta. 
+
+- Now vary theta to get your arc.
+
+**To draw an angle bisector**, 
+
+Notes:
+* To calculate the norm of a vector, take the absolute value before you sqrt, otherwise the norm may be negative (?)
+
+More messy notes: [Doc](https://docs.google.com/document/d/18H3ieQK3B3SlnwMDxDJUMEbzbCGfMa_E6A-mmUqEclg/edit)
 
 # Implementation
 
