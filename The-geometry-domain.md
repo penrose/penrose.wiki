@@ -37,6 +37,8 @@ TODO
 
 We draw in the Poincare disk model. A point lies on the hyperboloid of two sheets: `x^2 + y^2 - z^2 = -1`, where `z > 0`. That is, `<p, p>_L = 1` (where `<., .>_L` denotes the Lorenz inner product).
 
+<p align="center"> <img src="assets/hyperbolic-sketch.png" width=500px> </p>
+
 The overall approach here is very close to that of measuring quantities on a sphere using geodesics.
 
 **To draw a point on the hyperboloid**, we construct a point that satisfies the hyperboloid by construction: the `x` and `y` coordinate are varying, and the `z` coordinate is calculated to lie on the hyperboloid. Then, since the points that are sampled are liable to look like ideal points (because `x` and `y` are much larger than one, we optimize the norm squared of `[x,y]` to be less than some constant (currently `5`). 
