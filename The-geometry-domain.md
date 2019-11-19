@@ -52,7 +52,7 @@ Then we project the point on the hyperboloid into screen space as follows:
 
 **To draw a geodesic (shortest path) between two points**, it's very similar to the sphere. Basically we "slice" the hyperboloid in their shared plane and use an arc-length parametrization to walk the hyperboloid along that slice.
 
-![image](assets/surface-geodesic.png)
+![image](assets/surface-geodesic.jpg)
 
 - Denote the Lorenz inner product `x1y1 + x2y2 - x3y3` as <`x, y>L`.
 - Assuming `a` and `b` lie on the hyperboloid (`x^2 + y^2 - z^2 = -1`, `z > 0`)
@@ -82,7 +82,7 @@ Note that using those basis vectors to walk a geodesic will move from `e1` towar
 
 **To draw an arc of a circle centered at a point** (e.g. angle mark), 
 
-![image](assets/hyperbolic-arc.png)
+![image](assets/hyperbolic-arc.jpg)
 
 - Given the basis `(e1, e2)` (found via the hyperbolic Gram-Schmidt procedure earlier), we can get a vector `e` in the tangent plane at angle `theta` from `e1` towards `e2` by `e = e1*cos(theta) + e2*sin(theta)`. (Maybe you have to normalize here to make sure that it's unit?)
 
