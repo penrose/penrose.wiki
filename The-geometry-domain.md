@@ -37,7 +37,7 @@ TODO
 
 We draw in the Poincare disk model. A point lies on the hyperboloid of two sheets: `x^2 + y^2 - z^2 = -1`, where `z > 0`. That is, `<p, p>_L = 1` (where `<., .>_L` denotes the Lorenz inner product).
 
-<p align="center"> <img src="assets/hyperbolic-sketch.png" width=500px> </p>
+![image](assets/hyperbolic-sketch.png)
 
 The overall approach here is very close to that of measuring quantities on a sphere using geodesics.
 
