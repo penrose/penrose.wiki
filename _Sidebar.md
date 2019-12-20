@@ -28,6 +28,7 @@
 
 - [Building and running](Building-and-running)
 - [Terminology](Terminology)
+- [The Penrose API](The-Penrose-API)
 - [Debugging](Debugging)
 - [Working with the optimizer](Working-with-the-optimizer)
 - [Testing](Testing)
