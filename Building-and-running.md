@@ -17,6 +17,7 @@ This has been tested on recent Macs with the latest GHC.
 
 _(We refer to the project root directory as `TOP` in this document)_
 
+* Install [stack](https://docs.haskellstack.org/en/stable/README/) ("cross-platform program for developing Haskell projects"), if you do not have it already. 
 * Clone the Penrose repository's master branch
 * Navigate to `TOP/examples`
 * Run `stack install alex happy` to install Alex and Happy, which are external dependencies required by our system.
