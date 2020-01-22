@@ -41,12 +41,18 @@ TODO update these (old)
 
 ## Functions
 
-* Discrete injection: TODO
-* Discrete surjection: TODO
-* Discrete bijection: TODO
-* Continuous injection: TODO
-* Continuous surjection: TODO
-* Continuous bijection: TODO
+* Discrete injection: `runpenrose functions-domain/injection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Discrete surjection: `runpenrose functions-domain/surjection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Discrete general: `runpenrose functions-domain/general.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Discrete bijection: `runpenrose functions-domain/bijection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+
+TODO: check these
+
+* Continuous injection: `runpenrose functions-domain/injection.sub functions-domain/continuous.sty functions-domain/functions.dsl`
+* Continuous surjection: `runpenrose functions-domain/surjection.sub functions-domain/continuous.sty functions-domain/functions.dsl`
+* Continuous general: `runpenrose functions-domain/general.sub functions-domain/continuous.sty functions-domain/functions.dsl`
+* Continuous bijection: `runpenrose functions-domain/bijection.sub functions-domain/continuous.sty functions-domain/functions.dsl`
+
 * Flat injection/bijection composition (separate functions): TODO
 * Flat injection/bijection composition (combined functions): TODO
 
@@ -87,7 +93,7 @@ Optimizing set colors:
 
 Optimizing function colors:
 
-* Injection: `runpenrose functions-domain/injection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
-* Surjection: `runpenrose functions-domain/surjection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
-* General: `runpenrose functions-domain/general.sub functions-domain/discrete.sty functions-domain/functions.dsl`
-* Bijection: `runpenrose functions-domain/bijection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Discrete injection: `runpenrose functions-domain/injection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Discrete surjection: `runpenrose functions-domain/surjection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Discrete general: `runpenrose functions-domain/general.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Discrete bijection: `runpenrose functions-domain/bijection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
