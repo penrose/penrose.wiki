@@ -1,5 +1,7 @@
 ## Workflow for merging a branch
 
+* First make sure all the paths for the branch (only) work
+* Pull from master
 * Rebuild the system and frontend
 * Review the files
 * Clean up any code necessary
@@ -14,7 +16,6 @@
 * Check that all the paths on the path list work on the branch
   * if not, fix it and repeat steps from beginning
 * Merge branch
-* Check that all the paths on the path list work on `master`
 
 ## Sets
 
