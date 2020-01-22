@@ -136,15 +136,17 @@ See images in [PR](https://github.com/penrose/penrose/pull/298)
 
 For the Euclidean geometry sub-styles, note that they are implemented via "appendices" to the Euclidean style program that require being commented in and out. See "How it works" [here](https://github.com/penrose/TOG-2019/issues/17#issuecomment-570012608).
   * For the teaser diagram style (Keenan), make sure all lines after `APPENDICES BEGIN HERE` are commented out.
-  * For the teaser diagram style (generic Wikipedia), comment only in the appendices labeled `Wikipedia colors and style` and `Generic Wikipedia` 
-  * For the teaser diagram style (generic Byrne), comment in only the appendix labeled `Generic Byrne style`
+  * For the teaser diagram style (generic Wikipedia), comment only in the appendices labeled `Wikipedia colors and style` and `Generic Wikipedia`.
+  * For the teaser diagram style (generic Byrne), comment in only the appendix labeled `Generic Byrne style`.
   * For the Pyth. theorem style (Keenan), make sure all lines after `APPENDICES BEGIN HERE` are commented out.
-  * For the Pyth. theorem style (specific Wikipedia), comment in the appendices labeled `Wikipedia colors and style` and `Generic Wikipedia` and `Specific Wikipedia style`
-  * For the Pyth. theorem style (specific Byrne), comment in only the appendices labeled `Generic Byrne style` and `Specific Byrne style`
+  * For the Pyth. theorem style (specific Wikipedia), comment in the appendices labeled `Wikipedia colors and style` and `Generic Wikipedia` and `Specific Wikipedia style`.
+  * For the Pyth. theorem style (specific Byrne), comment in only the appendices labeled `Generic Byrne style` and `Specific Byrne style`.
 
 For the staged diagram, the image will depend on whether the point positions are fixed (set to constants) in Style or not. If the point positions are fixed, **there is almost no optimization** (so don't fix them if you want performance numbers for the "floating" diagrams)
   * **To stage the Pythagorean theorem diagrams or unstage them**: comment IN the appendix labeled "Specific Byrne style ONLY for staged diagrams"
   * You will also need to comment in/out the lines in the Substance program `pythagorean-theorem-sugared.sub` that are labeled with stages (1), (2), and (3)
+
+Pythagorean theorem paths:
 
 * Teaser figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
 * Teaser figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with generic Wikipedia appendix
