@@ -19,7 +19,7 @@ Paper
 
 * Orthogonal, 45 degree angle: TODO (Keenan)
 * Walkthrough example w/ orthogonal: `runpenrose linear-algebra-domain/twoVectorsPerp.sub linear-algebra-domain/linear-algebra-paper.sty linear-algebra-domain/linear-algebra.dsl`
-  * **This is currently slightly broken without the transforms and unit norm; will fix (Katherine)**
+  * **This is currently slightly broken without the transforms and unit norm; will fix. TODO (Katherine)**
 * 1D scalar and vector: `runpenrose linear-algebra-domain/scale.sub linear-algebra-domain/linear-algebra-1d.sty linear-algebra-domain/linear-algebra.dsl`
 * Linearity of addition: `runpenrose linear-algebra-domain/linearMap_add.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
 * Linearity of scalar multiplication: `runpenrose linear-algebra-domain/linearMap_mul.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
