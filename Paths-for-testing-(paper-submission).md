@@ -1,8 +1,8 @@
 ## Sets
 
-* Subset relationships in Venn diagram style: `runpenrose sub/tree.sub sty/venn.sty set-theory-domain/setTheory.dsl`
-* Subset relationships in tree diagram style: `runpenrose sub/tree.sub sty/tree.sty set-theory-domain/setTheory.dsl`
-* Continuous map in set theory style: `runpenrose sub/continuousmap.sub sty/continuousmap.sty set-theory-domain/setTheory.dsl`
+* Subset relationships in Venn diagram style: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`
+* Subset relationships in tree diagram style: `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl`
+* Continuous map in set theory style: `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
 * Venn 3D: TODO
 * Failed point-set: TODO
 * Set enumeration: TODO
