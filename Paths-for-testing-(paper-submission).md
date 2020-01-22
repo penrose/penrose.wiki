@@ -60,18 +60,24 @@ Old paths **NOTE: I have not checked these (Katherine)**
 
 ## Functions
 
+Discrete with 3D style
+
 * Discrete injection: `runpenrose functions-domain/injection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
 * Discrete surjection: `runpenrose functions-domain/surjection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
 * Discrete general: `runpenrose functions-domain/general.sub functions-domain/discrete.sty functions-domain/functions.dsl`
 * Discrete bijection: `runpenrose functions-domain/bijection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
 
+Discrete with flat style
+
+* Flat injection/bijection composition (separate functions): TODO
+* Flat injection/bijection composition (combined functions): TODO
+
+Continuous
+
 * Continuous injection: `runpenrose functions-domain/injection.sub functions-domain/continuous.sty functions-domain/functions.dsl`
 * Continuous surjection: `runpenrose functions-domain/surjection.sub functions-domain/continuous.sty functions-domain/functions.dsl`
 * Continuous general: `runpenrose functions-domain/general.sub functions-domain/continuous.sty functions-domain/functions.dsl`
 * Continuous bijection: `runpenrose functions-domain/bijection.sub functions-domain/continuous.sty functions-domain/functions.dsl`
-
-* Flat injection/bijection composition (separate functions): TODO
-* Flat injection/bijection composition (combined functions): TODO
 
 ## Interop
 
