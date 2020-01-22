@@ -27,6 +27,7 @@
 ## For the Penrose implementer
 
 - [Building and running](Building-and-running)
+- [Getting your branch into `master`](Workflow-for-merging-a-branch)
 - [Terminology](Terminology)
 - [The Penrose API](The-Penrose-API)
 - [Debugging](Debugging)
