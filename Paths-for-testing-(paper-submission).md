@@ -134,7 +134,9 @@ Style seeds: `(10.0, 5.0)`
 
 See images in [PR](https://github.com/penrose/penrose/pull/298)
 
-Note that the image will depend on whether the point positions are fixed (set to constants) in Style or not.
+For the Euclidean geometry sub-styles, note that they are implemented via "appendices" to the Euclidean style program that require being commented in and out. See "How it works" here: https://github.com/penrose/TOG-2019/issues/17#issuecomment-570012608
+
+For the staged diagram: note that the image will depend on whether the point positions are fixed (set to constants) in Style or not.
 
 * Teaser figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
 * Teaser figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with generic Wikipedia appendix
