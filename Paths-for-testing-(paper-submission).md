@@ -12,8 +12,8 @@
   * or changes to other style programs that are unrelated to the main style programs of the branch
 * Document the main changes
   * system changes, working paths, related issues
-* Add the new working paths to the path list below
-* Check that all the paths on the path list work on the branch
+* **Add the new working paths to the path list below**
+* **Check that all the paths on the path list work on the branch**
   * if not, fix it and repeat steps from beginning
 * Merge branch
 
