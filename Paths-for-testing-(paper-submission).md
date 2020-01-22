@@ -1,3 +1,19 @@
+## Workflow for merging a branch
+
+* Rebuild the system and frontend
+* Review the files
+* Clean up any code necessary
+  * Clean up any commits (e.g. squashing temp commits)
+* Check any system changes that might cause unexpected results in other diagrams that depend on those parts of the system
+  * compiler, optimizer, objectives
+  * changes to other style programs
+* Document the main changes
+  * working paths
+  * related issues
+* Add the new working paths to the path list below
+* Check that all the paths on the path list work
+  * if not, fix it and repeat steps from beginning
+
 ## Sets
 
 * Subset relationships in Venn diagram style: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`
