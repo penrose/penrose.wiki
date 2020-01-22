@@ -1,17 +1,16 @@
 ## Workflow for merging a branch
 
 * First make sure all the paths for the branch (only) work
-* Pull from master
+* Pull from master onto the branch
 * Rebuild the system and frontend
-* Review the files
-* Clean up any code necessary
+* Review the overall diff for the branch
+* Clean up any code on the branch (e.g. TODOs)
   * Clean up any commits (e.g. squashing temp commits)
 * Check any system changes that might cause unexpected results in other diagrams that depend on those parts of the system
   * compiler, optimizer, objectives
   * changes to other style programs
 * Document the main changes
-  * working paths
-  * related issues
+  * system changes, working paths, related issues
 * Add the new working paths to the path list below
 * Check that all the paths on the path list work on the branch
   * if not, fix it and repeat steps from beginning
