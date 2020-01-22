@@ -144,6 +144,7 @@ For the staged diagram: note that the image will depend on whether the point pos
 * Pythagorean theorem figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
 * Pythagorean theorem figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Wikipedia appendix
 * Pythagorean theorem figure Substance in Byrne style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Byrne appendix)
+* **To stage the Pythagorean theorem diagrams or unstage them**: see the appendix labeled "Specific Byrne style ONLY for staged diagrams"
 
 ## Raytracing
 
