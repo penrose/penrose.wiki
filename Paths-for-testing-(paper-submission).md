@@ -1,0 +1,85 @@
+## Sets
+
+* Subset relationships in Venn diagram style: `runpenrose sub/tree.sub sty/venn.sty set-theory-domain/setTheory.dsl`
+* Subset relationships in tree diagram style: `runpenrose sub/tree.sub sty/tree.sty set-theory-domain/setTheory.dsl`
+* Continuous map in set theory style: `runpenrose sub/continuousmap.sub sty/continuousmap.sty set-theory-domain/setTheory.dsl`
+* Venn 3D: TODO
+* Failed point-set: TODO
+* Set enumeration: TODO
+* Flat Venn with lots of sets (inset): TODO
+* Tree with lots of sets (inset): TODO
+
+## Linear algebra
+
+Paper
+
+* Orthogonal, 45 degree angle: TODO
+* Walkthrough example w/ orthogonal: TODO
+
+TODO update these (old)
+
+* Simple: `penrose linear-algebra-domain/twoVectors.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Two VectorSpaces `penrose linear-algebra-domain/twoVectorSpaces.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Negation `penrose linear-algebra-domain/vectorsNegation.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Addition `penrose linear-algebra-domain/vectorsAddition.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Two VectorSpaces with Addition and Negation `penrose linear-algebra-domain/twoVectorSpaces-2.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`, addition looks bad in the first sample
+* Linear Map `penrose linear-algebra-domain/linearMap.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Norm `penrose linear-algebra-domain/norm.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Complex Addition `penrose linear-algebra-domain/vectorsAddition-3.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Scale `penrose linear-algebra-domain/scale.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Determinant `penrose linear-algebra-domain/determinants.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Advanced Norm & Scalar Addition `penrose linear-algebra-domain/norm-2.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+
+## Real analysis
+
+* Perpendicular style: `runpenrose real-analysis-domain/spec-RA.sub real-analysis-domain/perpendicular-RA.sty real-analysis-domain/real-analysis.dsl`
+* Parallel style: `runpenrose real-analysis-domain/spec-RA.sub real-analysis-domain/parallel-RA.sty real-analysis-domain/real-analysis.dsl`
+
+## Interop
+
+* Simplicial complex x sets: TODO
+
+## Functions
+
+* Discrete injection: TODO
+* Discrete surjection: TODO
+* Discrete bijection: TODO
+* Continuous injection: TODO
+* Continuous surjection: TODO
+* Continuous bijection: TODO
+* Flat injection/bijection composition (separate functions): TODO
+* Flat injection/bijection composition (combined functions): TODO
+
+## Mesh
+
+PR: TODO
+
+* TODO
+
+## Geometry teaser
+
+PR: TODO
+
+* Euclidean (Teaser style): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` [with no appendices]
+* Spherical (Teaser style): `runpenrose geometry-domain/teaser.sub geometry-domain/spherical.sty geometry-domain/geometry.dsl`
+* Hyperbolic (Teaser style): `runpenrose geometry-domain/teaser.sub geometry-domain/hyperbolic.sty geometry-domain/geometry.dsl`
+
+## Geometry table
+
+See images in [PR](https://github.com/penrose/penrose/pull/298)
+
+* Teaser figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
+* Teaser figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with generic Wikipedia appendix
+* Teaser figure Substance in Byrne style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with generic Byrne appendix
+* Pythagorean theorem figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
+* Pythagorean theorem figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Wikipedia appendix
+* Pythagorean theorem figure Substance in Byrne style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Byrne appendix)
+
+## Raytracing
+
+* TODO
+
+## Optimized colors
+
+* Sets: TODO
+* Functions: TODO
