@@ -1,19 +1,20 @@
 ## Workflow for merging a branch
 
-* First make sure all the paths for the branch (only) work
+* Rebuild the system and frontend
+* Review the overall diff for the branch
+* Clean up any code on the branch (e.g. TODOs)
+  * Clean up any commits (e.g. squashing temp commits. This should happen before pulling from master)
+* Document the main changes on the branch in the PR README
+  * system changes, working paths, related issues
+* **Add the new working paths to the path list below**
+* **Check for any system changes that might cause unexpected results in other diagrams that depend on those parts of the system**
+  * especially objectives/constraints (changes to arguments, constants, types, etc.), compiler, optimizer, or frontend
+  * or changes to other style programs that are unrelated to the main style programs of the branch
+* Make sure all the paths for the branch (only) work
 * **Pull from master onto the branch** 
   * this is to check for `master` -> `branch` regressions, and `branch` -> `master` regressions, in an isolated environment
   * fix any merge conflicts, make any changes needed to diagrams WRT merge conflicts
 * Rebuild the system and frontend
-* Review the overall diff for the branch
-* Clean up any code on the branch (e.g. TODOs)
-  * Clean up any commits (e.g. squashing temp commits)
-* **Check for any system changes that might cause unexpected results in other diagrams that depend on those parts of the system**
-  * especially objectives/constraints (changes to arguments, constants, types, etc.), compiler, optimizer, or frontend
-  * or changes to other style programs that are unrelated to the main style programs of the branch
-* Document the main changes
-  * system changes, working paths, related issues
-* **Add the new working paths to the path list below**
 * **Check that all the paths on the path list work on the branch**
   * if not, fix it and repeat steps from beginning
 * Merge branch
