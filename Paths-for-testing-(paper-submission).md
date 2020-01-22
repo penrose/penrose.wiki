@@ -1,7 +1,8 @@
 ## Workflow for merging a branch
 
 * First make sure all the paths for the branch (only) work
-* Pull from master onto the branch
+* **Pull from master onto the branch** 
+  * this is to check for `master` -> `branch` regressions, and `branch` -> `master` regressions, in an isolated environment
 * Rebuild the system and frontend
 * Review the overall diff for the branch
 * Clean up any code on the branch (e.g. TODOs)
