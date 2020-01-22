@@ -65,8 +65,6 @@ Old paths **NOTE: I have not checked these (Katherine)**
 * Discrete general: `runpenrose functions-domain/general.sub functions-domain/discrete.sty functions-domain/functions.dsl`
 * Discrete bijection: `runpenrose functions-domain/bijection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
 
-TODO: check these
-
 * Continuous injection: `runpenrose functions-domain/injection.sub functions-domain/continuous.sty functions-domain/functions.dsl`
 * Continuous surjection: `runpenrose functions-domain/surjection.sub functions-domain/continuous.sty functions-domain/functions.dsl`
 * Continuous general: `runpenrose functions-domain/general.sub functions-domain/continuous.sty functions-domain/functions.dsl`
