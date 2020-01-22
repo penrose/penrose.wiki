@@ -3,6 +3,7 @@
 * First make sure all the paths for the branch (only) work
 * **Pull from master onto the branch** 
   * this is to check for `master` -> `branch` regressions, and `branch` -> `master` regressions, in an isolated environment
+  * fix any merge conflicts, make any changes needed to diagrams WRT merge conflicts
 * Rebuild the system and frontend
 * Review the overall diff for the branch
 * Clean up any code on the branch (e.g. TODOs)
@@ -136,7 +137,8 @@ See images in [PR](https://github.com/penrose/penrose/pull/298)
 
 ## Raytracing
 
-* TODO
+* TODO: Is this the right path? `runpenrose raytracing-domain/spec-raytra.sub raytracing-domain/raytracing.sty raytracing-domain/raytracing.dsl`
+* TODO: Not sure which of the three Substance programs to use: `spec-raytra.sub`, `Figure3.sub`, `Figure32.sub`
 
 ## Optimized colors
 
