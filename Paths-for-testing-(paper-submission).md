@@ -9,6 +9,7 @@
 * **Add the new working paths to the path list below**
 * **Check for any system changes that might cause unexpected results in other diagrams that depend on those parts of the system**
   * especially objectives/constraints (changes to arguments, constants, types, etc.), compiler, optimizer, or frontend
+  * you can filter the files in the diff by `.hs`, `.tsx`, and other plugin filetypes like `.java`, `.json`, `.js`. The point is that changes to diagram-specific code are likely safe to ignore
   * or changes to other style programs that are unrelated to the main style programs of the branch
 * Make sure all the paths for the branch (only) work
 * **Pull master onto the branch** 
