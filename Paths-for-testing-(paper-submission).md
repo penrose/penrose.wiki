@@ -130,7 +130,7 @@ Style seeds: `(10.0, 5.0)`
 * Spherical (Teaser style): `runpenrose geometry-domain/teaser.sub geometry-domain/spherical.sty geometry-domain/geometry.dsl`
 * Hyperbolic (Teaser style): `runpenrose geometry-domain/teaser.sub geometry-domain/hyperbolic.sty geometry-domain/geometry.dsl`
 
-## Geometry table
+## Pythagorean theorem styles: table and "comic strip"
 
 See images in [PR](https://github.com/penrose/penrose/pull/298)
 
