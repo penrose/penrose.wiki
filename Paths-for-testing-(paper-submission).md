@@ -11,8 +11,10 @@
   * working paths
   * related issues
 * Add the new working paths to the path list below
-* Check that all the paths on the path list work
+* Check that all the paths on the path list work on the branch
   * if not, fix it and repeat steps from beginning
+* Merge branch
+* Check that all the paths on the path list work on `master`
 
 ## Sets
 
