@@ -18,4 +18,4 @@ This page describes the steps that a Penrose implementer should take after worki
 * **Check that all the paths on the path list work on the branch**
   * (to a reasonable extent; e.g. if the branch clearly only changed one style program, then it should not have affected other style programs)
   * if not, fix it and repeat steps from beginning
-* Merge branch
+* Merge branch into `master`!
