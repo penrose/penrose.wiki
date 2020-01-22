@@ -22,14 +22,14 @@
 
 ## Sets
 
-* Subset relationships in Venn diagram style: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`
+* Subset relationships in flat Venn diagram style: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`
+* Subset relationships in 3D Venn diagram style: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-3d.sty set-theory-domain/setTheory.dsl`
 * Subset relationships in tree diagram style: `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl`
 * Continuous map in set theory style: `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
-* Venn 3D: TODO
-* Failed point-set: TODO
-* Set enumeration: TODO
+* Inconsistent Substance with point-set: `runpenrose set-theory-domain/inconsistent.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl` **currently only on branch `synth` [TODO (Nimo)]
+* Set enumeration: TODO (Nimo)
 * Flat Venn with lots of sets (inset): TODO (Keenan)
-* Tree with lots of sets (inset): TODO
+* Tree with lots of sets (inset): TODO (Keenan)
 
 ## Linear algebra
 
@@ -74,8 +74,8 @@ Discrete with 3D style
 
 Discrete with flat style
 
-* Flat injection/bijection composition (separate functions): TODO
-* Flat injection/bijection composition (combined functions): TODO
+* Flat injection/bijection composition (separate functions): TODO (Dor)
+* Flat injection/bijection composition (combined functions): TODO (Dor)
 
 Continuous
 
