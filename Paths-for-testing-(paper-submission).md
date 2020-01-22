@@ -135,8 +135,17 @@ Style seeds: `(10.0, 5.0)`
 See images in [PR](https://github.com/penrose/penrose/pull/298)
 
 For the Euclidean geometry sub-styles, note that they are implemented via "appendices" to the Euclidean style program that require being commented in and out. See "How it works" [here](https://github.com/penrose/TOG-2019/issues/17#issuecomment-570012608).
+  * For the teaser diagram style (Keenan), make sure all lines after `APPENDICES BEGIN HERE` are commented out.
+  * For the teaser diagram style (Wikipedia), TODO
+  * For the teaser diagram style (Byrne), 
+  * For the Pyth. theorem style (Keenan), 
+  * For the Pyth. theorem style (Wikipedia), 
+  * For the Pyth. theorem style (Byrne), 
 
-For the staged diagram: note that the image will depend on whether the point positions are fixed (set to constants) in Style or not.
+
+For the staged diagram, the image will depend on whether the point positions are fixed (set to constants) in Style or not.
+  * **To stage the Pythagorean theorem diagrams or unstage them**: comment IN the appendix labeled "Specific Byrne style ONLY for staged diagrams"
+  * You will also need to comment in/out the lines in the Substance program `pythagorean-theorem-sugared.sub` that are labeled with stages (1), (2), and (3)
 
 * Teaser figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
 * Teaser figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with generic Wikipedia appendix
@@ -144,7 +153,6 @@ For the staged diagram: note that the image will depend on whether the point pos
 * Pythagorean theorem figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
 * Pythagorean theorem figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Wikipedia appendix
 * Pythagorean theorem figure Substance in Byrne style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Byrne appendix)
-* **To stage the Pythagorean theorem diagrams or unstage them**: see the appendix labeled "Specific Byrne style ONLY for staged diagrams"
 
 ## Raytracing
 
