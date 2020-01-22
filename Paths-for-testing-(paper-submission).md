@@ -16,6 +16,7 @@
   * fix any merge conflicts, make any changes needed to diagrams WRT merge conflicts
 * Rebuild the system and frontend
 * **Check that all the paths on the path list work on the branch**
+  * (to a reasonable extent; e.g. if the branch clearly only changed one style program, then it should not have affected other style programs)
   * if not, fix it and repeat steps from beginning
 * Merge branch
 
