@@ -153,7 +153,7 @@ Pythagorean theorem paths:
 * Teaser figure Substance in Byrne style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with generic Byrne appendix
 * Pythagorean theorem figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
 * Pythagorean theorem figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Wikipedia appendix
-* Pythagorean theorem figure Substance in Byrne style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Byrne appendix)
+* Pythagorean theorem figure Substance in Byrne style (Euclidean): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with specific Byrne appendix
 
 ## Raytracing
 
