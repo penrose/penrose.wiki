@@ -34,6 +34,7 @@ Paper
 
 * Orthogonal, 45 degree angle: TODO
 * Walkthrough example w/ orthogonal: TODO
+* 1D scalar and vector: TODO
 
 TODO update these (old)
 
@@ -54,10 +55,6 @@ TODO update these (old)
 * Perpendicular style: `runpenrose real-analysis-domain/spec-RA.sub real-analysis-domain/perpendicular-RA.sty real-analysis-domain/real-analysis.dsl`
 * Parallel style: `runpenrose real-analysis-domain/spec-RA.sub real-analysis-domain/parallel-RA.sty real-analysis-domain/real-analysis.dsl`
 
-## Interop
-
-* Simplicial complex x sets: TODO
-
 ## Functions
 
 * Discrete injection: `runpenrose functions-domain/injection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
@@ -75,11 +72,41 @@ TODO: check these
 * Flat injection/bijection composition (separate functions): TODO
 * Flat injection/bijection composition (combined functions): TODO
 
+## Interop
+
+* Mesh and sets (does not use mesh plugin): `runpenrose mesh-set-domain/DomainInterop.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
+
 ## Mesh
 
-PR: TODO
+[PR](https://github.com/penrose/penrose/pull/297)
 
-* TODO
+### Closed edge
+
+seeds `(8.0, 3.0)`
+
+- `runpenrose mesh-domain/closed-edge-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl` 
+- `runpenrose mesh-domain/link-definition4-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
+
+### Vertex
+
+seeds `(11.0, 9.0)`
+
+- `runpenrose mesh-domain/vertex-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
+- `runpenrose mesh-domain/link4-vertex-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
+
+### Edge
+
+seeds `(8.0, 4.0)`
+
+- `runpenrose mesh-domain/edge-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
+- `runpenrose mesh-domain/link4-edge-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
+
+### Union of two vertices
+
+seeds `(10.0, 5.0)`
+
+- `runpenrose mesh-domain/vertices-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
+- `runpenrose mesh-domain/link4-vertices-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
 
 ## Geometry teaser
 
