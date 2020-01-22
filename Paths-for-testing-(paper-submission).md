@@ -160,8 +160,8 @@ Pythagorean theorem paths:
 
 [PR](https://github.com/penrose/penrose/pull/259)
 
-* TODO: Is this the right path? `runpenrose raytracing-domain/spec-raytra.sub raytracing-domain/raytracing.sty raytracing-domain/raytracing.dsl`
-* TODO: Not sure which of the three Substance programs to use: `spec-raytra.sub`, `Figure3.sub`, `Figure32.sub`
+* TODO (Nimo): Is this the right path? `runpenrose raytracing-domain/spec-raytra.sub raytracing-domain/raytracing.sty raytracing-domain/raytracing.dsl`
+* TODO (Nimo): Not sure which of the three Substance programs to use: `spec-raytra.sub`, `Figure3.sub`, `Figure32.sub`
 
 ## Optimized colors
 
