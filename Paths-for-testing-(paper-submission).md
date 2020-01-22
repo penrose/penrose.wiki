@@ -31,6 +31,8 @@
 
 ## Linear algebra
 
+[PR](https://github.com/penrose/penrose/pull/296)
+
 Paper
 
 * Orthogonal, 45 degree angle: TODO (Keenan)
@@ -82,6 +84,8 @@ Continuous
 
 ## Interop
 
+[PR](https://github.com/penrose/penrose/pull/297)
+
 * Mesh and sets (does not use mesh plugin): `runpenrose mesh-set-domain/DomainInterop.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
 
 ## Mesh
@@ -118,7 +122,7 @@ Style seeds: `(10.0, 5.0)`
 
 ## Geometry teaser
 
-PR: TODO
+[PR](https://github.com/penrose/penrose/pull/298)
 
 * Euclidean (Teaser style): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` [with no appendices]
 * Spherical (Teaser style): `runpenrose geometry-domain/teaser.sub geometry-domain/spherical.sty geometry-domain/geometry.dsl`
@@ -127,6 +131,8 @@ PR: TODO
 ## Geometry table
 
 See images in [PR](https://github.com/penrose/penrose/pull/298)
+
+Note that the image will depend on whether the point positions are fixed (set to constants) in Style or not.
 
 * Teaser figure Substance in Keenan style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with NO appendices
 * Teaser figure Substance in Wiki style (Euclidean): `runpenrose geometry-domain/teaser.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl` — with generic Wikipedia appendix
@@ -137,10 +143,14 @@ See images in [PR](https://github.com/penrose/penrose/pull/298)
 
 ## Raytracing
 
+[PR](https://github.com/penrose/penrose/pull/259)
+
 * TODO: Is this the right path? `runpenrose raytracing-domain/spec-raytra.sub raytracing-domain/raytracing.sty raytracing-domain/raytracing.dsl`
 * TODO: Not sure which of the three Substance programs to use: `spec-raytra.sub`, `Figure3.sub`, `Figure32.sub`
 
 ## Optimized colors
+
+[PR](https://github.com/penrose/penrose/pull/295)
 
 Optimizing set colors:
 
