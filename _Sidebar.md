@@ -11,7 +11,7 @@
 - [Meshes](The-mesh-domain)
 - [Geometry](The-geometry-domain)
 - [Raytracing](The-raytracing-domain)
-- [All paths for testing](Paths-for-testing-(paper-submission))
+- [All paths to reproduce diagrams](Paths-for-testing-(paper-submission))
 
 ## Penrose Official User Guide (POUG)
 
