@@ -25,18 +25,21 @@
 * Venn 3D: TODO
 * Failed point-set: TODO
 * Set enumeration: TODO
-* Flat Venn with lots of sets (inset): TODO
+* Flat Venn with lots of sets (inset): TODO (Keenan)
 * Tree with lots of sets (inset): TODO
 
 ## Linear algebra
 
 Paper
 
-* Orthogonal, 45 degree angle: TODO
-* Walkthrough example w/ orthogonal: TODO
-* 1D scalar and vector: TODO
+* Orthogonal, 45 degree angle: TODO (Keenan)
+* Walkthrough example w/ orthogonal: `runpenrose linear-algebra-domain/twoVectorsPerp.sub linear-algebra-domain/linear-algebra-paper.sty linear-algebra-domain/linear-algebra.dsl`
+  * **This is currently slightly broken without the transforms and unit norm; will fix (Katherine)**
+* 1D scalar and vector: `runpenrose linear-algebra-domain/scale.sub linear-algebra-domain/linear-algebra-1d.sty linear-algebra-domain/linear-algebra.dsl` (?)
+* Linearity of addition: `runpenrose linear-algebra-domain/linearMap_add.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
+* Linearity of scalar multiplication: `runpenrose linear-algebra-domain/linearMap_mul.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
 
-TODO update these (old)
+Old paths **NOTE: I have not checked these (Katherine)**
 
 * Simple: `penrose linear-algebra-domain/twoVectors.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
 * Two VectorSpaces `penrose linear-algebra-domain/twoVectorSpaces.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
@@ -82,28 +85,28 @@ TODO: check these
 
 ### Closed edge
 
-seeds `(8.0, 3.0)`
+Style seeds: `(8.0, 3.0)`
 
 - `runpenrose mesh-domain/closed-edge-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl` 
 - `runpenrose mesh-domain/link-definition4-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
 
 ### Vertex
 
-seeds `(11.0, 9.0)`
+Style seeds: `(11.0, 9.0)`
 
 - `runpenrose mesh-domain/vertex-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
 - `runpenrose mesh-domain/link4-vertex-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
 
 ### Edge
 
-seeds `(8.0, 4.0)`
+Style seeds: `(8.0, 4.0)`
 
 - `runpenrose mesh-domain/edge-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
 - `runpenrose mesh-domain/link4-edge-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
 
 ### Union of two vertices
 
-seeds `(10.0, 5.0)`
+Style seeds: `(10.0, 5.0)`
 
 - `runpenrose mesh-domain/vertices-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
 - `runpenrose mesh-domain/link4-vertices-sugared.sub mesh-domain/SimplicialComplex.sty mesh-domain/mesh.dsl`
