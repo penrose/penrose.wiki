@@ -7,9 +7,9 @@
 * Review the overall diff for the branch
 * Clean up any code on the branch (e.g. TODOs)
   * Clean up any commits (e.g. squashing temp commits)
-* Check any system changes that might cause unexpected results in other diagrams that depend on those parts of the system
-  * compiler, optimizer, objectives
-  * changes to other style programs
+* **Check for any system changes that might cause unexpected results in other diagrams that depend on those parts of the system**
+  * especially objectives/constraints (changes to arguments, constants, types, etc.), compiler, optimizer, or frontend
+  * or changes to other style programs that are unrelated to the main style programs of the branch
 * Document the main changes
   * system changes, working paths, related issues
 * Add the new working paths to the path list below
