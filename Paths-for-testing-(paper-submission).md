@@ -81,5 +81,13 @@ See images in [PR](https://github.com/penrose/penrose/pull/298)
 
 ## Optimized colors
 
-* Sets: TODO
-* Functions: TODO
+Optimizing set colors:
+
+*  Flat Venn style: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`
+
+Optimizing function colors:
+
+* Injection: `runpenrose functions-domain/injection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Surjection: `runpenrose functions-domain/surjection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* General: `runpenrose functions-domain/general.sub functions-domain/discrete.sty functions-domain/functions.dsl`
+* Bijection: `runpenrose functions-domain/bijection.sub functions-domain/discrete.sty functions-domain/functions.dsl`
