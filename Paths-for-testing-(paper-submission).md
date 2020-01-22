@@ -11,7 +11,7 @@
   * especially objectives/constraints (changes to arguments, constants, types, etc.), compiler, optimizer, or frontend
   * or changes to other style programs that are unrelated to the main style programs of the branch
 * Make sure all the paths for the branch (only) work
-* **Pull from master onto the branch** 
+* **Pull master onto the branch** 
   * this is to check for `master` -> `branch` regressions, and `branch` -> `master` regressions, in an isolated environment
   * fix any merge conflicts, make any changes needed to diagrams WRT merge conflicts
 * Rebuild the system and frontend
