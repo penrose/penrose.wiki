@@ -7,7 +7,7 @@ Before adding a new working path here, please follow the steps in [Merging a bra
 * Subset relationships in tree diagram style: `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl`
 * Continuous map in set theory style: `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
 * Inconsistent Substance with point-set: `runpenrose set-theory-domain/inconsistent.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl` **currently only on branch `synth`** [TODO (Nimo)]
-* Set enumeration: TODO (Nimo)
+* Set enumeration: `cd penrose-synthesizer/enumeration-example; bash enumeration-example.sh 50` (Nimo)
 * Flat Venn with lots of sets (inset): TODO (Keenan)
 * Tree with lots of sets (inset): TODO (Keenan)
 
@@ -53,8 +53,8 @@ Discrete with 3D style
 
 Discrete with flat style
 
-* Flat injection/bijection composition (separate functions): TODO (Dor)
-* Flat injection/bijection composition (combined functions): TODO (Dor)
+* Flat injection/bijection composition (separate functions): `penrose functions-domain/composition.sub functions-domain/composition-separate.sty functions-domain/functions.dsl`
+* Flat injection/bijection composition (combined functions): `penrose functions-domain/composition.sub functions-domain/composition.sty functions-domain/functions.dsl`
 
 Continuous
 
@@ -138,8 +138,8 @@ Pythagorean theorem paths:
 
 [PR](https://github.com/penrose/penrose/pull/259)
 
-* TODO (Nimo): Is this the right path? `runpenrose raytracing-domain/spec-raytra.sub raytracing-domain/raytracing.sty raytracing-domain/raytracing.dsl`
-* TODO (Nimo): Not sure which of the three Substance programs to use: `spec-raytra.sub`, `Figure3.sub`, `Figure32.sub`
+* `runpenrose raytracing-domain/spec-raytra.sub raytracing-domain/raytracing.sty raytracing-domain/raytracing.dsl`
+  * Other Substance files used in the paper: `Figure3.sub`, `Figure32.sub`
 
 ## Optimized colors
 
