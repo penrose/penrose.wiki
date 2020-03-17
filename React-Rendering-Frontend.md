@@ -1,4 +1,4 @@
-To develop for the React Rendering Frontend (at the time of this writing, located in `src/react-renderer` in the `end-user` branch), get set up with Typescript (usually `npm install -g typescript`) and Node.
+To develop for the React Rendering Frontend (at the time of this writing, located in `react-renderer/`), get set up with Typescript (usually `npm install -g typescript`) and Node.
 
 Run `npm install` on first clone.
 
@@ -37,8 +37,6 @@ First, you must build a static copy of the frontend by running `npm run build-li
 Next, you must link the built package to the global npm scope on your machine. Run `npm link`.
 
 Next, navigate to the dependent's directory and run `npm link react-renderer` to allow for importing from the renderer.
-
-You must also supply `MathJax` in the global scope of your dependent, as this is not currently included in the `build-lib` process. Simply using `<script src=...` and copying the `MathJax.min.js` file from the `public/` renderer directory should be sufficient.
 
 Now, you can include the rendering frontend using `import Renderer from "react-renderer";`. Its API is as follows:
 
@@ -121,17 +119,6 @@ const componentMap = {
 
 export default componentMap;
 ```
-
-# Upgrading MathJax
-
-1. `git clone https://github.com/pkra/MathJax-single-file.git` somewhere
-2. Ensure the version of MathJax you want is in the `devDependencies` of the `package.json` (change it if not)
-3. `npm install`
-4. `npm run build`
-5. Move `dist/TexSVGTeX/MathJax.min.js` to the `public/` directory of the frontend.
-
-**NOTE: at the time of this writing, any dependents of the frontend have to supply their own copies of MathJax in global scope.** So when you follow these steps, put the upgraded `MathJax.min.js` in the dependents' scope too (`<script src=` etc).
-
 
 ***
 
