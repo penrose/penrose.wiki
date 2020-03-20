@@ -1,5 +1,9 @@
 In the future, this page will contain info on reproducing example diagrams in the graph domain and on how to use graph-based layout for domains in general. 
 
+# General information
+
+Branch: https://github.com/penrose/penrose/pull/new/graph-layout
+
 Issue: https://github.com/penrose/penrose/issues/319
 
 Progress:
