@@ -1,0 +1,11 @@
+In the future, this page will contain info on reproducing example diagrams in the graph domain and on how to use graph-based layout for domains in general. 
+
+Issue: https://github.com/penrose/penrose/issues/319
+
+Progress:
+
+[comp graph files](https://github.com/penrose/penrose/tree/paper-example/src/comp-graph-domain)
+
+`runpenrose comp-graph-domain/paper-example-graph.sub comp-graph-domain/comp-graph.sty comp-graph-domain/comp-graph.dsl`
+
+![](https://user-images.githubusercontent.com/2762356/60191863-d5b39100-97e9-11e9-906c-c0b87936b9a5.png)
