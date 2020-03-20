@@ -8,4 +8,6 @@ Progress:
 
 `runpenrose comp-graph-domain/paper-example-graph.sub comp-graph-domain/comp-graph.sty comp-graph-domain/comp-graph.dsl`
 
+(Note: this is NOT `graph-theory-domain`, which is tracking something else that I don't remember)
+
 ![](https://user-images.githubusercontent.com/2762356/60191863-d5b39100-97e9-11e9-906c-c0b87936b9a5.png)
