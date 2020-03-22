@@ -10,8 +10,18 @@ Progress:
 
 [comp graph files](https://github.com/penrose/penrose/tree/paper-example/src/comp-graph-domain)
 
-`runpenrose comp-graph-domain/paper-example-graph.sub comp-graph-domain/comp-graph.sty comp-graph-domain/comp-graph.dsl`
+## Graph layout using a plugin
+
+The plugin is [Dagre](https://github.com/dagrejs/dagre/wiki#using-dagre).
+
+Command: `runpenrose comp-graph-domain/paper-example-graph.sub comp-graph-domain/comp-graph-plugin.sty comp-graph-domain/comp-graph.dsl`
+
+## Pure Penrose graph layout
+
+Command: `runpenrose comp-graph-domain/paper-example-graph.sub comp-graph-domain/comp-graph.sty comp-graph-domain/comp-graph.dsl`
 
 (Note: this is NOT `graph-theory-domain`, which is tracking something else that I don't remember)
+
+Currently goes offscreen
 
 ![](https://user-images.githubusercontent.com/2762356/60191863-d5b39100-97e9-11e9-906c-c0b87936b9a5.png)
