@@ -12,12 +12,12 @@ Progress: [Element/Sub/Sty files](https://github.com/penrose/penrose/tree/paper-
 
 The plugin is [Dagre](https://github.com/dagrejs/dagre/wiki#using-dagre).
 
+Command: `runpenrose comp-graph-domain/paper-example-graph.sub comp-graph-domain/comp-graph-plugin.sty comp-graph-domain/comp-graph.dsl`
+
 Substance programs
 * `paper-example-graph.sub`
 * `dagre-simple.sub`
 * `dagre-example-graph.sub`
-
-Command: `runpenrose comp-graph-domain/paper-example-graph.sub comp-graph-domain/comp-graph-plugin.sty comp-graph-domain/comp-graph.dsl`
 
 ## Pure Penrose graph layout
 
