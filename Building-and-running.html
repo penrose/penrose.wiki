@@ -1,0 +1,96 @@
+<h2 id="to-install">To install</h2>
+<p>There are several parts:</p>
+<ul>
+<li>Haskell backend</li>
+<li>two web frontends</li>
+<li>a web runtime (on branch <code>web-runtime</code> only)</li>
+</ul>
+<p>First install the backend.</p>
+<ol style="list-style-type: decimal">
+<li>Clone Penrose repo's <code>master</code> branch, henceforth referred to as <code>penrose/</code>, from <code>https://github.com/penrose/penrose.git</code></li>
+<li>For the Haskell backend, first install Haskell stack via Homebrew: run <code>brew install haskell-stack</code> anywhere`</li>
+<li>Navigate to <code>penrose/examples</code></li>
+<li>Run <code>stack install alex happy</code> to install Alex and Happy, which are external dependencies required by our system.</li>
+<li>When that finishes, in <code>penrose</code>, install Penrose itself: run <code>stack clean; stack install</code></li>
+<li>It will tell you where the Penrose Haskell executable installed, something like <code>~/.local/bin/penrose</code>. (Remember this; it's the path to your executable, and you should probably alias it to <code>runpenrose</code> in your shell.)</li>
+<li>Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. <code>runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl</code>. It won't display anything yet because you need to install a frontend (renderer) that the backend can talk to.</li>
+<li>If you are trying to run one of the examples that uses a plugin (as in its Style program), you will need to install any dependencies listed in that domain's README (e.g. <code>examples/mesh-domain/README.md</code>).</li>
+</ol>
+<p>Next install the web stuff. Note: <strong>Chrome is recommended as the front-end browser</strong></p>
+<ol style="list-style-type: decimal">
+<li>Install <code>node</code> + <code>npm</code>. On Mac: run <code>brew install node</code> anywhere</li>
+</ol>
+<p>Install both frontends. There are two frontends:</p>
+<ol style="list-style-type: decimal">
+<li>react-renderer: installed (but not built) by default; includes the web runtime in branch <code>web-runtime</code> if you're there</li>
+<li>Penrose IDE (use.penrose): must install it manually, depends on <code>react-renderer</code></li>
+</ol>
+<p>First install <code>react-renderer</code>:</p>
+<ol style="list-style-type: decimal">
+<li>cd into <code>penrose/react-renderer</code></li>
+<li>run <code>npm install</code> there</li>
+<li>run <code>npm run build-lib</code> there</li>
+<li>run <code>npm link</code> there</li>
+</ol>
+<p>To run this renderer:</p>
+<ol style="list-style-type: decimal">
+<li>run <code>npm start</code> in <code>penrose/react-renderer</code></li>
+</ol>
+<p>Then install Penrose IDE (<code>use.penrose</code>).</p>
+<ol style="list-style-type: decimal">
+<li>From the same directory containing <code>penrose</code>, run <code>git clone https://github.com/penrose/penrose-ide.git</code> (so now <code>penrose/</code> and <code>penrose-ide/</code> are at the same level)</li>
+<li><code>cd penrose-ide/ide-frontend</code></li>
+<li>run <code>npm install</code></li>
+<li>run <code>npm link react-renderer</code></li>
+<li>cd into <code>penrose-ide/substance-languageservice</code></li>
+<li><code>npm install</code></li>
+</ol>
+<p>To run Penrose IDE:</p>
+<ol style="list-style-type: decimal">
+<li>cd into <code>penrose-ide/ide-frontend</code></li>
+<li>run <code>npm start</code></li>
+<li>run <code>sh scripts/domain-server.sh</code> to serve the content live</li>
+<li>for the main server, run <code>penrose editor</code></li>
+<li>(Note: The domain examples that show up are determined by <code>penrose/penrose/tree/master/examples/*Library.json</code>)</li>
+</ol>
+<p>Now everything should be working.</p>
+<ol style="list-style-type: decimal">
+<li>Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. <code>runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl</code></li>
+<li>Start one of the frontends</li>
+<li>They should communicate and produce a diagram in the browser at <code>localhost:3000</code></li>
+<li>In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.</li>
+<li>Terminate both servers (frontend and backend) with <code>Ctrl-C</code> when finished.</li>
+</ol>
+<p>If you made changes in web runtime and the frontend is already started, it should hot reload in the browser.</p>
+<h2 id="deprecated-to-install-the-penrose-development-environment-locally">[DEPRECATED] To install the Penrose development environment locally</h2>
+<p>This has been tested on recent Macs with the latest GHC.</p>
+<p><em>(We refer to the project root directory as <code>TOP</code> in this document)</em></p>
+<ul>
+<li>Install <a href="https://docs.haskellstack.org/en/stable/README/">stack</a> (&quot;cross-platform program for developing Haskell projects&quot;), if you do not have it already.</li>
+<li>Clone the Penrose repository's master branch</li>
+<li>Navigate to <code>TOP/examples</code></li>
+<li>Run <code>stack install alex happy</code> to install Alex and Happy, which are external dependencies required by our system.</li>
+<li>Compile the system by running <code>stack build</code> in <code>TOP</code>: <br /> The stack output will tell you the location <code>X</code> of the Penrose binary in the following format: &quot;...Installing executable(s) in <code>X</code>&quot;. The binary name is <code>penrose</code> and it is located in path <code>X</code>. You can alias the command <code>runpenrose</code> to the location <code>X/penrose</code> of the binary.</li>
+<li>Within <code>examples/</code>, start the Penrose runtime, providing a pair of Substance/Style programs: <code>runpenrose linear-algebra-domain/twoVectors.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl</code></li>
+<li>To install and use the front-end, please refer to <a href="https://github.com/penrose/penrose/wiki/React-Rendering-Frontend">the front-end documentation</a> for instructions. Essentially, you can navigate to <code>react-renderer</code>. Then run <code>npm install -g typescript</code> and <code>npm install</code> to install TypeScript and the renderer, respectively.</li>
+<li>View the visualization with interactive optimization: run <code>npm start</code> to start the front-end. A tab will be automatically opened to load the UI. If not, the terminal output also contains the URL to the front-end.</li>
+<li>You should get a diagram that looks similar to the first one <a href="https://github.com/penrose/penrose/wiki/The-LA-Domain-Full-Spec">here</a>.</li>
+<li>In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.</li>
+<li>Terminate the servers with <code>Ctrl-C</code> when finished.</li>
+<li>Note: <strong>Chrome is recommended as the front-end browser</strong></li>
+</ul>
+<p>If you install libraries or change the project structure, you may need to update <code>penrose.cabal</code> and <code>stack.yaml</code>.</p>
+<p>If you use emacs, syntax highlighting is available for DSL, Substance, and Style files <a href="https://github.com/penrose/penrose/tree/master/src/penrose-modes">here</a>.</p>
+<p>NOTE: For faster builds, try <code>stack build --fast</code>.</p>
+<p>NOTE: <code>stack</code> will sometimes unregister packages without warning you, resulting in having to rebuild the whole project, which takes 10-20 minutes. To check what <code>stack</code> will do beforehand, run <code>stack build --dry-run</code> or <code>stack build --dry-run --profile</code> (depending on which flags you used for the original build).</p>
+<h2 id="deprecated-if-youve-already-got-everything-set-up">[DEPRECATED] If you've already got everything set up</h2>
+<p>Navigate to <code>penrose/examples</code> and run the following to recompile the system (only if you need to):</p>
+<pre><code>stack install [--profile] [--fast]</code></pre>
+<p>To run the Haskell backend:</p>
+<pre><code>[path to your Penrose executable] [sub] [sty] [domain]</code></pre>
+<h2 id="deprecated-alloy-support">[DEPRECATED] Alloy support</h2>
+<ul>
+<li>See README in <code>TOP/examples/alloy</code></li>
+</ul>
+<h2 id="deprecated-to-use-the-penrose-development-environment-in-docker">[DEPRECATED] To use the Penrose development environment in Docker</h2>
+<p>See instructions <a href="https://github.com/penrose/penrose/blob/9fdeb5b540703318eafd4fa103272621fc997bd8/docker/README.md">here</a>.</p>
