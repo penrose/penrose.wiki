@@ -1,4 +1,70 @@
-## To install the Penrose development environment locally
+## To install
+
+There are several parts: 
+
+- Haskell backend
+- two web frontends
+- a web runtime (on branch `web-runtime` only)
+
+First install the backend.
+
+1. Clone Penrose repo's `master` branch, henceforth referred to as `penrose/`, from `https://github.com/penrose/penrose.git`
+1. For the Haskell backend, first install Haskell stack via Homebrew: run `brew install haskell-stack` anywhere`
+1. Navigate to `penrose/examples`
+1. Run `stack install alex happy` to install Alex and Happy, which are external dependencies required by our system.
+1. When that finishes, in `penrose`, install Penrose itself: run `stack clean; stack install`
+1. It will tell you where the Penrose Haskell executable installed, something like `~/.local/bin/penrose`. (Remember this; it's the path to your executable, and you should probably alias it to `runpenrose` in your shell.)
+1. Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`. It won't display anything yet because you need to install a frontend (renderer) that the backend can talk to.
+1. If you are trying to run one of the examples that uses a plugin (as in its Style program), you will need to install any dependencies listed in that domain's README (e.g. `examples/mesh-domain/README.md`).
+
+Next install the web stuff. Note: __Chrome is recommended as the front-end browser__
+
+1. Install `node` + `npm`. On Mac: run `brew install node` anywhere
+
+Install both frontends. There are two frontends:
+
+  1. react-renderer: installed (but not built) by default; includes the web runtime in branch `web-runtime` if you're there
+  1. Penrose IDE (use.penrose): must install it manually, depends on `react-renderer`
+
+First install `react-renderer`:
+
+   1. cd into `penrose/react-renderer`
+   1. run `npm install` there
+   1. run `npm run build-lib` there
+   1. run `npm link` there
+
+To run this renderer: 
+
+   1. run `npm start` in `penrose/react-renderer`
+
+Then install Penrose IDE (`use.penrose`). 
+
+   1. From the same directory containing `penrose`, run `git clone https://github.com/penrose/penrose-ide.git` (so now `penrose/` and `penrose-ide/` are at the same level)
+   1. `cd penrose-ide/ide-frontend`
+   1. run `npm install`
+   1. run `npm link react-renderer` 
+   1. cd into `penrose-ide/substance-languageservice`
+   1. `npm install`
+
+To run Penrose IDE: 
+
+   1. cd into `penrose-ide/ide-frontend`
+   1. run `npm start`
+   1. run `sh scripts/domain-server.sh` to serve the content live
+   1. for the main server, run `penrose editor`
+   1. (Note: The domain examples that show up are determined by `penrose/penrose/tree/master/examples/*Library.json`)
+
+Now everything should be working.
+
+   1. Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`
+   1. Start one of the frontends
+   1. They should communicate and produce a diagram in the browser at `localhost:3000`
+   1. In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.
+   1. Terminate both servers (frontend and backend) with `Ctrl-C` when finished.
+
+If you made changes in web runtime and the frontend is already started, it should hot reload in the browser.
+
+## [DEPRECATED] To install the Penrose development environment locally
 
 This has been tested on recent Macs with the latest GHC.
 
@@ -28,9 +94,9 @@ NOTE: For faster builds, try `stack build --fast`.
 
 NOTE: `stack` will sometimes unregister packages without warning you, resulting in having to rebuild the whole project, which takes 10-20 minutes. To check what `stack` will do beforehand, run `stack build --dry-run` or `stack build --dry-run --profile` (depending on which flags you used for the original build).
 
-## If you've already got everything set up
+## [DEPRECATED] If you've already got everything set up
 
-Navigate to `penrose/examples` and run the following to install:
+Navigate to `penrose/examples` and run the following to recompile the system (only if you need to):
 
 ```
 stack install [--profile] [--fast]
@@ -42,10 +108,10 @@ To run the Haskell backend:
 [path to your Penrose executable] [sub] [sty] [domain]
 ```
 
-## Alloy support
+## [DEPRECATED] Alloy support
 
 * See README in `TOP/examples/alloy`
 
-## To use the Penrose development environment in Docker
+## [DEPRECATED] To use the Penrose development environment in Docker
 
 See instructions [here](https://github.com/penrose/penrose/blob/9fdeb5b540703318eafd4fa103272621fc997bd8/docker/README.md).
