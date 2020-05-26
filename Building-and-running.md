@@ -8,7 +8,7 @@ There are several parts:
 
 First install the backend.
 
-1. Clone Penrose repo's `master` branch, henceforth referred to as `penrose/`, from `https://github.com/penrose/penrose.git`
+1. Clone Penrose repo's `master` branch, henceforth referred to as `penrose/` (`git clone` the HTTPS or SSH version)
 1. For the Haskell backend, first install Haskell stack via Homebrew: run `brew install haskell-stack` anywhere
 1. Navigate to `penrose/examples`
 1. Run `stack install alex happy` to install Alex and Happy, which are external dependencies required by our system.
