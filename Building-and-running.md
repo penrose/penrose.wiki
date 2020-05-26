@@ -1,16 +1,3 @@
-## If you've already got everything set up
-
-Navigate to `penrose/examples` and run the following:
-
-```
-stack install [--profile] [--fast]
-[Penrose executable] [sub] [sty] [domain]
-```
-
-## To use the Penrose development environment in Docker
-
-See instructions [here](https://github.com/penrose/penrose/blob/9fdeb5b540703318eafd4fa103272621fc997bd8/docker/README.md).
-
 ## To install the Penrose development environment locally
 
 This has been tested on recent Macs with the latest GHC.
@@ -41,6 +28,24 @@ NOTE: For faster builds, try `stack build --fast`.
 
 NOTE: `stack` will sometimes unregister packages without warning you, resulting in having to rebuild the whole project, which takes 10-20 minutes. To check what `stack` will do beforehand, run `stack build --dry-run` or `stack build --dry-run --profile` (depending on which flags you used for the original build).
 
+## If you've already got everything set up
+
+Navigate to `penrose/examples` and run the following to install:
+
+```
+stack install [--profile] [--fast]
+```
+
+To run the Haskell backend:
+
+```
+[path to your Penrose executable] [sub] [sty] [domain]
+```
+
 ## Alloy support
 
 * See README in `TOP/examples/alloy`
+
+## To use the Penrose development environment in Docker
+
+See instructions [here](https://github.com/penrose/penrose/blob/9fdeb5b540703318eafd4fa103272621fc997bd8/docker/README.md).
