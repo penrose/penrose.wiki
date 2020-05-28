@@ -37,9 +37,9 @@ To run this renderer:
 
    1. run `npm start` in `penrose/react-renderer`
 
-Then install Penrose IDE (`use.penrose`). 
+Then install Penrose IDE (`use.penrose`). This will only be accessible to members of the Penrose GitHub organization. 
 
-   1. From the same directory containing `penrose`, run `git clone https://github.com/penrose/penrose-ide.git` (so now `penrose/` and `penrose-ide/` are at the same level)
+   1. From the same directory containing `penrose`, run `git clone` on the HTTPS or SSH URL for `https://github.com/penrose/penrose-ide` (so now `penrose/` and `penrose-ide/` are at the same level)
    1. `cd penrose-ide/ide-frontend`
    1. run `npm install`
    1. run `npm link react-renderer` 
