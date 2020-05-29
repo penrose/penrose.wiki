@@ -4,6 +4,7 @@ On `web-runtime` branch:
 
 * If you save the file, it should hot reload in the browser.
 * Make sure to annotate things with types.
+* Sometimes Katherine (or Max or Nimo) will push something to `web-runtime`—probably don't pull it to your branch until checking with them.
 
 ## Working paths
 
@@ -20,7 +21,7 @@ The optimizer in the system is in flux. Right now I recommend you use the tf.js 
 * tf.js Adam optimizer (fixed step size, LR=30) — faster 
 * Penrose optimizer with gradient descent, exterior point method, and line search (L-BFGS port in progress) — slower but gives more correct results
 
-To switch between them: TODO
+To switch between them: Change the parameter `minimize` in `Optimizer.ts` to `minimizePenrose` or `minimizeTF`.
 
 Speed: Note that the optimizer may take multiple optimization steps per display step. 
 
