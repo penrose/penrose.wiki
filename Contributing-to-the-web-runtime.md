@@ -44,6 +44,7 @@ Speed: Note that the optimizer may take multiple optimization steps per display 
   * To write fast code, use batch tensor operations (e.g. never take stuff out of a tensor).
 * The parameters to these functions are any kind of expression (`Expr` in `types/types.d.ts`) or, as you see in the existing examples in the file, a shape. If you see something like `[t1, s1]: [string, any]`, that's a shape input, where `t1` is the name of the shape (`"Text"`, etc.) and `s1` is the shape information. You can access the parameter of the shape by doing `shapeName.property.contents`, which will return a Scalar (rank-0 Tensor) containing a single number.
   * For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `Scalar 5.0`.
+* Read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (some may not apply in the new system, but most are helpful)
 
 ## Writing an objective
 
