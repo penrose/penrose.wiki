@@ -5,6 +5,8 @@ On `web-runtime` branch:
 - `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty  set-theory-domain/setTheory.dsl` (works with both optimizers)
 - `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty  set-theory-domain/setTheory.dsl` (works with line search)
 
+Add more paths (and pics) here as they start working!
+
 # Optimizers
 
 * tf.js Adam optimizer (fixed step size) — faster 
