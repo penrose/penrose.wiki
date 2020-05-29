@@ -10,9 +10,13 @@ On `web-runtime` branch:
 
 - `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty  set-theory-domain/setTheory.dsl` (works with both optimizers)
 
+![image](assets/sets-venn-web.png)
+
 - `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty  set-theory-domain/setTheory.dsl` (works with both optimizers) — pic from tf optimizer
 
-Feel free to add more paths (and pics) here as they start working!
+![image](assets/sets-tree-web.png)
+
+Feel free to add more paths (and pics) here as they start working! (To do this on the wiki, clone `git@github.com:penrose/penrose.wiki.git` and add/link images from the `assets/` directory)
 
 ## Optimizers
 
