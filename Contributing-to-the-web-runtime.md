@@ -70,3 +70,8 @@ TODO: give a concrete example here
 * If you want to be able to call it from Style, add it somewhere in the `compDict` in `Evaluator.ts`
 * The only types a computation can take and return are defined in `types/types.d.ts`, the type `Expr` (and its branches).
 * You'll have to tag the result of computation with the right type.
+
+## Debugging
+
+* Read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (some may not apply in the new system, but most are helpful)
+* Use the web inspector, as described in the [README](https://github.com/penrose/penrose/tree/web-runtime/react-renderer/src/inspector)
