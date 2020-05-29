@@ -64,6 +64,8 @@ Now everything should be working.
 
 If you made changes in web runtime and the frontend is already started, it should hot reload in the browser.
 
+If you check out a branch, you'll likely need to reinstall libraries for both frontend and backend, then rebuild and rerun both of them.
+
 If you run into problems, please open an issue and we'll take a look.
 
 ## [DEPRECATED] To install the Penrose development environment locally
