@@ -1,18 +1,26 @@
 On `web-runtime` branch:
 
-# Working paths
+## Working paths
 
 - `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty  set-theory-domain/setTheory.dsl` (works with both optimizers)
 - `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty  set-theory-domain/setTheory.dsl` (works with line search)
 
 Add more paths (and pics) here as they start working!
 
-# Optimizers
+## Optimizers
+
+The optimizer in the system is in flux. Right now I recommend you use the tf.js (tensorflow.js) built-in Adam optimizer. In a few days, we'll be able to test out the Penrose optimizer. If anything weird happens (which it might), just let me know!
 
 * tf.js Adam optimizer (fixed step size) — faster 
-* Penrose optimizer with gradient descent, exterior point method, and line search (not yet L-BFGS) — slower but gives more correct results
+* Penrose optimizer with gradient descent, exterior point method, and line search (L-BFGS port in progress) — slower but gives more correct results
 
-# Writing objectives/constraints/computations in general
+Speed: Note that the optimizer may take multiple optimization steps per display step. 
+
+* A "display step" is what happens when you click "step" in the frontend and you see the diagram update. It lets you see more of the process, at the cost of speed. 
+* An "optimization step" is one iterative update to the state of the diagram via a descent method. 
+* The number of optimization steps per display step is currently set in the `numSteps` parameter in `App.tsx`, and you should feel free to make it larger if you want it to go faster.
+
+## Writing objectives/constraints/computations in general
 
 * You will have to use a differentiable number type and differentiable operations in all objectives/constraints/computations. 
 * On `web-runtime`, it's Tensors and Variables (from tensorflow.js). See the API here: https://js.tensorflow.org/api/latest/ 
@@ -20,12 +28,12 @@ Add more paths (and pics) here as they start working!
   * And these slicing/joining operations: https://js.tensorflow.org/api/latest/#Tensors-Slicing%20and%20Joining
 * Tensors are async and immutable. To print a tensor, you need to do `await X.data()` (async, returns answer), or `X.dataSync()` (synchronous, returns answer) or [`X.print()`](https://js.tensorflow.org/api/latest/#print) (does I/O)
 
-# Writing an objective
+## Writing an objective
 
 * Add another one to `objDict` in `Constraints.ts`.
 * It should output the "badness" of the inputs (as a number or Tensor), and have local minima where you want the solution to be.
 
-# Writing a constraint
+## Writing a constraint
 
 * Add another one to `constrDict` in `Constraints.ts`.
 * Let's say I want the constraint `f(x) <= c` to be true.
@@ -38,7 +46,7 @@ Add more paths (and pics) here as they start working!
 
 TODO: give a concrete example here
 
-# Writing a computation
+## Writing a computation
 
 * If you just want to call it from inside the system (e.g. a helper function for an objective or computation), add it somewhere in `Constraints.ts`
 * If you want to be able to call it from Style, add it somewhere in the `compDict` in `Evaluator.ts`
