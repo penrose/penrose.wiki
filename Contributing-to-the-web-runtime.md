@@ -10,6 +10,14 @@ On `web-runtime` branch:
 * tf.js Adam optimizer (fixed step size) — faster 
 * Penrose optimizer with gradient descent, exterior point method, and line search (not yet L-BFGS) — slower but gives more correct results
 
+# Writing objectives/constraints/computations in general
+
+* You will have to use a differentiable number type and differentiable operations in all objectives/constraints/computations. 
+* On `web-runtime`, it's Tensors and Variables (from tensorflow.js). See the API here: https://js.tensorflow.org/api/latest/ 
+  * You'll likely mostly be using these ops: https://js.tensorflow.org/api/latest/#Operations
+  * And these slicing/joining operations: https://js.tensorflow.org/api/latest/#Tensors-Slicing%20and%20Joining
+* Tensors are async and immutable. To print a tensor, you need to do `await X.data()` (async, returns answer), or `X.dataSync()` (synchronous, returns answer) or [`X.print()`](https://js.tensorflow.org/api/latest/#print) (does I/O)
+
 # Writing an objective
 
 * Add another one to `objDict` in `Constraints.ts`.
@@ -30,11 +38,7 @@ TODO: give a concrete example here
 
 # Writing a computation
 
-* If you just want to call it from inside the system, add it somewhere in `Constraints.ts`
+* If you just want to call it from inside the system (e.g. a helper function for an objective or computation), add it somewhere in `Constraints.ts`
 * If you want to be able to call it from Style, add it somewhere in the `compDict` in `Evaluator.ts`
 * The only types a computation can take and return are defined in `types/types.d.ts`, the type `Expr` (and its branches).
-* You'll have to tag a computation with the right type.
-
-# Working with tensors
-
-TODO
+* You'll have to tag the result of computation with the right type.
