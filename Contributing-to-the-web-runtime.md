@@ -8,7 +8,7 @@ On `web-runtime` branch:
 
 ## Working paths
 
-- `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty  set-theory-domain/setTheory.dsl` (works with both optimizers)
+- `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty  set-theory-domain/setTheory.dsl` (works with both optimizers) — pic from tf optimizer
 
 ![image](assets/sets-venn-web.png)
 
