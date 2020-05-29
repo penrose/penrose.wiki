@@ -23,7 +23,7 @@ Feel free to add more paths (and pics) here as they start working! (To do this o
 The optimizer in the system is in flux. Right now I recommend you use the tf.js (tensorflow.js) built-in Adam optimizer. In a few days, we'll be able to test out the Penrose optimizer. If anything weird happens (which it might), just let me know!
 
 * tf.js Adam optimizer (fixed step size, LR=30) — faster 
-* Penrose optimizer with gradient descent, exterior point method, and line search (L-BFGS port in progress) — slower but gives more correct results
+* Penrose optimizer with gradient descent, exterior point method, and line search (L-BFGS port in progress) — slower but gives more correct results. Also may lock up your browser tab
 
 To switch between them: Change the parameter `minimize` in `Optimizer.ts` to `minimizePenrose` or `minimizeTF`.
 
