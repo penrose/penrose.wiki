@@ -40,6 +40,7 @@
 - [Porting a shape to use the new transforms](Porting-a-shape)
 - [Writing and generating documentation](Writing-and-generating-documentation)
 - [Adding examples to the deployed IDE](Adding-new-Penrose-examples-(on-a-branch)-to-the-deployed-IDE)
+- [Contributing to the web runtime](Contributing-to-the-web-runtime)
 - [Misc](Misc)
 
 ## For the domain implementer
