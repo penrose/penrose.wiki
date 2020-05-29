@@ -8,16 +8,19 @@ On `web-runtime` branch:
 ## Working paths
 
 - `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty  set-theory-domain/setTheory.dsl` (works with both optimizers)
-- `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty  set-theory-domain/setTheory.dsl` (works with line search)
 
-Add more paths (and pics) here as they start working!
+- `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty  set-theory-domain/setTheory.dsl` (works with both optimizers) — pic from tf optimizer
+
+Feel free to add more paths (and pics) here as they start working!
 
 ## Optimizers
 
 The optimizer in the system is in flux. Right now I recommend you use the tf.js (tensorflow.js) built-in Adam optimizer. In a few days, we'll be able to test out the Penrose optimizer. If anything weird happens (which it might), just let me know!
 
-* tf.js Adam optimizer (fixed step size) — faster 
+* tf.js Adam optimizer (fixed step size, LR=30) — faster 
 * Penrose optimizer with gradient descent, exterior point method, and line search (L-BFGS port in progress) — slower but gives more correct results
+
+To switch between them: TODO
 
 Speed: Note that the optimizer may take multiple optimization steps per display step. 
 
