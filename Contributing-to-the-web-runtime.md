@@ -16,6 +16,10 @@ On `web-runtime` branch:
 
 ![image](assets/sets-tree-web.png)
 
+## Paths in progress
+
+- `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
+
 Feel free to add more paths (and pics) here as they start working! (To do this on the wiki, clone `git@github.com:penrose/penrose.wiki.git` and add/link images from the `assets/` directory)
 
 ## Optimizers
