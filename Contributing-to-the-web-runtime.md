@@ -18,6 +18,7 @@ On `web-runtime` branch:
 
 - `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
 
+![image](assets/sets-map.png)
 
 ## Paths in progress
 
