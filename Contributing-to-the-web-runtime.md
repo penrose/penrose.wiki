@@ -82,3 +82,4 @@ TODO: give a concrete example here
 
 * Read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (some may not apply in the new system, but most are helpful)
 * Use the web inspector, as described in the [README](https://github.com/penrose/penrose/tree/web-runtime/react-renderer/src/inspector)
+* When encountering errors when running `npm` in `react-renderer`, try `rm package-lock.json` and reinstall `npm`. If that fails, then try `rm package-lock.json; rm -rf node_modules` and reinstall `npm`. 
