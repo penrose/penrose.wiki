@@ -7,7 +7,7 @@ There are several parts:
   - NOTE: **The Penrose IDE is currently only accessible to members of the Penrose GitHub organization.** We hope to make it public soon.
 - a web runtime (on branch `web-runtime` only)
 
-First install the backend.
+First install the backend. (Note that we use `runpenrose` as an alias for running the Haskell Penrose executable. Yours may be called `penrose`, or aliased to whatever you want.)
 
 1. Clone Penrose repo's `master` branch, henceforth referred to as `penrose/` (`git clone` the HTTPS or SSH version)
 1. For the Haskell backend, first install Haskell stack via Homebrew: run `brew install haskell-stack` anywhere
