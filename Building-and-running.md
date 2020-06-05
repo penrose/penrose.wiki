@@ -18,7 +18,7 @@ First install the backend.
 1. Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`. It won't display anything yet because you need to install a frontend (renderer) that the backend can talk to.
 1. If you are trying to run one of the examples that uses a plugin (as in its Style program), you will need to install any dependencies listed in that domain's README (e.g. `examples/mesh-domain/README.md`).
 
-Next install the web stuff. Note: __Chrome is recommended as the front-end browser__
+Next install the web stuff. (Note: __We currently only support Chrome as the front-end browser__)
 
 1. Install `node` + `npm`. On Mac: run `brew install node` anywhere
 
@@ -38,7 +38,7 @@ To run this renderer:
 
    1. run `npm start` in `penrose/react-renderer`
 
-Then install Penrose IDE. (NOTE: **This will only be accessible to members of the Penrose GitHub organization.**)
+Then install Penrose IDE. (Note: **This repository will only be accessible to members of the Penrose GitHub organization.**)
 
    1. From the same directory containing `penrose`, run `git clone` on the HTTPS or SSH URL for `https://github.com/penrose/penrose-ide` (so now `penrose/` and `penrose-ide/` are at the same level)
    1. `cd penrose-ide/ide-frontend`
