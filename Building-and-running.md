@@ -4,6 +4,7 @@ There are several parts:
 
 - Haskell backend
 - two web frontends
+  - NOTE: **The Penrose IDE is currently only accessible to members of the Penrose GitHub organization.** We hope to make it public soon.
 - a web runtime (on branch `web-runtime` only)
 
 First install the backend.
@@ -24,7 +25,7 @@ Next install the web stuff. Note: __Chrome is recommended as the front-end brows
 Install both frontends. There are two frontends:
 
   1. react-renderer: installed (but not built) by default; includes the web runtime in branch `web-runtime` if you're there
-  1. Penrose IDE (use.penrose): must install it manually, depends on `react-renderer`
+  1. Penrose IDE: must install it manually, depends on `react-renderer`
 
 First install `react-renderer`:
 
@@ -37,7 +38,7 @@ To run this renderer:
 
    1. run `npm start` in `penrose/react-renderer`
 
-Then install Penrose IDE (`use.penrose`). This will only be accessible to members of the Penrose GitHub organization. 
+Then install Penrose IDE. (NOTE: **This will only be accessible to members of the Penrose GitHub organization.**)
 
    1. From the same directory containing `penrose`, run `git clone` on the HTTPS or SSH URL for `https://github.com/penrose/penrose-ide` (so now `penrose/` and `penrose-ide/` are at the same level)
    1. `cd penrose-ide/ide-frontend`
