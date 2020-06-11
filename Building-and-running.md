@@ -71,8 +71,8 @@ If you run into problems, please open an issue and we'll take a look.
 
 ## Debugging
 
-*Generally, if you encounter problems when running one of the npm processes in `react-renderer`, try `rm package-lock.json` and reinstall. If that fails, try `rm -rf node_modules; rm package-lock.json` and reinstall.
-*If you are encountering errors with `node-gyp` on `npm install` and/or `npm link`, you may still be able to run `npm start` without problems and these errors can be ignored. If not (if, for example, you get errors about missing modules when attempting to run `npm start`), check if your `package.json` has changed since working on the current branch. If it has, replace `YOURBRANCH/package.json` and `YOURBRANCH/package-lock.json` with `origin/web-runtime/package.json` and `origin/web-runtime/package-lock.json`. Doing this with `git checkout` is suggested. Then run `npm ci` INSTEAD of `npm install`. Then continue with `npm build-lib, npm link` and `npm start` as normal.
+- Generally, if you encounter problems when running one of the npm processes in `react-renderer`, try `rm package-lock.json` and reinstall. If that fails, try `rm -rf node_modules; rm package-lock.json` and reinstall.
+- If you are encountering errors with `node-gyp` on `npm install` and/or `npm link`, you may still be able to run `npm start` without problems and these errors can be ignored. If not (if, for example, you get errors about missing modules when attempting to run `npm start`), check if your `package.json` has changed since working on the current branch. If it has, replace `YOURBRANCH/package.json` and `YOURBRANCH/package-lock.json` with `origin/web-runtime/package.json` and `origin/web-runtime/package-lock.json`. Doing this with `git checkout` is suggested. Then run `npm ci` INSTEAD of `npm install`. Then continue with `npm run build-lib, npm link` and `npm start` as normal.
 
 ## [DEPRECATED] To install the Penrose development environment locally
 
