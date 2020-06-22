@@ -16,8 +16,6 @@ Some things to document for each shape:
 
 The system currently supports 13 kinds of shapes: anchor points, circles, ellipses, arrows, braces, curves, lines, rectangles, squares, parallelograms, images, text, and arcs.
 
-It also supports shapes with transforms (TODO: document these).
-
 ## Anchor point
 
 - location : point
@@ -88,32 +86,117 @@ It also supports shapes with transforms (TODO: document these).
 
 ## Curve
 
-TODO
+- path : ptlist (computed)
+- polyline : ptlist (computed)
+- polygon : polygon (computed)
+- pathData : pathdata
+- strokeWidth : float
+- style : string
+- effect : string
+- fill : color
+- color : color
+- leftArrowhead : bool
+- rightArrowhead : bool
+- arrowheadStyle : string
+- arrowheadSize : float
+- name : string
 
 ## Line
 
-TODO
+- startX : float
+- startY : float
+- endX : float
+- endY : float
+- thickness : float
+- leftArrowhead : bool
+- rightArrowhead : bool
+- arrowheadStyle : string
+- arrowheadSize : float
+- color : color
+- style : string
+- stroke : string
+- name : string
 
 ## Rectangle
 
-TODO
+- x : float
+- y : float
+- w : float
+- h : float
+- rotation : float
+- color : color
+- strokeWidth : float
+- style : string
+- strokeColor : color
+- strokeStyle : string
+- name : string
 
 ## Square
 
-TODO
+- x : float
+- y : float
+- side : float
+- rotation : float
+- color : color
+- strokeWidth : float
+- style : string
+- strokeColor : color
+- strokeStyle : string
+- name : string
 
 ## Parallelogram
 
-TODO
-
-## Arc
-
-TODO
+- x : float
+- y : float
+- lengthX : float
+- lengthY : float
+- angle : float
+- rotation : float
+- color : color
+- stroke-style : string
+- stroke-color : color
+- name : string
 
 ## Image
 
-TODO
+- x : float
+- y : float
+- w : float
+- h : float
+- rotation : float
+- opacity : float
+- style : string
+- stroke : string
+- path : string
+- name : string
 
-## Text
+## Arc
 
-TODO
+- x : float
+- y : float
+- r : float
+- size : float
+- lengthX : float
+- lengthY : float
+- angle :float
+- rotation : float
+- isRight : bool
+- strokeWidth : float
+- strokeColor : color
+- fillColor : color
+- leftArrowhead : bool
+- rightArrowhead : bool
+- arrowheadStyle : string
+- arrowheadSize : float
+- name : string
+
+# TODO
+
+- Generate docs automatically from Shapes.hs or list of tsx files
+- Document how properties are initialized or sampled (per type and per specific shape)
+- Document string enum types (e.g. strokeType)
+- Document how properties depend on each other (e.g. are computed and should not be set by user)
+- Document the shapes that support transforms
+- Document any other inline comments (e.g. `(x, y)` refer to the center of a shape and not its corner)
+- Document objectives, constraints, computations, and their types
+- Add autocomplete for properties and their types, as well as functions and their types, to IDE for composing a Style program
