@@ -25,15 +25,15 @@ It also supports shapes with transforms (TODO: document these).
 
 ## Circle
 
-x : float
-y : float
-r : float
-strokeWidth : float
-style : string
-strokeStyle : string
-strokeColor : color
-color : color
-name : string
+- x : float
+- y : float
+- r : float
+- strokeWidth : float
+- style : string
+- strokeStyle : string
+- strokeColor : color
+- color : color
+- name : string
 
 ## Ellipse
 
