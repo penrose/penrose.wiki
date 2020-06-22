@@ -190,6 +190,73 @@ The system currently supports 13 kinds of shapes: anchor points, circles, ellips
 - arrowheadSize : float
 - name : string
 
+# Objectives
+
+- `near`
+- `center`
+- `centerX`
+- `centerLabel`
+- `centerArrow`
+- `repel` (`(*) repelWeight . repel`)
+- `nearHead`
+- `topRightOf`
+- `nearEndVert`
+- `nearEndHoriz`
+- `topLeftOf`
+- `above`
+- `equal`
+- `distBetween`
+- `sameCenter`
+- `nearT`
+- `boundaryIntersect`
+- `containsPoly`
+- `disjointPoly`
+- `containsPolyPad`
+- `disjointPolyPad`
+- `padding`
+- `containAndTangent`
+- `disjointAndTangent`
+- `containsPolyOfs`
+- `disjointPolyOfs`
+- `polyOnCanvas`
+- `maximumSize`
+- `minimumSize`
+- `sameSize`
+- `smaller`
+- `atPoint`
+- `atPoint2`
+- `nearPoint`
+- `nearPoint2`
+- `alignAlong`
+- `orderAlong`
+- `labelDisjoint`
+
+# Constraints
+
+- `at`
+- `contains`
+- `sameHeight`
+- `nearHead`
+- `smallerThan`
+- `minSize`
+- `maxSize`
+- `outsideOf`
+- `overlapping`
+- `disjoint`
+- `inRange` `((*) indivConstrWeight . inRange')`
+- `lessThan`
+- `lessThanSq`
+- `onCanvas`
+- `unit`
+- `equal`
+- `hasNorm`
+- `pointOn`
+- `hasLorenzNorm`
+- `atDist`
+- `labelDisjoint`
+- `perpendicular`
+
+
 # TODO
 
 - Generate docs automatically from Shapes.hs or list of tsx files
