@@ -20,8 +20,8 @@ It also supports shapes with transforms (TODO: document these).
 
 ## Anchor point
 
-* location : point
-* name : string
+- location : point
+- name : string
 
 ## Circle
 
@@ -37,15 +37,54 @@ It also supports shapes with transforms (TODO: document these).
 
 ## Ellipse
 
-TODO
+- x : float
+- y : float
+- rx : float
+- ry : float
+- rotation : float
+- strokeWidth : float
+- style : string
+- strokeStyle : string
+- strokeColor : color
+- color : color
+- name : string
+
+## Text
+
+- x : float
+- y : float
+- w : float
+- h : float
+- fontSize : string ("12pt")
+- polygon : polygon (computed)
+- style : string
+- stroke : string
+- color : color
+- name : string
 
 ## Arrow
 
-TODO
+- startX : float
+- startY : float
+- endX : float
+- endY : float
+- thickness : float
+- style : string
+- color : color
+- name : string
+- rotation : float
+- arrowheadStyle : string
+- arrowheadSize : float
 
 ## Brace
 
-TODO
+- startX : float
+- startY : float
+- endX : float
+- endY : float
+- color : color
+- thickness : float
+- name : string
 
 ## Curve
 
