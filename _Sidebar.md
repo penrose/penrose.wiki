@@ -46,7 +46,7 @@
 ## For the domain implementer
 
 - [Writing an Element program](Writing-an-Element-program)
-- [Shape APIs](Shape-APIs)
+- [Shape and function library](Shape-and-function-library)
 - [Extending the system](Extending-the-system)
 - [Adding and using Substance plugins](Adding-and-using-Substance-plugins)
 - [Notes on implementing the real analysis domain](https://github.com/penrose/penrose/wiki/Working-notes-on-implementing-the-real-analysis-domain)
