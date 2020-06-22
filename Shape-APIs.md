@@ -20,12 +20,20 @@ It also supports shapes with transforms (TODO: document these).
 
 ## Anchor point
 
-* location : Point
+* location : point
 * name : string
 
 ## Circle
 
-TODO
+x : float
+y : float
+r : float
+strokeWidth : float
+style : string
+strokeStyle : string
+strokeColor : color
+color : color
+name : string
 
 ## Ellipse
 
