@@ -241,6 +241,16 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 - `labelDisjoint`
 - `perpendicular`
 
+# Computations
+
+Computation functions can be used inside constraints or objectives.
+
+- `rgba`
+- `hsva`
+- `cos`
+- `sin`
+- `len`
+- `sampleColor`
 
 # TODO
 
