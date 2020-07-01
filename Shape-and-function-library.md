@@ -27,7 +27,6 @@ The system currently supports 13 kinds of shapes: anchor points, circles, ellips
 - y : float
 - r : float
 - strokeWidth : float
-- style : string
 - strokeStyle : string
 - strokeColor : color
 - color : color
@@ -41,7 +40,6 @@ The system currently supports 13 kinds of shapes: anchor points, circles, ellips
 - ry : float
 - rotation : float
 - strokeWidth : float
-- style : string
 - strokeStyle : string
 - strokeColor : color
 - color : color
@@ -54,9 +52,6 @@ The system currently supports 13 kinds of shapes: anchor points, circles, ellips
 - w : float
 - h : float
 - fontSize : string ("12pt")
-- polygon : polygon (computed)
-- style : string
-- stroke : string
 - color : color
 - name : string
 
@@ -67,22 +62,12 @@ The system currently supports 13 kinds of shapes: anchor points, circles, ellips
 - endX : float
 - endY : float
 - thickness : float
-- style : string
+- style : string 
 - color : color
 - name : string
 - rotation : float
-- arrowheadStyle : string
+- arrowheadStyle : string ("arrowhead-1", "arrowhead-2")
 - arrowheadSize : float
-
-## Brace
-
-- startX : float
-- startY : float
-- endX : float
-- endY : float
-- color : color
-- thickness : float
-- name : string
 
 ## Curve
 
