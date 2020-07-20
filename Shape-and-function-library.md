@@ -23,6 +23,8 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ## Circle
 
+![image](assets/circle.png)
+
 - x : float
 - y : float
 - r : float
