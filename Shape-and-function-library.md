@@ -36,6 +36,8 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ## Ellipse
 
+![image](assets/ellipse.png)
+
 - x : float
 - y : float
 - rx : float
@@ -106,6 +108,8 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ## Rectangle
 
+![image](assets/rectangle.png)
+
 - x : float
 - y : float
 - w : float
@@ -119,6 +123,8 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 - name : string
 
 ## Square
+
+![image](assets/square.png)
 
 - x : float
 - y : float
