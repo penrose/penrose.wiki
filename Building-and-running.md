@@ -4,9 +4,10 @@ There are several parts:
 
 - Haskell backend
 - two web frontends
+  - NOTE: **The Penrose IDE is currently only accessible to members of the Penrose GitHub organization.** We hope to make it public soon.
 - a web runtime (on branch `web-runtime` only)
 
-First install the backend.
+First install the backend. (Note that we use `runpenrose` as an alias for the Haskell Penrose executable. Yours may be called `penrose`, or aliased to whatever you want.)
 
 1. Clone Penrose repo's `master` branch, henceforth referred to as `penrose/` (`git clone` the HTTPS or SSH version)
 1. For the Haskell backend, first install Haskell stack via Homebrew: run `brew install haskell-stack` anywhere
@@ -17,14 +18,14 @@ First install the backend.
 1. Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`. It won't display anything yet because you need to install a frontend (renderer) that the backend can talk to.
 1. If you are trying to run one of the examples that uses a plugin (as in its Style program), you will need to install any dependencies listed in that domain's README (e.g. `examples/mesh-domain/README.md`).
 
-Next install the web stuff. Note: __Chrome is recommended as the front-end browser__
+Next install the web stuff. (Note: __We currently only support Chrome as the front-end browser__)
 
 1. Install `node` + `npm`. On Mac: run `brew install node` anywhere
 
 Install both frontends. There are two frontends:
 
   1. react-renderer: installed (but not built) by default; includes the web runtime in branch `web-runtime` if you're there
-  1. Penrose IDE (use.penrose): must install it manually, depends on `react-renderer`
+  1. Penrose IDE: must install it manually, depends on `react-renderer`
 
 First install `react-renderer`:
 
@@ -37,7 +38,7 @@ To run this renderer:
 
    1. run `npm start` in `penrose/react-renderer`
 
-Then install Penrose IDE (`use.penrose`). This will only be accessible to members of the Penrose GitHub organization. 
+Then install Penrose IDE. (Note: **This repository will only be accessible to members of the Penrose GitHub organization.**)
 
    1. From the same directory containing `penrose`, run `git clone` on the HTTPS or SSH URL for `https://github.com/penrose/penrose-ide` (so now `penrose/` and `penrose-ide/` are at the same level)
    1. `cd penrose-ide/ide-frontend`
@@ -67,6 +68,12 @@ If you made changes in web runtime and the frontend is already started, it shoul
 If you check out a branch, you'll likely need to reinstall libraries for both frontend and backend, then rebuild and rerun both of them.
 
 If you run into problems, please open an issue and we'll take a look.
+
+## Debugging
+
+- Generally, if you encounter problems when running one of the npm processes in `react-renderer`, try `rm package-lock.json` and reinstall. If that fails, try `rm -rf node_modules; rm package-lock.json` and reinstall.
+- If you are encountering errors with `node-gyp` on `npm install` and/or `npm link`, you may still be able to run `npm start` without problems and these errors can be ignored. If not (if, for example, you get errors about missing modules when attempting to run `npm start`), check if your `package.json` has changed since working on the current branch. If it has, replace `YOURBRANCH/package.json` and `YOURBRANCH/package-lock.json` with `origin/web-runtime/package.json` and `origin/web-runtime/package-lock.json`. Doing this with `git checkout` is suggested. Then run `npm ci` INSTEAD of `npm install`. Then continue with `npm run build-lib, npm link` and `npm start` as normal.
+ - To profile/debug the Haskell backend, you can compile with `stack install --profile` or `stack install --trace` (which gives stack traces)
 
 ## [DEPRECATED] To install the Penrose development environment locally
 
