@@ -63,11 +63,12 @@ Now everything should be working.
    1. In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.
    1. Terminate both servers (frontend and backend) with `Ctrl-C` when finished.
 
-If you made changes in web runtime and the frontend is already started, it should hot reload in the browser.
+## Running
 
-If you check out a branch, you'll likely need to reinstall libraries for both frontend and backend, then rebuild and rerun both of them.
-
-If you run into problems, please open an issue and we'll take a look.
+* If you made changes in web runtime and the frontend is already started, it should hot reload in the browser.
+* If you check out a branch, you'll likely need to reinstall libraries for both frontend and backend, then rebuild and rerun both of them.
+* If you pull changes from a branch, you'll also likely need to reinstall + rebuild the relevant parts of the system.
+* If you run into problems, please open an issue and we'll take a look.
 
 ## Debugging
 
