@@ -19,7 +19,9 @@ If you're new here and interested in contributing to Penrose:
 We are now working on the `web-runtime` branch, so:
 
 * When your PR is approved, follow [this procedure](https://github.com/penrose/penrose/wiki/Workflow-for-merging-a-branch) for merging
-  * Use [this page](https://github.com/penrose/penrose/wiki/Contributing-to-the-web-runtime) for regression tests against `web-runtime` (i.e. no matter what, the examples on this page should work)
+* For regression tests: (i.e. no matter what, the examples on this page should work)
+  * on `master`, run [these examples](https://github.com/penrose/penrose/wiki/Paths-for-testing-(paper-submission))
+  * on `web-runtime`, run [these examples](https://github.com/penrose/penrose/wiki/Contributing-to-the-web-runtime) 
 
 Also, you can do some system background reading:
 
