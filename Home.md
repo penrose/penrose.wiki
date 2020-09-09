@@ -11,6 +11,7 @@ If you're new here and interested in contributing to Penrose:
   * When your work is ready for review:
     * Open a pull request (PR)
     * Squash your commits into one commit
+      * Tag your commit with the branch name: `[branch-name] fix/feature description`
     * Document your changes in the PR's README (including *specific paths for reproducing different examples*, and the issue number(s))
     * Make sure the system passes the regression tests
     * Request review from the relevant person
