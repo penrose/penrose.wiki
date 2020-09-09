@@ -5,8 +5,15 @@ If you're new here and interested in contributing to Penrose:
 * Try [building and running](https://github.com/penrose/penrose/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) the system
 * Check out our list of [good first issues](https://github.com/penrose/penrose/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
   * Before working on one of them, just let us know that you are interested so we can give you more guidance! (Currently the issue descriptions are fairly brief)
-  * Claim an issue, and work on it on a separate branch
-  * When ready for review: open a pull request (PR), squash your commits into one commit, document your changes in the PR's README (as well as *specific paths for reproducing different examples*), and request review from the relevant person
+  * Claim an issue
+  * Check out a separate branch to work on the issue 
+    * For now, branch off of `web-runtime`
+  * When your work is ready for review:
+    * Open a pull request (PR)
+    * Squash your commits into one commit
+    * Document your changes in the PR's README (including *specific paths for reproducing different examples*, and the issue number(s))
+    * Make sure the system passes the regression tests
+    * Request review from the relevant person
 
 We are now working on the `web-runtime` branch, so:
 
