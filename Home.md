@@ -27,5 +27,6 @@ Also, you can do some system background reading:
 
 * [The Penrose API](https://github.com/penrose/penrose/wiki/The-Penrose-API)
 * [How the Style compiler works](https://github.com/penrose/penrose/wiki/How-the-Style-compiler-works)
+* [Contributing to the web runtime](https://github.com/penrose/penrose/wiki/Contributing-to-the-web-runtime)
 
 If you hit any snags in the process, run into bugs, or just have questions, please file an issue!
