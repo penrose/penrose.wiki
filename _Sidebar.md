@@ -41,6 +41,7 @@
 - [Writing and generating documentation](Writing-and-generating-documentation)
 - [Adding examples to the deployed IDE](Adding-new-Penrose-examples-(on-a-branch)-to-the-deployed-IDE)
 - [Contributing to the web runtime](Contributing-to-the-web-runtime)
+- [Extending the autodiff](Extending-the-autodiff)
 - [Misc](Misc)
 
 ## For the domain implementer
