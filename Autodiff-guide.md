@@ -1,5 +1,3 @@
-# Guide to the autodiff
-
 # Background
 
 TODO
@@ -12,14 +10,16 @@ You can convert to and from `number` and `VarAD` using the convenience functions
 
 In the system, all arguments to objectives/constraints/functions are (should be) automatically converted to `VarAD`s, though if not, you can use the `constOfIf` function.
 
-You must write your function in a purely functional style, without mutating variables, otherwise the autodiff won't work, because that will create a cycle in the computation graph. Avoid writing something like this to express `x = x + 1:
+You must write your function in a purely functional style, without mutating variables, otherwise the autodiff won't work, because that will create a cycle in the computation graph. Avoid writing something like this to express `x = x + 1`:
 
 `let x = add(x, constOf(1))`
 
 Instead, make new constant intermediate variables:
 
-`const x0 = ...
-const x1 = add(x0, constOf(1))`
+```
+const x0 = ...
+const x1 = add(x0, constOf(1))
+```
 
 # Computation graphs
 
