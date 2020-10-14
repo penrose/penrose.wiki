@@ -10,7 +10,7 @@ You can convert to and from `number` and `VarAD` using the convenience functions
 
 In the system, all arguments to objectives/constraints/functions are (should be) automatically converted to `VarAD`s, though if not, you can use the `constOfIf` function.
 
-You must write your function in a purely functional style, without mutating variables, otherwise the autodiff won't work, because that will create a cycle in the computation graph. Avoid writing something like this to express `x = x + 1:
+You must write your function in a purely functional style, without mutating variables, otherwise the autodiff won't work, because that will create a cycle in the computation graph. Avoid writing something like this to express `x = x + 1`:
 
 `let x = add(x, constOf(1))`
 
@@ -189,7 +189,7 @@ export const max = (v: VarAD, w: VarAD, isCompNode = true): VarAD => {
 };
 ```
 
-1. Check the arity of the operation and add the appropriate code generation (to JS) in `traverseGraph`
+2. Check the arity of the operation and add the appropriate code generation (to JS) in `traverseGraph`
 
 In `traverseGraph`, you should define how your operation is translated into JS code, which is just a string with the appropriate parameters. For `mul`, since we set the node's op to be `*`, that's what's used by default in the code generation:
 
@@ -236,6 +236,7 @@ The module also includes a function, `testGradSymbolic` that tests the autodiffe
 * Detecting cycles in the computation graph
 * Matrix/tensor ops or derivatives at leaves
 * Higher-order derivatives, like Hessians
+* Visualizing the energy or gradient graph
 
 # Debugging
 
@@ -271,7 +272,9 @@ In normal notation: `dz/dv = \sum_{i=1}^n dz/d(p_i) * dp_i/dv`
 
 In function notation: `dz/d(v) = \sum_{i=1}^n dz/d(p_i) * dp_i/dv`
 
-`dpi/dv` is the sensitivity (a _function_ that lives on each of the edges from the current node, v, to each of its parents, (below) m, n, and o). In the picture above, two sample sensitivities (between `v` and its parents `p_1` and `p_2` are:
+(where `dz/d(.)` is the function that's being applied recursively)
+
+`dpi/dv` is the sensitivity (a _function_ that lives on each of the edges from the current node, `v`, to each of its parents, `m`, `n`, and `o`--yes, that's an `o`). In the picture above, two sample sensitivities (between `v` and its parents `p_1` and `p_2`) are:
 
 ```
 dp_1/dv = dn/dv = cos(v)
