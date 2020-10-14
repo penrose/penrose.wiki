@@ -10,16 +10,14 @@ You can convert to and from `number` and `VarAD` using the convenience functions
 
 In the system, all arguments to objectives/constraints/functions are (should be) automatically converted to `VarAD`s, though if not, you can use the `constOfIf` function.
 
-You must write your function in a purely functional style, without mutating variables, otherwise the autodiff won't work, because that will create a cycle in the computation graph. Avoid writing something like this to express `x = x + 1`:
+You must write your function in a purely functional style, without mutating variables, otherwise the autodiff won't work, because that will create a cycle in the computation graph. Avoid writing something like this to express `x = x + 1:
 
 `let x = add(x, constOf(1))`
 
 Instead, make new constant intermediate variables:
 
-```
-const x0 = ...
-const x1 = add(x0, constOf(1))
-```
+`const x0 = ...
+const x1 = add(x0, constOf(1))`
 
 # Computation graphs
 
@@ -97,6 +95,12 @@ Let's say we wanted to add a operation and its gradient to the autodiff. We'll t
 
 1. Add a new top-level definition of the operation, and its gradient in `Autodiff`
 
+A computation graph is a directed acyclic graph (DAG) of the atomic operations involved in computing a function. It contains nodes and edges.
+
+A node is either a varying variable (like `v`), a constant (like `1.0`), or an operation (like `mul(v,w)`) on nodes.
+
+An edge is a sensitivity.
+
 Let's denote the parent node, `mul(v,w)`, as `z`. It has two children, or inputs, `v`, and `w`. In the computation graph, we have to create edges (pointers) from `z` to its two children `v` and `w`, as well as pointers from each child to its parents. (This is because we need to traverse the graph "bottom-up", from child-to-parent, to perform the reverse-mode autodiff, and we need to traverse the graph "top-down," from parent-to-child, to evaluate the graph's energy.) 
 
 Not only that, but a quantity lives on the edge from each child to its parent, called a "sensitivity." "Sensitivity" just means how much changing an input a little affects the output. Here it's the partial derivative: the sensitivity from `v` to `z` is `dz/dv` in general, which in this context is `d mul(v,w)/dv = w`. 
@@ -112,9 +116,11 @@ Not only that, but a quantity lives on the edge from each child to its parent, c
 (carries gradVal: ds/dv)
 ```
 
-(TODO: Put in a real diagram.) (I'm glossing over some mathematical details here, this is not _quite_ it, but check out [this post](https://rufflewind.com/2016-12-30/reverse-mode-automatic-differentiation) for a more detailed explanation.)
+(TODO: Put in a real diagram.) (I'm glossing over some mathematical details here, this is not _quite_ what a sensitivity is, but check out [this post](https://rufflewind.com/2016-12-30/reverse-mode-automatic-differentiation) for a more detailed explanation.)
 
-In our system, a `VarAD` can either be a computation node (i.e. it lives in the computation graph of an energy) or a gradient node (i.e. it lives in the computation graph of the gradient). They are distinguished by the boolean parameter `isCompNode`.
+In our system, a `VarAD` can either be an energy node (i.e. it lives in the computation graph of an energy) or a gradient node (i.e. it lives in the computation graph of the gradient). They are distinguished by the boolean parameter `isCompNode`. 
+
+An edge between energy nodes (`VarAD`) can carry a gradient function, which is a `sensitivityNode`. The `sensitivityNode` is a `VarAD` itself, or a fragment of a computational graph, linked to gradient and energy nodes. However, edges between 
 
 `sensitivityNode` TODO
 
