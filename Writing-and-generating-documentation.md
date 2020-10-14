@@ -1,3 +1,14 @@
+## Documenting typescript
+
+We use typedoc. To generate docs locally, run in `react-renderer`:
+
+* `typedoc --mode modules --out docs src --includeDeclarations --ignoreCompilerErrors --exclude "**/*__*/**" --exclude "**/*.test.tsx" --exclude "**/node_modules/**"`
+* `npx serve docs`
+
+Docs are auto-served [here](https://penrose.github.io/penrose/) by CircleCI on every push to `master`.
+
+* TODO: We should have an `npm run docs` command too.
+
 ## Documenting Penrose using Haddock
 Penrose uses [haddock](https://www.haskell.org/haddock/doc/html/index.html) to automatically generate documentation. We follow Haddock's specific [markup language](https://www.haskell.org/haddock/doc/html/ch03s08.html#idm140354810796304) when documenting our code. Here is a nice [cheat sheet](https://github.com/aisamanra/haddock-cheatsheet/blob/master/haddocks.md) to keep around when writing haddock comments.
 
