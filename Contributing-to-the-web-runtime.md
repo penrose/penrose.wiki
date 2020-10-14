@@ -4,7 +4,7 @@
 * Make sure to annotate things with types.
 * Sometimes Katherine (or Max or Nimo) will push something to `web-runtime`—probably don't pull it to your branch until checking with them.
 
-## Working paths:
+## Working paths
 
 * Two sets with labels: `runpenrose set-theory-domain/twosets-simple.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
 * ??: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
@@ -31,20 +31,6 @@
 ![image](https://user-images.githubusercontent.com/2762356/94067019-45cd1000-fdbb-11ea-91f4-58772e1df917.png)
 
 * Cross-domain mesh-set example: `runpenrose mesh-set-domain/DomainInterop.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
-
-## Working paths
-
-- `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty  set-theory-domain/setTheory.dsl` (works with both optimizers) — pic from tf optimizer
-
-![image](assets/sets-venn-web.png)
-
-- `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty  set-theory-domain/setTheory.dsl` (works with both optimizers) — pic from tf optimizer
-
-![image](assets/sets-tree-web.png)
-
-- `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
-
-![image](assets/sets-map-web.png)
 
 ## Paths in progress
 
