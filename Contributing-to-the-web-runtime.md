@@ -1,10 +1,36 @@
-On `web-runtime` branch:
-
 ## General process
 
 * If you save the file, it should hot reload in the browser.
 * Make sure to annotate things with types.
 * Sometimes Katherine (or Max or Nimo) will push something to `web-runtime`—probably don't pull it to your branch until checking with them.
+
+## Working paths:
+
+* Two sets with labels: `runpenrose set-theory-domain/twosets-simple.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
+* ??: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
+* ??: `runpenrose set-theory-domain/tree-small2.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
+* Big set example with circles: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
+* Big set example with tree:`runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl` (looks just like previous tree diagrams, except sometimes yields this other local minimum:)
+
+![image](https://user-images.githubusercontent.com/2762356/92317670-9679f600-efd1-11ea-9624-8755b36e2fe5.png)
+
+* Continuous map: `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
+
+![image](https://user-images.githubusercontent.com/2762356/93973742-b3892580-fd42-11ea-84ed-2aec963912b1.png)
+
+* Hyperbolic: `runpenrose hyperbolic-domain/hyperbolic-example.sub hyperbolic-domain/PoincareDisk.sty hyperbolic-domain/hyperbolic.dsl`
+
+![image](https://user-images.githubusercontent.com/2762356/93973751-b71cac80-fd42-11ea-9aea-7d65c3277e21.png)
+
+* Geometry (partial): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean-simple.sty geometry-domain/geometry.dsl`
+
+![image](https://user-images.githubusercontent.com/2762356/94750464-1f2b4e00-0354-11eb-87ea-6d41fdd11dab.png)
+
+* Sets (optimizing thru computation): `runpenrose set-theory-domain/multisets.sub set-theory-domain/venn-comp-test.sty  set-theory-domain/setTheory.dsl`
+
+![image](https://user-images.githubusercontent.com/2762356/94067019-45cd1000-fdbb-11ea-91f4-58772e1df917.png)
+
+* Cross-domain mesh-set example: `runpenrose mesh-set-domain/DomainInterop.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
 
 ## Working paths
 
@@ -21,7 +47,6 @@ On `web-runtime` branch:
 ![image](assets/sets-map-web.png)
 
 ## Paths in progress
-
 
 Feel free to add more paths (and pics) here as they start working! (To do this on the wiki, clone `git@github.com:penrose/penrose.wiki.git` and add/link images from the `assets/` directory)
 
