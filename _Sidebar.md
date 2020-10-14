@@ -21,7 +21,7 @@
 ## How the system works
 
 - [The Style compiler](How-the-Style-compiler-works)
-- [Gradients, automatic differentiation, and solving](Gradients)
+- [A guide to the autodiff](Autodiff-guide)
 - [Labels](Labels-in-Penrose)
 - [Parsing](Parser-documentation)
 - [Syntactic sugar](Syntactic-sugar)

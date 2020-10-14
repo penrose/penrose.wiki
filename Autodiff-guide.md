@@ -1,6 +1,6 @@
-# Background
+# Introduction
 
-TODO
+Penrose has a custom system that will automatically calculate gradients of your code. Here is how to use it.
 
 # Autodiff types and functions
 
@@ -19,7 +19,7 @@ Instead, make new constant intermediate variables:
 `const x0 = ...
 const x1 = add(x0, constOf(1))`
 
-# Computation graphs
+## Computation graphs
 
 Internally, each operation on `VarAD`s creates a computation graph linking the children and parents of each operation. In Penrose, a computation graph has just one head node -- the overall energy of a diagram. Evaluating a computation graph yields a single scalar value. In practice, you don't have to worry about that.
 
@@ -89,17 +89,21 @@ Helper functions
 - `toPenalty`
 - `center`
 
+# Definitions (for the implementer)
+
+A computation graph is a directed acyclic graph (DAG) of the atomic operations involved in computing a function. It contains nodes and edges.
+
+A node in the graph is either a varying variable (like `v`), a constant (like `1.0`), or an operation (like `mul(v,w)`) on nodes. Nodes have type `VarAD`.
+
+A computation graph can model either the energy (referred to as the energy graph) or the gradient (referred to as the gradient graph).
+
+An edge (from child to parent) in an energy graph is a sensitivity.
+
 # To add a new atomic operation
 
 Let's say we wanted to add a operation and its gradient to the autodiff. We'll take `mul(v,w)` as an example (which just multiplies two numbers). Here are the steps.
 
 1. Add a new top-level definition of the operation, and its gradient in `Autodiff`
-
-A computation graph is a directed acyclic graph (DAG) of the atomic operations involved in computing a function. It contains nodes and edges.
-
-A node is either a varying variable (like `v`), a constant (like `1.0`), or an operation (like `mul(v,w)`) on nodes.
-
-An edge is a sensitivity.
 
 Let's denote the parent node, `mul(v,w)`, as `z`. It has two children, or inputs, `v`, and `w`. In the computation graph, we have to create edges (pointers) from `z` to its two children `v` and `w`, as well as pointers from each child to its parents. (This is because we need to traverse the graph "bottom-up", from child-to-parent, to perform the reverse-mode autodiff, and we need to traverse the graph "top-down," from parent-to-child, to evaluate the graph's energy.) 
 
@@ -120,11 +124,11 @@ Not only that, but a quantity lives on the edge from each child to its parent, c
 
 In our system, a `VarAD` can either be an energy node (i.e. it lives in the computation graph of an energy) or a gradient node (i.e. it lives in the computation graph of the gradient). They are distinguished by the boolean parameter `isCompNode`. 
 
-An edge between energy nodes (`VarAD`) can carry a gradient function, which is a `sensitivityNode`. The `sensitivityNode` is a `VarAD` itself, or a fragment of a computational graph, linked to gradient and energy nodes. However, edges between 
+An edge between energy nodes (`VarAD`) can carry a gradient function, which is a `sensitivityNode`. The `sensitivityNode` is a `VarAD` itself, or a fragment of a computational graph, linked to gradient and energy nodes. 
 
-`sensitivityNode` TODO
+We know that `grad mul(v,w) = [w, v]`. So, in both the energy graph and the gradient graph, we want to set `z`'s children to be `w` and `v`, and `v` and `w`'s parent's to be `z`. Only in the energy graph, do we store the sensitivities, that is, the `sensitivityNode` from `v` to `z` should be `just(w)`, like the partial derivative (and likewise for `w`).
 
-We know that `grad mul(v,w) = [w, v]`. So, in the computation graph, we want to set `z` TODO.
+We also store the op of the node, which below is `*`. This string is used by default in the code generation.
 
 
 ```
@@ -150,17 +154,58 @@ export const mul = (v: VarAD, w: VarAD, isCompNode = true): VarAD => {
 };
 ```
 
-1. With whatever name you gave the operation (e.g. `mul` as `*`), add its computational definition in `opMap`
+In general you will need to define and cache sensitivity nodes, making sure all quantities involved are gradient nodes. Here is a more complicated example of adding a discontinuous atomic operation.
 
-TODO
+```
+export const max = (v: VarAD, w: VarAD, isCompNode = true): VarAD => {
+  const z = variableAD(Math.max(v.val, w.val), "max");
+  z.isCompNode = isCompNode;
+
+  const cond = gt(v, w, false);
+
+  // v > w ? 1.0 : 0.0;
+  const vNode = ifCond(cond, gvarOf(1.0), gvarOf(0.0), false);
+  // v > w ? 0.0 : 1.0;
+  const wNode = ifCond(cond, gvarOf(0.0), gvarOf(1.0), false);
+
+  // NOTE: this adds a conditional to the computational graph itself, so the sensitivities change based on the input values
+  // Note also the closure attached to each sensitivityFn, which has references to v and w (which have references to their values)
+
+  if (isCompNode) {
+    v.parents.push({ node: z, sensitivityNode: just(vNode) });
+    w.parents.push({ node: z, sensitivityNode: just(wNode) });
+
+    z.children.push({ node: v, sensitivityNode: just(vNode) });
+    z.children.push({ node: w, sensitivityNode: just(wNode) });
+  } else {
+    v.parentsGrad.push({ node: z, sensitivityNode: none });
+    w.parentsGrad.push({ node: z, sensitivityNode: none });
+
+    z.childrenGrad.push({ node: v, sensitivityNode: none });
+    z.childrenGrad.push({ node: w, sensitivityNode: none });
+  }
+
+  return z;
+};
+```
 
 1. Check the arity of the operation and add the appropriate code generation (to JS) in `traverseGraph`
 
-TODO
+In `traverseGraph`, you should define how your operation is translated into JS code, which is just a string with the appropriate parameters. For `mul`, since we set the node's op to be `*`, that's what's used by default in the code generation:
 
-# Adding discontinuous atomic operations
+```
+stmt = `const ${parName} = ${childName0} ${op} ${childName1};
+```
 
-TODO
+But you can also define custom code that should be emitted, such as the more complicated example of an n-ary addition:
+
+
+```
+if (op === "+ list") {
+  const childList = "[".concat(childNames.join(", ")).concat("]");
+  stmt = `const ${parName} = ${childList}.reduce((x, y) => x + y);`;
+}
+```
 
 # To add a new vector operation
 
@@ -172,29 +217,8 @@ Add it to `ops` as in this example:
     return ops.vdiv(v, vsize);
   },
 ```
-# How the gradient works
 
-The function that actually takes the gradient symbolically is called `gradAllSymbolic`. It performs reverse-mode autodiff _symbolically_, which means that given a computational graph of the energy function, it returns a computational graph of the gradient.
-
-Many inputs, one output
-
-It does this by going "bottom-up," TODO, using the chain rule, caching
-
-https://rufflewind.com/2016-12-30/reverse-mode-automatic-differentiation
-
-TODO: Note that evaluating the gradient depends on evaluating the energy, so the graphs' nodes are linked
-
-TODO: Note on forward mode AD vs. reverse-mode on the graph vs. compiling reverse-mode on the graph to just the ops (what we do)
-
-Still some numerical instability...
-
-# How the code generation works
-
-TODO: Turning the energy into code
-
-TODO: Turning the gradient into code
-
-TODO: Examples of turning small graphs into code
+There's no need to add a gradient, codegen, etc.
 
 # Computational graph examples and gradient tests
 
@@ -210,3 +234,255 @@ The module also includes a function, `testGradSymbolic` that tests the autodiffe
 * For-loops
 * Optimizations on the computation graph
 * Detecting cycles in the computation graph
+* Matrix/tensor ops or derivatives at leaves
+* Higher-order derivatives, like Hessians
+
+# Debugging
+
+* Sometimes the codegen will loop forever. This is probably because there is a cycle in the graph. (TODO: prevent this)
+
+# Background
+
+## Why write your own? Why not use a deep learning system like tf.js?
+
+Short answer: We already tried. Those systems are optimized to perform operations on huge tensors, small computation graphs. Our system has a lot of operations on single scalars, with a relatively deep computational graph. Therefore the overhead is in the interpretation, not (say) matrix multiplies. That's why we wrote our own system.
+
+## How the gradient works
+
+First, a little bit about various approaches to autodiff (AD). It's all basically the chain rule, the question is just _in what order_ and _when_ to apply it.
+
+*On ordering:*
+
+Forward mode AD applies the operator `d./dxi` recursively from the top down. That means any intermediate results are only about that particular dependent variable `xi`. So, forward-mode AD is good for a computational graph with one input and many outputs. Forward-mode AD is also really simple to implement with a typeclass.
+
+Reverse mode applies the operator `dz/d.` from the bottom up, also recursively. That means it generates the partial derivative _with respect to intermediate nodes_. So any intermediate results are _not_ tied to a particular dependent variable, but to the intermediate node, and can be reused for any of its children, because you are changing the dependent variable. This is the approach we want to use, since our energies have many inputs and one output.
+
+*On timing:*
+
+Regardless of mode, AD can also be performed at different stages of the computation process. It can be done dynamically or statically. Dynamically means that the graph is built and the energy is evaluated as the computation itself is executed--this is known as the "forward pass"--then the gradients are taken at runtime on the graph you just built, known as the "backward pass." An alternative is to transform the energy graph into a gradient graph, then compile the gradient graph into code. This is the approach we take, which I call "static" because it is executing native code in the host language.
+
+*Example.* Here's a short example illustrating reverse-mode AD on a graph.
+
+![image](assets/revad.png)
+
+We want to calculate the partial derivative of the head node, `z`, with respect to any intermediate node `v` (not necessarily a leaf node, though in practice we start from the leaves). That is `dz/dv`. To do that, we realize that `v` could have been used in several operations that might be influencing the output `z`, i.e. that `v` might have several parents, `p_i`. We want to figure out how much changing `v` influences its parents, which influence `z`. So, we apply the chain rule to sum the partial derivatives over `v`'s parents, which are then calculated recursively to find out how much each of `v`'s parents is influencing `z`.
+
+In normal notation: `dz/dv = \sum_{i=1}^n dz/d(p_i) * dp_i/dv`
+
+In function notation: `dz/d(v) = \sum_{i=1}^n dz/d(p_i) * dp_i/dv`
+
+`dpi/dv` is the sensitivity (a _function_ that lives on each of the edges from the current node, v, to each of its parents, (below) m, n, and o). In the picture above, two sample sensitivities (between `v` and its parents `p_1` and `p_2` are:
+
+```
+dp_1/dv = dn/dv = cos(v)
+dp_2/dv = do/dv = w
+```
+
+*Implementation:*
+
+The function that actually takes the gradient symbolically is called `gradAllSymbolic`. It performs reverse-mode autodiff _symbolically_, which means that **given a computational graph of the energy function, it returns a computational graph of the gradient.**
+
+It does this by going "bottom-up," i.e. starting with all the leaf variables that marked as changeable, that we're taking the gradient with respect to. Then, it applies exactly the math discussed above, but instead of _computing_ the partial derivative, it builds a gradient graph describing the partial derivative, and stores the resulting pointer in the node, to be turned into code later.
+
+The main code is just one line:
+
+```
+const gradNode: VarAD = addN(v.parents.map(parent =>
+  mul(fromJust(parent.sensitivityNode), gradADSymbolic(parent.node), false)),
+  false);
+```
+
+After running this function, each leaf node `v` has the node of `dz/dv` stored in its `gradNode` property.
+
+Note that evaluating the gradient depends on evaluating the energy, so the graphs' nodes may be linked, i.e. that some `gradNode`s may include pointers to node in the energy graph.
+
+For a more detailed explanation, see [this blog post](https://rufflewind.com/2016-12-30/reverse-mode-automatic-differentiation) and [this one](https://colah.github.io/posts/2015-08-Backprop/).
+
+## How the code generation works
+
+Then, both the energy graph and gradient graph are compiled into code, which is constructed at runtime and hopefully JITted by the JS runtime.
+
+They both use the same core function, `genCode`. The main difference is that to generate a gradient graph, there are several outputs (the gradient vars from the last step), and the gradient graph may also include references to the energy graph. If a node is an energy node, it generates code for energy children. If a node is a gradient node, it generates code for gradient children (but its children may be energy nodes, for which the appropriate code is generated).
+
+Code is generated by first naming the input arguments in order (very important as we expect numbers to be passed into the resulting function in a fixed order), then traversing the computational graph recursively from the top down (from outputs to inputs) to generate the program code.
+
+A leaf node simply names itself according to the counter it was passed (e.g. `x3`) and returns its name, with the same counter.
+
+A parent node first generates the code of each of its children in order, incrementing the name counter as needed, and combines its children's program code, then generates code for the operation of the parent node, appends it to the running program, and returns the result.
+
+If a program has several outputs, this process is repeated for each output. 
+
+All of the above respects caching.
+
+See below for some examples of the codegen.
+
+### Hyperparameters
+
+The codegen supports hyperparameters (currently, just a single one marked `weightNode`). They need to be treated differently, as they are not directly a function input in the optimization. If there is a weight node, the function generated is curried so it can be partially applied with the weight, then its inputs, later:
+
+```
+g = (weight: number[]) => {
+  return (xs: number[]) => {
+    const xs2 = [weight].concat(xs);
+    return f(...xs2);
+  };
+};
+```
+
+## Caching 
+
+There are several levels of caching that the system performs automatically.
+
+* Gradient graphs are cached/reused in `gradADSymbolic` if they were already built.
+
+* Computations are cached at the code generation level. From top-down:
+
+```
+  x
+  ^
+ / \
+y   z
+^   ^
+ \ /
+  a
+```
+
+If `y` and `z` both depend on `a`, then `a` will just be computed the first time it's needed (say, for `y`) and with a name assigned to it, then `z` will refer to that name when it needs the result.
+
+* The gradient computation depends on components of the energy (e.g. the gradient of `x * y` depends on `x` and `y`). The gradient codegen automatically deals with computing those components and caching them.
+
+* Computing a function in the translation (e.g. `A.shape.x = f(A.val)`) caches the result as a `VarAD` stored in the relevant field or property path, as you can see in `resolvePath`.
+
+## Examples
+
+Here are two simple, illustrative examples of computational graphs and their resulting compiled energies and gradients.
+
+### Test 1 (with caching)
+
+Diagram:
+
+```
+     z
+   /  \
+  b    c
+    \ / 
+     a   
+    / \  
+   x0  x1
+```
+
+Input energy function:
+
+```
+const x0 = markInput(variableAD(-5.0), 0);
+const x1 = markInput(variableAD(6.0), 1);
+const a = sub(x0, x1);
+const b = squared(a);
+const c = sin(a);
+const z = mul(b, c);
+```
+
+Generated energy:
+
+```
+generated f ƒ anonymous(x0,x1
+) {
+const x2 = x0 - x1;
+const x3 = Math.pow(x2, 2);
+const x4 = Math.sin(x2);
+const x5 = x3 * x4;
+return x5;
+}
+```
+
+`f(3, 2) = -23.973106866578462`
+
+`estimated gradient at [5, 8] = [-8.063212420845733, 8.063212420845733]`
+
+(Using finite differences, EPSG = 10e-5)
+
+Generated gradient:
+
+```
+(function anonymous(x0,x1
+) {
+const x2 = 1;
+const x3 = 2;
+const x4 = x0 - x1;
+const x5 = x3 * x4;
+const x6 = 3;
+const x7 = x4 + x6;
+const x8 = 1;
+const x9 = x7 * x8;
+const x10 = x5 * x9;
+const x11 = 1;
+const x12 = Math.pow(x4, 2);
+const x13 = x12 * x8;
+const x14 = x11 * x13;
+const x15 = x10 + x14;
+const x16 = x2 * x15;
+const x17 = -1;
+const x18 = x17 * x15;
+return [x16, x18];
+})
+```
+
+`grad f [5.0, 6.0] = 2.2232442754839328`
+
+`df/dx at [5, 8] = [-8.063212421044806, 8.063212421044806]`
+
+**Correct**: estimated gradient matches analytic gradient
+
+### Test 2 (`toPenalty`)
+
+This case tests generating a piecewise derivative (i.e. has an if-statement).
+
+Generated energy
+
+```
+(function anonymous(x0
+) {
+const x1 = 0;
+const x2 = Math.max(x0, x1);
+const x3 = Math.pow(x2, 2);
+return x3;
+})
+```
+
+Generated gradient
+
+```
+(function anonymous(x0
+) {
+const x1 = 0;
+const x2 = x0 > x1;
+const x3 = 1;
+const x4 = 0;
+const x5 = x2 ? x3 : x4;
+const x6 = 2;
+const x7 = Math.max(x0, x1);
+const x8 = x6 * x7;
+const x9 = 1;
+const x10 = x8 * x9;
+const x11 = x5 * x10;
+return [x11];
+})
+```
+
+Passes tests (comparing finite differences with analytic gradients, evaluated at 5 random points in [-50, 50])
+
+# Further reading
+
+## Background
+
+* [Calculus on Computational Graphs: Backpropagation](https://colah.github.io/posts/2015-08-Backprop/)
+* [Reverse-mode automatic differentiation: a tutorial](https://rufflewind.com/2016-12-30/reverse-mode-automatic-differentiation)
+* [Python implementation of dynamic reverse-mode AD](https://github.com/Rufflewind/revad/blob/eb3978b3ccdfa8189f3ff59d1ecee71f51c33fd7/revad.py)
+* [Semiautomatic Differentiation for Efficient
+Gradient Computations](https://www2.mathematik.hu-berlin.de/~gaggle/S09/AUTODIFF/projects/papers/gay_semiautomatic_differentiation_for_efficient_gradient_computations.pdf)
+
+## Related work
+
+* [Computation Graph Toolkit](http://rll.berkeley.edu/cgt/#what-does-it-do)
+* [JAX](https://github.com/google/jax)
+* tensorflow.js, pytorch, etc.
