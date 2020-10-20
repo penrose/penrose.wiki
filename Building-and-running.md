@@ -47,11 +47,9 @@ Now everything should be working.
 
 ## Editing programs
 
-If you edit Substance/Style/Domain code, you'll need to restart the Haskell backend.
-
-If you edit Haskell code in the system, you'll need to recompile and restart the Haskell backend.
-
-If you edit Typescript code, as long as you save the file, the server should hot-reload and restart the frontend in your browser tab. So there is no need to recompile or restart the frontend for most minor code changes. (Some, like changes to type definitions, or ones that cause crashes, will need a restart.)
+* If you edit Substance/Style/Domain code, you'll need to restart the Haskell backend.
+* If you edit Haskell code in the system, you'll need to recompile and restart the Haskell backend.
+* If you edit Typescript code, as long as you save the file, the server should hot-reload and restart the frontend in your browser tab. So there is no need to recompile or restart the frontend for most minor code changes. (Some, like changes to type definitions, or ones that cause crashes, will need a restart.)
 
 ## Installing the Penrose IDE (for organization members only)
 
