@@ -35,7 +35,7 @@ To run this renderer:
 Now everything should be working.
 
    1. The backend (which you should have already started) should communicate with the frontend and produce a diagram in the browser at `localhost:3000`
-   1. In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.
+   1. In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output for the backend will appear in the Terminal; output for the frontend will appear in the console.
    1. Terminate both servers (frontend and backend) with `Ctrl-C` when finished.
 
 ## Running
