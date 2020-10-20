@@ -1,11 +1,9 @@
 ## To install
 
-There are several parts: 
+There are two parts: 
 
 - Haskell backend
-- two web frontends
-  - NOTE: **The Penrose IDE is currently only accessible to members of the Penrose GitHub organization.** We hope to make it public soon.
-- a web runtime (on branch `web-runtime` only)
+- a web runtime and frontend
 
 First install the backend. (Note that we use `runpenrose` as an alias for the Haskell Penrose executable. Yours may be called `penrose`, or aliased to whatever you want.)
 
@@ -18,16 +16,11 @@ First install the backend. (Note that we use `runpenrose` as an alias for the Ha
 1. Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl`. It won't display anything yet because you need to install a frontend (renderer) that the backend can talk to.
 1. If you are trying to run one of the examples that uses a plugin (as in its Style program), you will need to install any dependencies listed in that domain's README (e.g. `examples/mesh-domain/README.md`).
 
-Next install the web stuff. (Note: __We currently only support Chrome as the front-end browser__)
+Next, install the web dependencies. (Note: __We currently only support Chrome as the front-end browser__)
 
 1. Install `node` + `npm`. On Mac: run `brew install node` anywhere
 
-Install both frontends. There are two frontends:
-
-  1. react-renderer: installed (but not built) by default; includes the web runtime in branch `web-runtime` if you're there
-  1. Penrose IDE: must install it manually, depends on `react-renderer`
-
-First install `react-renderer`:
+Next, install `react-renderer`:
 
    1. cd into `penrose/react-renderer`
    1. run `npm install` there
@@ -37,29 +30,11 @@ First install `react-renderer`:
 To run this renderer: 
 
    1. run `npm start` in `penrose/react-renderer`
-
-Then install Penrose IDE. (Note: **This repository will only be accessible to members of the Penrose GitHub organization.**)
-
-   1. From the same directory containing `penrose`, run `git clone` on the HTTPS or SSH URL for `https://github.com/penrose/penrose-ide` (so now `penrose/` and `penrose-ide/` are at the same level)
-   1. `cd penrose-ide/ide-frontend`
-   1. run `npm install`
-   1. run `npm link react-renderer` 
-   1. cd into `penrose-ide/substance-languageservice`
-   1. `npm install`
-
-To run Penrose IDE: 
-
-   1. cd into `penrose-ide/ide-frontend`
-   1. run `npm start`
-   1. run `sh scripts/domain-server.sh` to serve the content live
-   1. for the main server, run `penrose editor`
-   1. (Note: The domain examples that show up are determined by `penrose/penrose/tree/master/examples/*Library.json`)
+   1. this will auto-pop-up a tab in your browser running the renderer
 
 Now everything should be working.
 
-   1. Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. `runpenrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl`
-   1. Start one of the frontends
-   1. They should communicate and produce a diagram in the browser at `localhost:3000`
+   1. The backend (which you should have already started) should communicate with the frontend and produce a diagram in the browser at `localhost:3000`
    1. In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.
    1. Terminate both servers (frontend and backend) with `Ctrl-C` when finished.
 
@@ -69,6 +44,37 @@ Now everything should be working.
 * If you check out a branch, you'll likely need to reinstall libraries for both frontend and backend, then rebuild and rerun both of them.
 * If you pull changes from a branch, you'll also likely need to reinstall + rebuild the relevant parts of the system.
 * If you run into problems, please open an issue and we'll take a look.
+
+## Editing programs
+
+If you edit Substance/Style/Domain code, you'll need to restart the Haskell backend.
+
+If you edit Haskell code in the system, you'll need to recompile and restart the Haskell backend.
+
+If you edit Typescript code, as long as you save the file, the server should hot-reload and restart the frontend in your browser tab. So there is no need to recompile or restart the frontend for most minor code changes. (Some, like changes to type definitions, or ones that cause crashes, will need a restart.)
+
+## Installing the Penrose IDE (for organization members only)
+
+(These instructions are currently deprecated due to changes in `react-renderer`.)
+
+NOTE: **The Penrose IDE is currently only accessible to members of the Penrose GitHub organization.** We hope to make it public soon.
+
+To install:
+
+   1. From the same directory containing `penrose`, run `git clone` on the HTTPS or SSH URL for `https://github.com/penrose/penrose-ide` (so now `penrose/` and `penrose-ide/` are at the same level)
+   1. `cd penrose-ide/ide-frontend`
+   1. run `npm install`
+   1. run `npm link react-renderer` 
+   1. cd into `penrose-ide/substance-languageservice`
+   1. `npm install`
+
+To run:
+
+   1. cd into `penrose-ide/ide-frontend`
+   1. run `npm start`
+   1. run `sh scripts/domain-server.sh` to serve the content live
+   1. for the main server, run `penrose editor`
+   1. (Note: The domain examples that show up are determined by `penrose/penrose/tree/master/examples/*Library.json`)
 
 ## Debugging
 
