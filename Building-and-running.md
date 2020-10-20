@@ -15,7 +15,7 @@ First install the backend. (Note that we use `runpenrose` as an alias for the Ha
 1. Run `stack install alex happy` to install Alex and Happy, which are external dependencies required by our system.
 1. When that finishes, in `penrose`, install Penrose itself: run `stack clean; stack install`
 1. It will tell you where the Penrose Haskell executable installed, something like `~/.local/bin/penrose`. (Remember this; it's the path to your executable, and you should probably alias it to `runpenrose` in your shell.)
-1. Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl `. It won't display anything yet because you need to install a frontend (renderer) that the backend can talk to.
+1. Start the Haskell backend: run Penrose with .dsl/.sub/.sty triple, e.g. `runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl`. It won't display anything yet because you need to install a frontend (renderer) that the backend can talk to.
 1. If you are trying to run one of the examples that uses a plugin (as in its Style program), you will need to install any dependencies listed in that domain's README (e.g. `examples/mesh-domain/README.md`).
 
 Next install the web stuff. (Note: __We currently only support Chrome as the front-end browser__)
