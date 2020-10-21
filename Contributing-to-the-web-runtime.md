@@ -1,19 +1,8 @@
-## General process
-
-* If you save the file, it should hot reload in the browser.
-* Make sure to annotate things with types.
-* Sometimes Katherine (or Max or Nimo) will push something to `web-runtime`—probably don't pull it to your branch until checking with them.
-
 ## Working paths
 
 * Two sets with labels: `runpenrose set-theory-domain/twosets-simple.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
-* ??: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
-* ??: `runpenrose set-theory-domain/tree-small2.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
 * Big set example with circles: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
-* Big set example with tree:`runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl` (looks just like previous tree diagrams, except sometimes yields this other local minimum:)
-
-![image](https://user-images.githubusercontent.com/2762356/92317670-9679f600-efd1-11ea-9624-8755b36e2fe5.png)
-
+* Big set example with tree:`runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl` 
 * Continuous map: `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/93973742-b3892580-fd42-11ea-84ed-2aec963912b1.png)
@@ -31,6 +20,9 @@
 ![image](https://user-images.githubusercontent.com/2762356/94067019-45cd1000-fdbb-11ea-91f4-58772e1df917.png)
 
 * Cross-domain mesh-set example: `runpenrose mesh-set-domain/DomainInterop.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
+
+* `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
+* `runpenrose set-theory-domain/tree-small2.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
 
 ## Paths in progress
 
