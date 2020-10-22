@@ -21,6 +21,12 @@
 
 * Cross-domain mesh-set example: `runpenrose mesh-set-domain/DomainInterop.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
 
+* Orthogonal vector example from paper: `runpenrose linear-algebra-domain/twoVectorsPerp.sub linear-algebra-domain/linear-algebra-paper-simple.sty linear-algebra-domain/linear-algebra.dsl`
+
+![image](https://ucb26bc993e685a3e6f7db497047.previews.dropboxusercontent.com/p/thumb/AA-6vysh6Zp6vqi2Wu3M1ex_85eVNmRGf-aKq6z_0lGfkN5c-beFDRAo56RlFsPYrtnsFxkkB5YzPJcP8VycXwrRnae4Ddsg93PB7CmXQrkvG3WK6Uhk_0gnG6s6F5QcpZgQCMaCJ3FhR2eTGeefvpDHsaKwPxQ7jtJOxkCMpD0AiHJFSU0-o_42FLRYq-xq3jAASNiJpCF5gEYx70J7o09TSf0MqEmOdyefotGUicccKoN8Y0E0Ci0IueTmg8kmSQAj8crFnwzZTFL16sbKaqGbDSpjihFwFYDZwdrUlxJHUPbp_NCAQTo89lZtjmQdE6zrQHNwgzhu-WJk30feBawX08UeZHTXTe5TskjZ4MRgupCTWE7IYr2qzPwdcmaWseB4kPFGmKbIb_03kjE6aqUL/p.png?fv_content=true&size_mode=5)
+
+[source](https://www.dropbox.com/s/4jcx2hhtn28pb3b/Screen%20Shot%202020-10-22%20at%202.11.48%20AM.png?dl=0)
+
 * `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
 * `runpenrose set-theory-domain/tree-small2.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
 
