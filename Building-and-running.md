@@ -20,16 +20,16 @@ Next, install the web dependencies. (Note: __We currently only support Chrome as
 
 1. Install `node` + `npm`. On Mac: run `brew install node` anywhere
 
-Next, install `react-renderer`:
+Next, install `penrose-web`:
 
-   1. cd into `penrose/react-renderer`
+   1. cd into `penrose/penrose-web`
    1. run `npm install` there
    1. run `npm run build-lib` there
    1. run `npm link` there
 
 To run this renderer: 
 
-   1. run `npm start` in `penrose/react-renderer`
+   1. run `npm start` in `penrose/penrose-web`
    1. this will auto-pop-up a tab in your browser running the renderer
 
 Now everything should be working.
@@ -53,7 +53,7 @@ Now everything should be working.
 
 ## Installing the Penrose IDE (for organization members only)
 
-(These instructions are currently deprecated due to changes in `react-renderer`.)
+(These instructions are currently deprecated due to changes in `penrose-web`.)
 
 NOTE: **The Penrose IDE is currently only accessible to members of the Penrose GitHub organization.** We hope to make it public soon.
 
@@ -62,7 +62,7 @@ To install:
    1. From the same directory containing `penrose`, run `git clone` on the HTTPS or SSH URL for `https://github.com/penrose/penrose-ide` (so now `penrose/` and `penrose-ide/` are at the same level)
    1. `cd penrose-ide/ide-frontend`
    1. run `npm install`
-   1. run `npm link react-renderer` 
+   1. run `npm link penrose-web` 
    1. cd into `penrose-ide/substance-languageservice`
    1. `npm install`
 
@@ -76,7 +76,7 @@ To run:
 
 ## Debugging
 
-- Generally, if you encounter problems when running one of the npm processes in `react-renderer`, try `rm package-lock.json` and reinstall. If that fails, try `rm -rf node_modules; rm package-lock.json` and reinstall.
+- Generally, if you encounter problems when running one of the npm processes in `penrose-web`, try `rm package-lock.json` and reinstall. If that fails, try `rm -rf node_modules; rm package-lock.json` and reinstall.
 - If you are encountering errors with `node-gyp` on `npm install` and/or `npm link`, you may still be able to run `npm start` without problems and these errors can be ignored. If not (if, for example, you get errors about missing modules when attempting to run `npm start`), check if your `package.json` has changed since working on the current branch. If it has, replace `YOURBRANCH/package.json` and `YOURBRANCH/package-lock.json` with `origin/web-runtime/package.json` and `origin/web-runtime/package-lock.json`. Doing this with `git checkout` is suggested. Then run `npm ci` INSTEAD of `npm install`. Then continue with `npm run build-lib, npm link` and `npm start` as normal.
  - To profile/debug the Haskell backend, you can compile with `stack install --profile` or `stack install --trace` (which gives stack traces)
 - For build failures, you may need to clean, rebuild, or find a new build plan:
@@ -99,7 +99,7 @@ The stack output will tell you the location `X` of the Penrose binary in the fol
 "...Installing executable(s) in `X`".
 The binary name is `penrose` and it is located in path `X`. You can alias the command `runpenrose` to the location `X/penrose` of the binary. 
 * Within `examples/`, start the Penrose runtime, providing a pair of Substance/Style programs: `runpenrose linear-algebra-domain/twoVectors.sub linear-algebra-domain/linear-algebra.sty linear-algebra-domain/linear-algebra.dsl`
-* To install and use the front-end, please refer to [the front-end documentation](https://github.com/penrose/penrose/wiki/React-Rendering-Frontend) for instructions. Essentially, you can navigate to `react-renderer`. Then run `npm install -g typescript` and `npm install` to install TypeScript and the renderer, respectively.
+* To install and use the front-end, please refer to [the front-end documentation](https://github.com/penrose/penrose/wiki/React-Rendering-Frontend) for instructions. Essentially, you can navigate to `penrose-web`. Then run `npm install -g typescript` and `npm install` to install TypeScript and the renderer, respectively.
 * View the visualization with interactive optimization: run `npm start` to start the front-end. A tab will be automatically opened to load the UI. If not, the terminal output also contains the URL to the front-end.
 * You should get a diagram that looks similar to the first one [here](https://github.com/penrose/penrose/wiki/The-LA-Domain-Full-Spec).
 * In the UI, try stepping, autostepping, and resampling the state. You can also drag objects to set a new initial state for the optimization. Output will appear in the Terminal.

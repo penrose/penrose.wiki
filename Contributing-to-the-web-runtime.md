@@ -90,4 +90,4 @@ TODO: give a concrete example here
 ## Debugging
 
 * Read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (some may not apply in the new system, but most are helpful)
-* Use the web inspector, as described in the [README](https://github.com/penrose/penrose/tree/web-runtime/react-renderer/src/inspector)
+* Use the web inspector, as described in the [README](https://github.com/penrose/penrose/tree/web-runtime/penrose-web/src/inspector)

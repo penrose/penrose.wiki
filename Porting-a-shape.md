@@ -40,7 +40,7 @@ Let's say the shape name is called `x` (e.g. `x = AnchorPoint`). Here are the st
 
 ## Porting a shape in the frontend
 
-Now we want to draw the new shape in the frontend. The frontend is located in `react-renderer/src`. Note that if the frontend is running (via `npm start`), then every time you save a file, it will hot reload in the browser and print any errors in the terminal. This is a nice way to catch errors fast. Here are the steps:
+Now we want to draw the new shape in the frontend. The frontend is located in `penrose-web/src`. Note that if the frontend is running (via `npm start`), then every time you save a file, it will hot reload in the browser and print any errors in the terminal. This is a nice way to catch errors fast. Here are the steps:
 
 * make a frontend file for it called `xTransform.tsx`
   * copy most of the contents from `x.tsx` (the rendering file for the original shape)

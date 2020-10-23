@@ -1,6 +1,6 @@
 ## Documenting typescript
 
-We use typedoc. To generate docs locally, run in `react-renderer`:
+We use typedoc. To generate docs locally, run in `penrose-web`:
 
 * `typedoc --mode modules --out docs src --includeDeclarations --ignoreCompilerErrors --exclude "**/*__*/**" --exclude "**/*.test.tsx" --exclude "**/node_modules/**"`
 * `npx serve docs`

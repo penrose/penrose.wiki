@@ -1,4 +1,4 @@
-To develop for the React Rendering Frontend (at the time of this writing, located in `react-renderer/`), get set up with Typescript (usually `npm install -g typescript`) and Node.
+To develop for the React Rendering Frontend (at the time of this writing, located in `penrose-web/`), get set up with Typescript (usually `npm install -g typescript`) and Node.
 
 Run `npm install` on first clone.
 
@@ -9,19 +9,19 @@ Run `npm start` to open a hot-reloading environment in the browser.
 If you haven't done so yet, clone `penrose-ide` at the same level as `penrose`.
 
 To rebuild after a pull or checkout
-* Run `npm install` in react-renderer
+* Run `npm install` in penrose-web
 * Run `npm install` in penrose-ide
 * Run `npm install` in substance-languageservice
-* Run `npm run build-lib` in react-renderer
-* Run `npm link` in react-renderer
-* Run `npm link react-renderer` in penrose-ide
+* Run `npm run build-lib` in penrose-web
+* Run `npm link` in penrose-web
+* Run `npm link penrose-web` in penrose-ide
 
 After making changes to renderer while it's running
 * Save file, then it'll hot reload
-* Run `npm run build-lib` to load changes in `react-renderer`
+* Run `npm run build-lib` to load changes in `penrose-web`
 
 Run either frontend
-* Run `npm start` in react-renderer or penrose-ide
+* Run `npm start` in penrose-web or penrose-ide
 * For the IDE, you should concurrently run `bash scripts/domain-server.sh` in the `penrose/` dir yourself. Doing this automatically is planned in the future.
 
 # Debug Logging
@@ -36,9 +36,9 @@ First, you must build a static copy of the frontend by running `npm run build-li
 
 Next, you must link the built package to the global npm scope on your machine. Run `npm link`.
 
-Next, navigate to the dependent's directory and run `npm link react-renderer` to allow for importing from the renderer.
+Next, navigate to the dependent's directory and run `npm link penrose-web` to allow for importing from the renderer.
 
-Now, you can include the rendering frontend using `import Renderer from "react-renderer";`. Its API is as follows:
+Now, you can include the rendering frontend using `import Renderer from "penrose-web";`. Its API is as follows:
 
 * Prop: `lock: boolean`: disables user interactions (e,g drags). Useful for moments when the optimizer is busy.
 * Prop: `sendPacket(packet: string): void`: the canvas wants to send a WebSocket packet to the server. Passing it through is critical.
@@ -48,7 +48,7 @@ If you make changes to the rendering frontend, you usually only have to repeat t
 
 ## Misc. Troubleshooting
 
-If you `Cannot find module 'react-renderer` after installing a node module, or if you just restart your dependent's build process after a while and it suddenly can't resolve `react-renderer`, just run `npm link react-renderer` again and restart the hot reloading process. This also can work if your "websocket is stuck in connecting state".
+If you `Cannot find module 'penrose-web` after installing a node module, or if you just restart your dependent's build process after a while and it suddenly can't resolve `penrose-web`, just run `npm link penrose-web` again and restart the hot reloading process. This also can work if your "websocket is stuck in connecting state".
 
 # Adding Shapes
 
