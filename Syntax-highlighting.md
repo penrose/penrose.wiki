@@ -1,5 +1,13 @@
 # Vim
 
-Style — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/sty.vim)
+Domain — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/dsl.vim)
+Substance — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/sub.vim)
+Style — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/sty.vim)
 
-To install, put in `.vim/syntax/`, and add the line `autocmd BufRead,BufNewFile *.sty set filetype=sty` to your `.vimrc`.
+To install, put in `.vim/syntax/`, and add these lines to your `.vimrc`:
+
+```
+autocmd BufRead,BufNewFile *.dsl set filetype=dsl
+autocmd BufRead,BufNewFile *.sub set filetype=sub
+autocmd BufRead,BufNewFile *.sty set filetype=sty
+```
