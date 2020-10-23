@@ -4,7 +4,7 @@
 * Substance — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/sub.vim)
 * Style — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/sty.vim)
 
-To install, put in `.vim/syntax/`, and add these lines to your `.vimrc`:
+To install, put the three files above in `.vim/syntax/`, and add these lines to your `.vimrc`:
 
 ```
 autocmd BufRead,BufNewFile *.dsl set filetype=dsl
