@@ -1,8 +1,8 @@
 # Vim
 
-Domain — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/dsl.vim)
-Substance — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/sub.vim)
-Style — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/sty.vim)
+* Domain — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/dsl.vim)
+* Substance — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/sub.vim)
+* Style — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/sty.vim)
 
 To install, put in `.vim/syntax/`, and add these lines to your `.vimrc`:
 
