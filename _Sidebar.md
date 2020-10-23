@@ -53,6 +53,7 @@
 - [Adding and using Substance plugins](Adding-and-using-Substance-plugins)
 - [Notes on implementing the real analysis domain](https://github.com/penrose/penrose/wiki/Working-notes-on-implementing-the-real-analysis-domain)
 
-## Projects
+## Other stuff
 
+- [Syntax highlighting](Syntax-highlighting)
 - [Dor's docs](Dor-Work---Documentation)
