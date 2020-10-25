@@ -11,3 +11,7 @@ autocmd BufRead,BufNewFile *.dsl set filetype=dsl
 autocmd BufRead,BufNewFile *.sub set filetype=sub
 autocmd BufRead,BufNewFile *.sty set filetype=sty
 ```
+
+# Atom
+
+See [https://github.com/penrose/language-penrose](https://github.com/penrose/language-penrose)
