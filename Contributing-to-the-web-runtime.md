@@ -36,30 +36,16 @@ Feel free to add more paths (and pics) here as they start working! (To do this o
 
 ## Optimizers
 
-The optimizer in the system is in flux. Right now I recommend you use the tf.js (tensorflow.js) built-in Adam optimizer. In a few days, we'll be able to test out the Penrose optimizer. If anything weird happens (which it might), just let me know!
-
-* tf.js Adam optimizer (fixed step size, LR=30) — faster 
-* Penrose optimizer with gradient descent, exterior point method, and line search (L-BFGS port in progress) — slower but gives more correct results. Also may lock up your browser tab
-
-To switch between them: Change the parameter `minimize` in `Optimizer.ts` to `minimizePenrose` or `minimizeTF`.
-
-Speed: Note that the optimizer may take multiple optimization steps per display step. 
+Speed: Note that the optimizer may take multiple optimization steps per display step (currently `10,000`). 
 
 * A "display step" is what happens when you click "step" in the frontend and you see the diagram update. It lets you see more of the process, at the cost of speed. 
 * An "optimization step" is one iterative update to the state of the diagram via a descent method. 
-* The number of optimization steps per display step is currently set in the `numSteps` parameter in `App.tsx`, and you should feel free to make it larger if you want it to go faster.
 
 ## Writing objectives/constraints/computations in general
 
 * You will have to use a differentiable number type and differentiable operations in all objectives/constraints/computations. 
-* On `web-runtime`, it's Tensors and Variables (from tensorflow.js). See the API here: https://js.tensorflow.org/api/latest/ 
-  * You'll likely mostly be using these ops: https://js.tensorflow.org/api/latest/#Operations
-  * And these slicing/joining operations: https://js.tensorflow.org/api/latest/#Tensors-Slicing%20and%20Joining
-* Tensors are async and immutable. To print a tensor, you need to do `await X.data()` (async, returns answer), or `X.dataSync()` (synchronous, returns answer) or [`X.print()`](https://js.tensorflow.org/api/latest/#print) (does I/O)
-  * Be careful with the types of tensors, as tf.js will do something called "broadcasting" so a function will do things to tensors that are more general than usual (e.g. multiplying works on both Scalar/Tensor and Tensor/Tensor pairs).
-  * To write fast code, use batch tensor operations (e.g. never take stuff out of a tensor).
-* The parameters to these functions are any kind of expression (`Expr` in `types/types.d.ts`) or, as you see in the existing examples in the file, a shape. If you see something like `[t1, s1]: [string, any]`, that's a shape input, where `t1` is the name of the shape (`"Text"`, etc.) and `s1` is the shape information. You can access the parameter of the shape by doing `shapeName.property.contents`, which will return a Scalar (rank-0 Tensor) containing a single number.
-  * For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `Scalar 5.0`.
+* The parameters to these functions are any kind of expression (`Expr` in `types/types.d.ts`) or, as you see in the existing examples in the file, a shape. If you see something like `[t1, s1]: [string, any]`, that's a shape input, where `t1` is the name of the shape (`"Text"`, etc.) and `s1` is the shape information. You can access the parameter of the shape by doing `shapeName.property.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number.
+  * For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
 * Read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (some may not apply in the new system, but most are helpful)
 
 ## Writing an objective
@@ -82,8 +68,7 @@ TODO: give a concrete example here
 
 ## Writing a computation
 
-* If you just want to call it from inside the system (e.g. a helper function for an objective or computation), add it somewhere in `Constraints.ts`
-* If you want to be able to call it from Style, add it somewhere in the `compDict` in `Evaluator.ts`
+* If you just want to call it from inside the system (e.g. a helper function for an objective or computation), add it somewhere in `Functions.ts`
 * The only types a computation can take and return are defined in `types/types.d.ts`, the type `Expr` (and its branches).
 * You'll have to tag the result of computation with the right type.
 
