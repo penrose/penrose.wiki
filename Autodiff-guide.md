@@ -89,6 +89,62 @@ Helper functions
 - `toPenalty`
 - `center`
 
+## Debugging
+
+Since energies and gradients are compiled into bare-bones JS code, any `console.log` you put in your function definitions will **not** result in output during the optimization (since it doesn't show up in the computational graph for the energy).
+
+However, we provide a function that has an equivalent effect, called `debug`. It behaves functionally, not imperatively. That is, you can pass it a node and (optionally) a debug string to print, and it returns a node that you should use as usual in the computational graph that you're building up in an energy/constraint/function. (If you *don't* use that returned node, no debug output will show up, so this is not an imperative `log`-type statement.)
+
+For example, let's say we're working with this program triple:
+
+`runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl`
+
+To print some quantities in the objective `centerArrow`, we wrapped some variables in `debug` as below:
+
+```
+  centerArrow: ([t1, arr]: [string, any], [t2, text1]: [string, any], [t3, text2]: [string, any]): VarAD => {
+    const spacing = debug(varOf(1.1)); // NOTE: used to be just `varOf(1.1)`
+
+    if (typesAre([t1, t2, t3], ["Arrow", "Text", "Text"])) {
+      const c = mul(spacing, text1.h.contents);
+
+      return centerArrow2(arr, fns.center(text1), fns.center(text2),
+        [debug(c, "c from centerArrow"), // NOTE: used to be just `mul(spacing, text1.h.contents)`
+        neg(mul(text2.h.contents, spacing))]);
+
+    }
+```
+
+Then, the debug output will come every time the relevant variable's value is calculated in either the energy or the gradient. For example, since in this triple of programs to make a tree diagram, the `centerArrow` objective is applied six times (once to each while), it results in six energy debug statements per quantity (times two quantities, `spacing` and `c`), and six gradient debug statements per quantity (times two quantities).
+
+```
+VM16989:473 no additional info (var x508) | value:  1.1 during energy evaluation
+VM16989:476 c from centerArrow (var x510) | value:  13.200000000000001 during energy evaluation
+VM16989:525 no additional info (var x558) | value:  1.1 during energy evaluation
+VM16989:528 c from centerArrow (var x560) | value:  13.750000000000002 during energy evaluation
+VM16989:576 no additional info (var x607) | value:  1.1 during energy evaluation
+VM16989:579 c from centerArrow (var x609) | value:  13.200000000000001 during energy evaluation
+VM16989:627 no additional info (var x656) | value:  1.1 during energy evaluation
+VM16989:630 c from centerArrow (var x658) | value:  13.200000000000001 during energy evaluation
+VM16989:678 no additional info (var x705) | value:  1.1 during energy evaluation
+VM16989:681 c from centerArrow (var x707) | value:  13.200000000000001 during energy evaluation
+VM16989:729 no additional info (var x754) | value:  1.1 during energy evaluation
+VM16989:732 c from centerArrow (var x756) | value:  13.750000000000002 during energy evaluation
+
+VM16990:463 no additional info (var x498) | value:  1.1 during grad evaluation
+VM16990:466 c from centerArrow (var x500) | value:  13.200000000000001 during grad evaluation
+VM16990:612 no additional info (var x645) | value:  1.1 during grad evaluation
+VM16990:615 c from centerArrow (var x647) | value:  13.750000000000002 during grad evaluation
+VM16990:1175 no additional info (var x1206) | value:  1.1 during grad evaluation
+VM16990:1178 c from centerArrow (var x1208) | value:  13.200000000000001 during grad evaluation
+VM16990:1322 no additional info (var x1351) | value:  1.1 during grad evaluation
+VM16990:1325 c from centerArrow (var x1353) | value:  13.200000000000001 during grad evaluation
+VM16990:1833 no additional info (var x1860) | value:  1.1 during grad evaluation
+VM16990:1836 c from centerArrow (var x1862) | value:  13.200000000000001 during grad evaluation
+VM16990:1980 no additional info (var x2005) | value:  1.1 during grad evaluation
+VM16990:1983 c from centerArrow (var x2007) | value:  13.750000000000002 during grad evaluation
+```
+
 # Definitions (for the implementer)
 
 A computation graph is a directed acyclic graph (DAG) of the atomic operations involved in computing a function. It contains nodes and edges.
