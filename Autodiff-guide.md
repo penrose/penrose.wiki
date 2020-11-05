@@ -91,6 +91,8 @@ Helper functions
 
 ## Debugging
 
+### Printing node values in the computational graph
+
 Since energies and gradients are compiled into bare-bones JS code, any `console.log` you put in your function definitions will **not** result in output during the optimization (since it doesn't show up in the computational graph for the energy).
 
 However, we provide a function that has an equivalent effect, called `debug`. It behaves functionally, not imperatively. That is, you can pass it a node and (optionally) a debug string to print, and it returns a node that you should use as usual in the computational graph that you're building up in an energy/constraint/function. (If you *don't* use that returned node, no debug output will show up, so this is not an imperative `log`-type statement.)
@@ -143,6 +145,70 @@ VM16990:1833 no additional info (var x1860) | value:  1.1 during grad evaluation
 VM16990:1836 c from centerArrow (var x1862) | value:  13.200000000000001 during grad evaluation
 VM16990:1980 no additional info (var x2005) | value:  1.1 during grad evaluation
 VM16990:1983 c from centerArrow (var x2007) | value:  13.750000000000002 during grad evaluation
+```
+
+### Visualizing derivatives in Style
+
+For debugging purposes, derivatives of any variable are available in Style. This way, you can (say) visualize the direction the optimizer thinks it should move some object in order to decrease the energy / satisfy the constraints. You can access `derivative(x)` or `derivativePreconditioned(x)`, where `x` is any varying variable, `derivative` returns ∂F/∂x, and `derivativePreconditioned` returns the preconditioned descent direction for that variable. E.g., we currently apply L-BFGS to get the actual descent direction. 
+
+To use this, you'll have to set `DEBUG_GRAD_DESCENT` in `engine/Optimizer.ts` to `true` (because gradient information is only received once per display step, and this setting lowers the number of optimization steps per display step).
+
+Here is an example, where the derivative of text position shown in red, and preconditioned derivative shown in blue:
+
+`runpenrose set-theory-domain/twosets-simple.sub set-theory-domain/venn-small.sty set-theory-domain/setTheory.dsl`
+
+![twosets](https://user-images.githubusercontent.com/2762356/98148116-d444af00-1e9a-11eb-93ce-54596e7b4943.gif)
+
+(derivative of text position shown in red, preconditioned derivative shown in blue)
+
+Style: (note the two debug arrows)
+
+```
+forall Set x {
+    x.shape = Circle {
+        x : ?
+        y : ?
+        r : ?
+        -- r : 100.0
+        strokeWidth : 0
+    }
+
+    x.text = Text {
+        string : x.label
+    }
+
+    LOCAL.c = 20.0
+
+    x.debugShape = Arrow {
+        startX: x.text.x
+        startY: x.text.y
+        endX: x.text.x + LOCAL.c * derivative(x.text.x)
+        endY: x.text.y + LOCAL.c * derivative(x.text.y)
+        color: rgba(1.0, 0.0, 0.0, 0.5)
+        arrowheadSize: 0.5
+        thickness: 3.0
+        style: "dashed"
+    }
+
+    LOCAL.d = 20.0
+
+    x.debugShape2 = Arrow {
+        startX: x.text.x
+        startY: x.text.y
+        endX: x.text.x + LOCAL.d * derivativePreconditioned(x.text.x)
+        endY: x.text.y + LOCAL.d * derivativePreconditioned(x.text.y)
+        color: rgba(0.0, 0.0, 1.0, 0.5)
+        arrowheadSize: 0.5
+        thickness: 3.0
+        style: "dashed"
+    }
+
+    ensure contains(x.shape, x.text) -- NEW
+    encourage sameCenter(x.text, x.shape) -- OLD
+
+    ensure minSize(x.shape)
+    ensure maxSize(x.shape)
+}
 ```
 
 # Definitions (for the implementer)
