@@ -1,3 +1,5 @@
+(TODO: Link to CLI: https://github.com/penrose/penrose/wiki/Using-penrose-cli)
+
 ## To install
 
 There are two parts: 
