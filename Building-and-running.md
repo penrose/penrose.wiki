@@ -1,11 +1,9 @@
-(TODO: Link to CLI: https://github.com/penrose/penrose/wiki/Using-penrose-cli)
-
 ## To install
 
 There are two parts: 
 
 - Haskell backend
-- a web runtime and frontend
+- a web runtime and frontend (`penrose-web`)
 
 First install the backend. (Note that we use `runpenrose` as an alias for the Haskell Penrose executable. Yours may be called `penrose`, or aliased to whatever you want.)
 
@@ -42,7 +40,8 @@ Now everything should be working.
 
 ## Running
 
-* If you made changes in web runtime and the frontend is already started, it should hot reload in the browser.
+* If you made changes in `penrose-web` and the frontend is already started, it should hot reload in the browser.
+* To get auto-reload when a Substance, Style, or Domain file is saved, use the Penrose command-line interface (CLI): https://github.com/penrose/penrose/wiki/Using-penrose-cli
 * If you check out a branch, you'll likely need to reinstall libraries for both frontend and backend, then rebuild and rerun both of them.
 * If you pull changes from a branch, you'll also likely need to reinstall + rebuild the relevant parts of the system.
 * If you run into problems, please open an issue and we'll take a look.
