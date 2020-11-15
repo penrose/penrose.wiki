@@ -4,12 +4,13 @@
 
 ## For the Penrose domain implementer
 
+- [Getting started](Getting-started)
 - [Building and running](Building-and-running)
-- [Contributing to the web runtime](Contributing-to-the-web-runtime)
-- [A guide to the autodiff](Autodiff-guide)
-- [Shape and function library](Shape-and-function-library)
-- [Adding and using plugins](Adding-and-using-Substance-plugins)
+- [Example diagrams](Example-diagrams)
 - [Syntax highlighting](Syntax-highlighting)
+- [Shape and function library](Shape-and-function-library)
+- [A guide to the autodiff](Autodiff-guide)
+- [Adding and using plugins](Adding-and-using-Substance-plugins)
 
 ## For the Penrose contributor
 

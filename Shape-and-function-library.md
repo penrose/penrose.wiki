@@ -1,32 +1,31 @@
-# General overview
-
-See `ShapeDef` for all the shapes' definitions.
-
-Some things to document for each shape:
-* concrete example of making the particular shape in Style, and what it looks like when rendered
-* the meaning of each property
-* important settings for each shape (e.g. setting an arc to a right angle) and which ones might override other ones
-* its base properties or multiple sets of base properties
-* its derived properties, and the relationship between its base/derived properties
-* how to optimize float parameters of a shape
-* how to sample its properties
-* any degenerate/edge cases not handled by the shape renderer
-
-# Shapes
-
 The system currently supports 12 kinds of shapes: anchor points, circles, ellipses, arrows, curves, lines, rectangles, squares, parallelograms, images, text, and arcs.
+
+You can find all the shapes' definitions in Haskell in `ShapeDef.hs`.
+
+Note that some of the shape definitions have been changed to use vector properties, so the images may not be accurate; the text is the most up-to-date version.
+
+All `Vector`s are 2D vectors.
+
+<!-- Some things to document for each shape: -->
+<!-- * concrete example of making the particular shape in Style, and what it looks like when rendered -->
+<!-- * the meaning of each property -->
+<!-- * important settings for each shape (e.g. setting an arc to a right angle) and which ones might override other ones -->
+<!-- * its base properties or multiple sets of base properties -->
+<!-- * its derived properties, and the relationship between its base/derived properties -->
+<!-- * how to optimize float parameters of a shape -->
+<!-- * how to sample its properties -->
+<!-- * any degenerate/edge cases not handled by the shape renderer -->
 
 ## Anchor point
 
-- location : point
+- location : vector
 - name : string
 
 ## Circle
 
 ![image](assets/circle.png)
 
-- x : float
-- y : float
+- center : vector
 - r : float
 - strokeWidth : float
 - strokeStyle : string
@@ -38,8 +37,7 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ![image](assets/ellipse.png)
 
-- x : float
-- y : float
+- center : vector
 - rx : float
 - ry : float
 - rotation : float
@@ -53,8 +51,8 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ![image](assets/text.png)
 
-- x : float
-- y : float
+- center : vector
+- center : vector
 - w : float
 - h : float
 - fontSize : string ("12pt")
@@ -63,10 +61,8 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ## Arrow
 
-- startX : float
-- startY : float
-- endX : float
-- endY : float
+- start : vector
+- end : vector
 - thickness : float
 - style : string 
 - color : color
@@ -94,10 +90,8 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ## Line
 
-- startX : float
-- startY : float
-- endX : float
-- endY : float
+- start : vector
+- end : vector
 - thickness : float
 - leftArrowhead : bool
 - rightArrowhead : bool
@@ -112,8 +106,7 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ![image](assets/rectangle.png)
 
-- x : float
-- y : float
+- center : vector
 - w : float
 - h : float
 - rotation : float
@@ -128,8 +121,7 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ![image](assets/square.png)
 
-- x : float
-- y : float
+- center : vector
 - side : float
 - rotation : float
 - color : color
@@ -141,8 +133,7 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ## Parallelogram
 
-- x : float
-- y : float
+- center : vector
 - lengthX : float
 - lengthY : float
 - angle : float
@@ -156,8 +147,7 @@ The system currently supports 12 kinds of shapes: anchor points, circles, ellips
 
 ![image](assets/image.png)
 
-- x : float
-- y : float
+- center : vector
 - w : float
 - h : float
 - rotation : float
