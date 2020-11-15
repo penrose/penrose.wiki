@@ -1,0 +1,1 @@
+Found a problem or got a suggestion? Please open a [GitHub issue](https://github.com/penrose/penrose/issues)!
