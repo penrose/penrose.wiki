@@ -8,7 +8,7 @@
 - [Contributing to the web runtime](Contributing-to-the-web-runtime)
 - [A guide to the autodiff](Autodiff-guide)
 - [Shape and function library](Shape-and-function-library)
-- [Adding and using Substance plugins](Adding-and-using-Substance-plugins)
+- [Adding and using plugins](Adding-and-using-Substance-plugins)
 - [Syntax highlighting](Syntax-highlighting)
 
 ## For the Penrose contributor
