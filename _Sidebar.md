@@ -29,13 +29,4 @@
 - [All paths to reproduce diagrams from the SIGGRAPH paper](Paths-for-testing-(paper-submission))
 - [Writing and generating documentation](Writing-and-generating-documentation)
 - [Misc](Misc)
-
-## Old docs (may be deprecated)
-
-- [Debugging](Debugging)
-- [Testing](Testing)
-- [Parameters](Parameters)
-- [Working with the optimizer](Working-with-the-optimizer)
-- [Parsing](Parser-documentation)
-- [Performance and profiling](Performance-and-profiling)
-- [Frontend and adding shapes](React-Rendering-Frontend)
+- [Old docs](Old-docs)

@@ -4,4 +4,4 @@ If you're interested in contributing **a new domain**, start here: [Getting star
 
 If you're interested in contributing to **the core codebase**, start here: [Contributor guide](Contributor-guide)
 
-<!-- You can find auto-generated documentation for our web runtime [here](https://penrose.github.io/penrose/). -->
+You can find auto-generated documentation for our system [here](https://penrose.github.io/penrose/).
