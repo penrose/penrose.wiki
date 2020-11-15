@@ -76,8 +76,6 @@ Any function added to any of the dictionaries is available to call in Style by i
 
 # Computations
 
-Computation functions can be used inside constraints or objectives.
-
 - `rgba`
 - `hsva`
 - `cos`

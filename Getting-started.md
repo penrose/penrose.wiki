@@ -1,17 +1,28 @@
-Want to add your own domain of mathematics to Penrose, and define custom visualization styles for it? You're in the right place! 
+Want to add your own domain of mathematics to Penrose, and define custom visualization styles for it? You're in the right place! Here are the steps:
 
-First, build and run the system by following the instructions on the page [Building and running](Building-and-running).
+1. Build and run the system by following the instructions on the page [Building and running](Building-and-running).
 
-Next. 
+1. Next, fork this repository, and set `penrose/penrose` as your upstream.
+
+1. Make a new folder in `penrose/examples`. Let's say your domain is called `DOMAIN`. Then you'll have a working folder `penrose/examples/DOMAIN`.
+
+1. Make Domain, Substance, and Style programs in that folder: `touch DOMAIN.dsl; touch myfirstprogram.sub; touch onestyle.sty`.
+
+1. Set up syntax highlighting in your editor: we support Vim and Atom (more info [here](Syntax-highlighting)).
+
+1. Keep working on your domain in your `DOMAIN` folder. If you need to add objectives/constraints/functions, you can add them in `penrose/penrose-web/src/contrib`. (TODO: Say more about this)
+
+1. Pull from upstream's `master` branch periodically, as we may push changes.
+
+If you have a problem, please file a GitHub issue or email us at team@penrose.ink.
+
+# Writing programs
 
 See [Example diagrams](Example-diagrams).
 
-## Optimizers
+# Contributing to the Penrose platform
 
-Speed: Note that the optimizer may take multiple optimization steps per display step (currently `10,000`). 
-
-* A "display step" is what happens when you click "step" in the frontend and you see the diagram update. It lets you see more of the process, at the cost of speed. 
-* An "optimization step" is one iterative update to the state of the diagram via a descent method. 
+TODO
 
 ## Writing objectives/constraints/computations in general
 
@@ -43,6 +54,13 @@ TODO: give a concrete example here
 * If you just want to call it from inside the system (e.g. a helper function for an objective or computation), add it somewhere in `Functions.ts`
 * The only types a computation can take and return are defined in `types/types.d.ts`, the type `Expr` (and its branches).
 * You'll have to tag the result of computation with the right type.
+
+## Optimizer
+
+Note that the optimizer may take multiple optimization steps per display step (currently `10,000`). 
+
+* A "display step" is what happens when you click "step" in the frontend and you see the diagram update. It lets you see more of the process, at the cost of speed. 
+* An "optimization step" is one iterative update to the state of the diagram via a descent method. 
 
 ## Debugging
 
