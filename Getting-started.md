@@ -56,6 +56,7 @@ contrib
 shapes
 shape definitions
 utils
+generating documentation
 
 ## Writing objectives/constraints/computations in general
 
