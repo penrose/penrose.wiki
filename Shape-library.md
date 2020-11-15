@@ -177,90 +177,13 @@ All `Vector`s are 2D vectors.
 - arrowheadSize : float
 - name : string
 
-# Objectives
+<!-- # TODO -->
 
-- `near`
-- `center`
-- `centerX`
-- `centerLabel`
-- `centerArrow`
-- `repel` (`(*) repelWeight . repel`)
-- `nearHead`
-- `topRightOf`
-- `nearEndVert`
-- `nearEndHoriz`
-- `topLeftOf`
-- `above`
-- `equal`
-- `distBetween`
-- `sameCenter`
-- `nearT`
-- `boundaryIntersect`
-- `containsPoly`
-- `disjointPoly`
-- `containsPolyPad`
-- `disjointPolyPad`
-- `padding`
-- `containAndTangent`
-- `disjointAndTangent`
-- `containsPolyOfs`
-- `disjointPolyOfs`
-- `polyOnCanvas`
-- `maximumSize`
-- `minimumSize`
-- `sameSize`
-- `smaller`
-- `atPoint`
-- `atPoint2`
-- `nearPoint`
-- `nearPoint2`
-- `alignAlong`
-- `orderAlong`
-- `labelDisjoint`
-
-# Constraints
-
-- `at`
-- `contains`
-- `sameHeight`
-- `nearHead`
-- `smallerThan`
-- `minSize`
-- `maxSize`
-- `outsideOf`
-- `overlapping`
-- `disjoint`
-- `inRange` `((*) indivConstrWeight . inRange')`
-- `lessThan`
-- `lessThanSq`
-- `onCanvas`
-- `unit`
-- `equal`
-- `hasNorm`
-- `pointOn`
-- `hasLorenzNorm`
-- `atDist`
-- `labelDisjoint`
-- `perpendicular`
-
-# Computations
-
-Computation functions can be used inside constraints or objectives.
-
-- `rgba`
-- `hsva`
-- `cos`
-- `sin`
-- `len`
-- `sampleColor`
-
-# TODO
-
-- Generate docs automatically from Shapes.hs or list of tsx files
-- Document how properties are initialized or sampled (per type and per specific shape)
-- Document string enum types (e.g. strokeType)
-- Document how properties depend on each other (e.g. are computed and should not be set by user)
-- Document the shapes that support transforms
-- Document any other inline comments (e.g. `(x, y)` refer to the center of a shape and not its corner)
-- Document objectives, constraints, computations, and their types
-- Add autocomplete for properties and their types, as well as functions and their types, to IDE for composing a Style program
+<!-- - Generate docs automatically from Shapes.hs or list of tsx files -->
+<!-- - Document how properties are initialized or sampled (per type and per specific shape) -->
+<!-- - Document string enum types (e.g. strokeType) -->
+<!-- - Document how properties depend on each other (e.g. are computed and should not be set by user) -->
+<!-- - Document the shapes that support transforms -->
+<!-- - Document any other inline comments (e.g. `(x, y)` refer to the center of a shape and not its corner) -->
+<!-- - Document objectives, constraints, computations, and their types -->
+<!-- - Add autocomplete for properties and their types, as well as functions and their types, to IDE for composing a Style program -->

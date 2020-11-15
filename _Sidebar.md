@@ -8,7 +8,8 @@
 - [Building and running](Building-and-running)
 - [Example diagrams](Example-diagrams)
 - [Syntax highlighting](Syntax-highlighting)
-- [Shape and function library](Shape-and-function-library)
+- [Shape library](Shape-library)
+- [Function library](Function-library)
 - [A guide to the autodiff](Autodiff-guide)
 - [Adding and using plugins](Adding-and-using-Substance-plugins)
 
