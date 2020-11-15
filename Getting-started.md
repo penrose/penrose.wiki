@@ -1,4 +1,6 @@
-Want to add your own domain of mathematics to Penrose, and define custom visualization styles for it? You're in the right place! Here are the steps:
+# Getting started
+
+Want to add your own domain of mathematics to Penrose, and define custom visualization styles for it? You're in the right place! Here are the overall steps:
 
 1. Build and run the system by following the instructions on the page [Building and running](Building-and-running).
 
@@ -14,15 +16,46 @@ Want to add your own domain of mathematics to Penrose, and define custom visuali
 
 1. Pull from upstream's `master` branch periodically, as we may push changes.
 
+1. As you're working, feel free to ask us any questions on Slack (if we've already added you) or via email at team@penrose.ink.
+
+1. When you're ready for review, follow this workflow to [standardize your code](Workflow-for-merging-a-branch), then open a pull request, and request review from us.
+
 If you have a problem, please file a GitHub issue or email us at team@penrose.ink.
 
 # Writing programs
 
 See [Example diagrams](Example-diagrams).
 
-# Contributing to the Penrose platform
+## Writing Domain and Substance
 
 TODO
+
+## Writing Style
+
+TODO
+
+# Making diagrams
+
+Reporting bugs / Note about unreliable error messages
+
+# FAQ
+
+Why isn't this working / How do I debug ...?
+Where do I find...?
+How do I do ...?
+If I change X, what do I have to do ...?
+
+# Contributing to the Penrose platform
+
+system + penrose-web walkthrough
+penrose/src/examples
+types
+engine
+autodiff
+contrib
+shapes
+shape definitions
+utils
 
 ## Writing objectives/constraints/computations in general
 

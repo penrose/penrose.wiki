@@ -2,7 +2,7 @@
 
 [Home](Home)
 
-## For the Penrose domain implementer
+## For the domain implementer
 
 - [Getting started](Getting-started)
 - [Building and running](Building-and-running)
@@ -13,7 +13,7 @@
 - [A guide to the autodiff](Autodiff-guide)
 - [Adding and using plugins](Adding-and-using-Substance-plugins)
 
-## For the Penrose contributor
+## For the contributor
 
 - [Contributor guide](Contributor-guide)
 - [Getting your branch into `master`](Workflow-for-merging-a-branch)
