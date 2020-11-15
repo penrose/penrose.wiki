@@ -1,1 +1,1 @@
-Found a problem or got a suggestion? Please open a [GitHub issue](https://github.com/penrose/penrose/issues) and tag it `documentation`!
+Found a problem or got a suggestion? Please open a [GitHub issue](https://github.com/penrose/penrose/issues) and tag it with `documentation`!
