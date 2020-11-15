@@ -1,39 +1,3 @@
-## Working paths
-
-* Two sets with labels: `runpenrose set-theory-domain/twosets-simple.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
-* Big set example with circles: `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
-* Big set example with tree:`runpenrose set-theory-domain/tree.sub set-theory-domain/tree.sty set-theory-domain/setTheory.dsl` 
-* Continuous map: `runpenrose set-theory-domain/continuousmap.sub set-theory-domain/continuousmap.sty set-theory-domain/setTheory.dsl`
-
-![image](https://user-images.githubusercontent.com/2762356/93973742-b3892580-fd42-11ea-84ed-2aec963912b1.png)
-
-* Hyperbolic: `runpenrose hyperbolic-domain/hyperbolic-example.sub hyperbolic-domain/PoincareDisk.sty hyperbolic-domain/hyperbolic.dsl`
-
-![image](https://user-images.githubusercontent.com/2762356/93973751-b71cac80-fd42-11ea-9aea-7d65c3277e21.png)
-
-* Geometry (partial): `runpenrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean-simple.sty geometry-domain/geometry.dsl`
-
-![image](https://user-images.githubusercontent.com/2762356/94750464-1f2b4e00-0354-11eb-87ea-6d41fdd11dab.png)
-
-* Sets (optimizing thru computation): `runpenrose set-theory-domain/multisets.sub set-theory-domain/venn-comp-test.sty  set-theory-domain/setTheory.dsl`
-
-![image](https://user-images.githubusercontent.com/2762356/94067019-45cd1000-fdbb-11ea-91f4-58772e1df917.png)
-
-* Cross-domain mesh-set example: `runpenrose mesh-set-domain/DomainInterop.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
-
-* Orthogonal vector example from paper: `runpenrose linear-algebra-domain/twoVectorsPerp.sub linear-algebra-domain/linear-algebra-paper-simple.sty linear-algebra-domain/linear-algebra.dsl`
-
-![image](https://ucb26bc993e685a3e6f7db497047.previews.dropboxusercontent.com/p/thumb/AA-6vysh6Zp6vqi2Wu3M1ex_85eVNmRGf-aKq6z_0lGfkN5c-beFDRAo56RlFsPYrtnsFxkkB5YzPJcP8VycXwrRnae4Ddsg93PB7CmXQrkvG3WK6Uhk_0gnG6s6F5QcpZgQCMaCJ3FhR2eTGeefvpDHsaKwPxQ7jtJOxkCMpD0AiHJFSU0-o_42FLRYq-xq3jAASNiJpCF5gEYx70J7o09TSf0MqEmOdyefotGUicccKoN8Y0E0Ci0IueTmg8kmSQAj8crFnwzZTFL16sbKaqGbDSpjihFwFYDZwdrUlxJHUPbp_NCAQTo89lZtjmQdE6zrQHNwgzhu-WJk30feBawX08UeZHTXTe5TskjZ4MRgupCTWE7IYr2qzPwdcmaWseB4kPFGmKbIb_03kjE6aqUL/p.png?fv_content=true&size_mode=5)
-
-[source](https://www.dropbox.com/s/4jcx2hhtn28pb3b/Screen%20Shot%202020-10-22%20at%202.11.48%20AM.png?dl=0)
-
-* `runpenrose set-theory-domain/tree.sub set-theory-domain/venn-small.sty  set-theory-domain/setTheory.dsl`
-* `runpenrose set-theory-domain/tree-small2.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
-
-## Paths in progress
-
-Feel free to add more paths (and pics) here as they start working! (To do this on the wiki, clone `git@github.com:penrose/penrose.wiki.git` and add/link images from the `assets/` directory)
-
 ## Optimizers
 
 Speed: Note that the optimizer may take multiple optimization steps per display step (currently `10,000`). 
