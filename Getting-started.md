@@ -12,7 +12,7 @@ Want to add your own domain of mathematics to Penrose, and define custom visuali
 
 1. Set up syntax highlighting in your editor: we support Vim and Atom (more info [here](Syntax-highlighting)).
 
-1. Keep working on your domain in your `DOMAIN` folder. If you need to add objectives/constraints/functions, you can add them in `penrose/penrose-web/src/contrib`. (TODO: Say more about this)
+1. Keep working on your domain in your `DOMAIN` folder. If you need to add objectives/constraints/functions, you can add them in `penrose/penrose-web/src/contrib`. (See "Contributing to the Penrose platform" below.)
 
 1. Pull from upstream's `master` branch periodically, as we may push changes.
 
