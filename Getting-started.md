@@ -24,15 +24,23 @@ If you have a problem, please file a GitHub issue or email us at team@penrose.in
 
 # Writing programs
 
-See [Example diagrams](Example-diagrams).
+Now that you've gotten a skeleton project set up, you're ready to write Domain, Substance, and Style programs in them. We call a group of these programs that can be used together a "triple."
 
-## Writing Domain and Substance
+For a quick overview of these languages, check out our the SIGGRAPH video (6:30-11:30) and paper (sections 3 and 5) [here](http://penrose.ink/siggraph20).
 
-TODO
+For other working example triples, see [Example diagrams](Example-diagrams). (These can all be run in our system, though note they may have TODOs, cryptic comments, etc.)
 
-## Writing Style
+## Writing Style programs
 
-TODO
+shapes (link to Stella’s shape documentation)
+
+objectives (point to relevant src files?)
+
+constraints (ibid)
+
+computations (ibid)
+
+Read “Contributing to the Penrose platform” (link)  if the shapes, objectives, constraints, and computations that are built-in to Penrose don’t meet your needs. The built-in libraries are not comprehensive, so it’s quite likely that you’ll need to create your own. 
 
 # Making diagrams
 
@@ -40,22 +48,31 @@ Reporting bugs / Note about unreliable error messages
 
 # FAQ
 
-Why isn't this working / How do I debug ...?
-Where do I find...?
-How do I do ...?
-If I change X, what do I have to do ...?
+Q: Why isn't this working / How do I debug ...?
+A: 
+
+Q: Where do I find...?
+A: 
+
+Q: How do I do ...?
+A: 
+
+Q: If I change X, what do I have to do ...?
+A: 
 
 # Contributing to the Penrose platform
 
 system + penrose-web walkthrough
-penrose/src/examples
-types
-engine
-autodiff
-contrib
-shapes
-shape definitions
-utils
+
+* penrose/src/examples
+* types
+* engine
+* autodiff
+* contrib
+* shapes
+* shape definitions
+* utils
+
 generating documentation
 
 ## Writing objectives/constraints/computations in general
