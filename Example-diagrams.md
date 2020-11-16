@@ -1,4 +1,6 @@
-These are all the currently working program triples for `penrose-web`. (These are mostly taken from the first sample, though some may not look exactly like the image since they are from old version of the system.)
+These are all the currently working program triples for our new system. (These are mostly taken from the first sample, though some may not look exactly like the image since they are from old versions of the system.)
+
+NOTE: If you're wondering why there are so few examples, it's because we recently did a big port of the system from Haskell to Typescript, deprecating all the examples shown in the SIGGRAPH '20 paper. The paths to reproduce those diagrams are archived [here](Paths-for-testing-(paper-submission)). Be warned that they no longer are guaranteed to work on the most recent version of the `master` branch, though most of them should be quite easy to port to Typescript!
 
 * Orthogonal vector example from paper: `runpenrose linear-algebra-domain/twoVectorsPerp.sub linear-algebra-domain/linear-algebra-paper-simple.sty linear-algebra-domain/linear-algebra.dsl`
 

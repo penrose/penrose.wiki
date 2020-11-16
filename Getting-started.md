@@ -42,25 +42,37 @@ For shape documentation (the properties and their types), check out [this page](
 
 For objective/constraint/computation documentation, check out [this page](Function-library).
 
-Read "Contributing to the Penrose platform" (section below)  if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. The built-in libraries are not comprehensive, so it’s quite likely that you’ll need to create your own. 
+Read "Contributing to the Penrose platform" (section below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. The built-in libraries are not comprehensive, so it’s quite likely that you’ll need to create your own. 
 
 # Making diagrams
+
+The usual workflow to make diagrams (from our experience) goes something like this:
+
+* Think about how to model your domain in Substance; that is, what are the abstract logical relationships involved?
+* Start with some example diagrams and break them down into Substance programs
+* Write a small core Domain, paired with several small Substance programs that use that small Domain
+* Think about how objects might are represented visually, and start a small Style program for it
+* Extend that Style program to handle visual relationships between objects
+* Run your triple of programs
+* Alternate between looking at the resulting diagrams (resampling them a few times to get a sense of what's possible), *debugging* your programs (more on this below), and extending the Style/Substance/Domain programs to handle more cases
+
+# Debugging
 
 Reporting bugs / Note about unreliable error messages
 
 # FAQ
 
-Q: Why isn't this working / How do I debug ...?
-A: 
+* Q: Why isn't this working / How do I debug ...?
+* A: 
 
-Q: Where do I find...?
-A: 
+* Q: Where do I find...?
+* A: 
 
-Q: How do I do ...?
-A: 
+* Q: How do I do ...?
+* A: 
 
-Q: If I change X, what do I have to do ...?
-A: 
+* Q: If I change X, what do I have to do ...?
+* A: 
 
 # Contributing to the Penrose platform
 
