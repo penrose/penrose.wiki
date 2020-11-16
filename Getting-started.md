@@ -1,4 +1,4 @@
-# Getting started
+# Setting up the system and a starter project
 
 Want to add your own domain of mathematics to Penrose, and define custom visualization styles for it? You're in the right place! Here are the overall steps:
 
@@ -30,17 +30,20 @@ For a quick overview of these languages, check out our the SIGGRAPH video (6:30-
 
 For other working example triples, see [Example diagrams](Example-diagrams). (These can all be run in our system, though note they may have TODOs, cryptic comments, etc.)
 
-## Writing Style programs
+## Using new Style language features (local variables and vectors)
 
-shapes (link to Stella’s shape documentation)
+We have added new language features to Style beyond what's documented in the paper. These features are local variables and vectors/matrices. For an example of all these features in action, check out `linear-algebra-domain/linear-algebra-paper-simple.sty`. For a more complete description of these features, check out [this page](Style-language-spec).
 
+## Writing Style programs using our built-in shapes and functions
+
+Writing a Style program involves the most moving parts. We have provided some shapes, objectives, constraints, and functions that are built into our system that you can call out-of-the-box in Style.
+
+For shape documentation (the properties and their types), check out [this page](Shape-library).
+
+For objective/constraint/computation documentation, check out [this page](Function-library).
 objectives (point to relevant src files?)
 
-constraints (ibid)
-
-computations (ibid)
-
-Read “Contributing to the Penrose platform” (link)  if the shapes, objectives, constraints, and computations that are built-in to Penrose don’t meet your needs. The built-in libraries are not comprehensive, so it’s quite likely that you’ll need to create your own. 
+Read "Contributing to the Penrose platform" (section below)  if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. The built-in libraries are not comprehensive, so it’s quite likely that you’ll need to create your own. 
 
 # Making diagrams
 
