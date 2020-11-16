@@ -41,7 +41,6 @@ Writing a Style program involves the most moving parts. We have provided some sh
 For shape documentation (the properties and their types), check out [this page](Shape-library).
 
 For objective/constraint/computation documentation, check out [this page](Function-library).
-objectives (point to relevant src files?)
 
 Read "Contributing to the Penrose platform" (section below)  if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. The built-in libraries are not comprehensive, so it’s quite likely that you’ll need to create your own. 
 

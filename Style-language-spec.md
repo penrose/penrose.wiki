@@ -58,48 +58,6 @@ Set `A` {
 
 # Vectors and matrices
 
-Vectors can be constructed 
-
-### Local variables
-
-A local variable is not attached to a Substance object, and so cannot be referred to by any other block that brings a Substance object in scope. Variables only live in the scope of the block and can have names reused in following blocks.
-
-Within the scope of a block, local variables are immutable references (like const in JS) and can't be redefined.
-
-Local variables can refer to anything in scope, e.g. things in other namespaces. Example:
-
-```
-Colors {
-    red = rgba(1, 0, 0, 1) // local var in namespace
-}
-
-Set X {
-    pi = 3.14 // local var in block
-    // pi = 2 * pi // this is a compiler error
-
-    myRed = lighten(Colors.red) // this is fine
-
-    X.x = 2
-    X.x = 3 // <-- This is fine, as fields and properties are mutable references
-
-    shape X.shape = Circle {
-        x : X.x
-        r : pi * 100
-        color : myRed
-    }
-}
-
-Set `A` {
-    // `A`.pi does not exist, so it doesn't make sense to write "override `A`.pi = ..."
-    pi = 6.28; // can define its own
-    ...
-
-    override `A`.shape.r = pi * 100 // Yields a different value
-}
-```
-
-# Vectors and matrices
-
 Style supports new "graphics types" (vectors and matrices). These currently can only be 2D vectors or 2x2 matrices.
 
 ## Constructing/initializing a vector
@@ -126,6 +84,9 @@ Vectors have setters and getters for the relevant coordinates (`v[0]` or `v[1]`)
 
 Matrices also support indexing to get and set elements, e.g. `m[1][1]`.
 
+Note that setting a variable is done in a functional manner, i.e. immutably in the computational graph!
+<!-- TODO clarify this -->
+
 The system also provide convenience functions for vectors, such as `dot`, and vector-matrix ops, like `mul`.
 
 <!-- , and convenience constructors for matrices, such as mat2x2 m = translate(1.0, 2.0). -->
@@ -136,7 +97,7 @@ The following convenience functions for vectors have syntactic sugar:
 
 ## Properties
 
-2d vectors are also be used natively as the representation for shapes' coordinates (`start`, `end`, and `center`), with the appropriate getters and setters (e.g. `A.shape.end[0]`). Example:
+2D vectors are also be used natively as the representation for shapes' coordinates (`start`, `end`, and `center`), with the appropriate getters and setters (e.g. `A.shape.end[0]`). Example:
 
 ```
 forall VectorSpace U {               -- LinearAlgebra.sty
