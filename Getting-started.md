@@ -65,8 +65,8 @@ Handling changes:
 
 Exporting diagrams:
 
-* For web: you can download the diagram as SVG using the button at the top. This code can be opened in vector graphics applications for further applications, or embedded straight into a webpage. (Note: if you're embeddding multiple Penrose diagrams, make sure the CSS styles are compatible. Talk to us if you hit problems.)
-* For print: our PDF export is currently broken, but here is a temporary workaround. You can get around it by printing the webpage in Chrome, hitting "more settings", and choosing "open PDF in Preview." That will get you a PDF that you can then edit (to remove extraneous Penrose elements) and embed as usual.
+* *For web*: you can download the diagram as SVG using the button at the top. This code can be opened in vector graphics applications for further applications, or embedded straight into a webpage. (Note: if you're embeddding multiple Penrose diagrams, make sure the CSS styles are compatible. Talk to us if you hit problems.)
+* *For print*: our PDF export is currently broken, but here is a temporary workaround. You can get around it by printing the webpage in Chrome, hitting "more settings", and choosing "open PDF in Preview." That will get you a PDF that you can then edit (to remove extraneous Penrose elements) and embed as usual.
 
 ## Reporting bugs
 
@@ -125,11 +125,14 @@ Shape definitions and sampling are still contained in our Haskell backend in `sr
 
 ## Writing new objectives/constraints/computations
 
-* You will have to use a differentiable number type and differentiable operations in all objectives/constraints/computations. 
-* The parameters to these functions are any kind of expression (`Expr` in `types/types.d.ts`) or, as you see in the existing examples in the file, a shape. If you see something like `[t1, s1]: [string, any]`, that's a shape input, where `t1` is the name of the shape (`"Text"`, etc.) and `s1` is the shape information. You can access the parameter of the shape by doing `shapeName.property.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number.
-  * For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
+Our system uses a technique called "automatic differentiation" (autodiff for short) on all of your code, so it can give you gradients. That means, in short, that you'll have to use special number types and operations in all of your code so it can be differentiated. Please read the first few sections of the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section) so you are familiar with how to do this.
 
-Our system uses a technique called "automatic differentiation" (autodiff for short) on all of your code, so it can give you gradients. Please also read the first few sections of the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section) so you are familiar with what is happening internally.
+Function types:
+
+* The parameters to these functions are any kind of expression (`Expr` in `types/types.d.ts`) or, as you see in the existing examples in the file, a shape. Their output types differ based on the kind of function, as described below.
+  * If you see something like `[t1, s1]: [string, any]` in a function definition, that's a shape input, where `t1` is the name of the shape (`"Text"`, etc.) and `s1` is the shape information. 
+  * You can access the parameter of the shape by doing `shapeName.property.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number.
+  * For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
 
 ## Writing an objective
 
@@ -155,7 +158,7 @@ Our system uses a technique called "automatic differentiation" (autodiff for sho
 
 ## Optimization and differentiation
 
-Note that the optimizer may take multiple optimization steps per display step (currently `10,000`). 
+Note that the optimizer takes many optimization steps per display step (set in `numSteps` in `Optimizer.ts`). So what you see in the frontend does not represent the results of every optimization step.
 
 * A "display step" is what happens when you click "step" in the frontend and you see the diagram update. It lets you see more of the process, at the cost of speed. 
 * An "optimization step" is one iterative update to the state of the diagram via a descent method. 
