@@ -22,4 +22,6 @@ Steps:
 * **Check that all the paths on the path list work on the branch**
   * (to a reasonable extent; e.g. if the branch clearly only changed one style program, then it should not have affected other style programs)
   * if not, fix it and repeat steps from beginning
+* Request review from the relevant people on the Penrose team
+  * Iterate with us to make changes, making sure to pass regression tests and remain on top of the latest code on `master`
 * Merge branch into `master`!
