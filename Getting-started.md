@@ -12,7 +12,7 @@ Want to add your own domain of mathematics to Penrose, and define custom visuali
 
 1. Set up syntax highlighting in your editor: we support Vim and Atom (more info [here](Syntax-highlighting)).
 
-1. Keep working on your domain in your `DOMAIN` folder. If you need to add objectives/constraints/functions, you can add them in `penrose/penrose-web/src/contrib`. (See "Contributing to the Penrose platform" below.)
+1. Keep working on your domain in your `DOMAIN` folder. If you need to add objectives/constraints/functions, you can add them in `penrose/penrose-web/src/contrib`. (See ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) below.)
 
 1. Pull from upstream's `master` branch periodically, as we may push changes.
 
@@ -42,7 +42,7 @@ For shape documentation (the properties and their types), check out [this page](
 
 For objective/constraint/computation documentation, check out [this page](Function-library).
 
-Read "Contributing to the Penrose platform" (section below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. The built-in libraries are not comprehensive, so it’s quite likely that you’ll need to create your own. 
+Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend it yourself.
 
 # Making diagrams
 
@@ -56,17 +56,19 @@ The usual workflow to make diagrams (from our experience) goes something like th
 * Run your triple of programs.
 * Alternate between looking at the resulting diagrams (resampling them a few times to get a sense of what's possible), *debugging* your programs (more on this below), extending the Style/Substance/Domain programs to handle more cases, and (if needed) extending the provided library of objectives/constraints/functions to handle your Style of choice.
 
+Exporting diagrams:
+
+* *For web*: you can download the diagram as SVG using the button at the top. This code can be opened in vector graphics applications for further applications, or embedded straight into a webpage. (Note: if you're embeddding multiple Penrose diagrams, make sure the CSS styles are compatible. Talk to us if you hit problems.)
+* *For print*: our PDF export is currently broken, but here is a temporary workaround. You can get around it by printing the webpage in Chrome, hitting "more settings", and choosing "open PDF in Preview." That will get you a PDF that you can then edit (to remove extraneous Penrose elements) and embed as usual.
+
+Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend it yourself.
+
 Handling changes:
 
 * If you change a Penrose program, you need to restart the backend (_unless_ you have the CLI installed, per the install instructions). 
 * If you change a TypeScript file and save it, if you have the node server running, you do _not_ need to restart the frontend; it watches for changes automatically. 
 * If the frontend crashes, you'll need to restart it
 * If you pull new code from GitHub, you may have to rebuild and rerun the Haskell backend and/or the TypeScript frontend (including an `npm install` if new libraries were added).
-
-Exporting diagrams:
-
-* *For web*: you can download the diagram as SVG using the button at the top. This code can be opened in vector graphics applications for further applications, or embedded straight into a webpage. (Note: if you're embeddding multiple Penrose diagrams, make sure the CSS styles are compatible. Talk to us if you hit problems.)
-* *For print*: our PDF export is currently broken, but here is a temporary workaround. You can get around it by printing the webpage in Chrome, hitting "more settings", and choosing "open PDF in Preview." That will get you a PDF that you can then edit (to remove extraneous Penrose elements) and embed as usual.
 
 ## Reporting bugs
 
@@ -90,7 +92,7 @@ So you hit a bug. In our experience, most bugs are in Style programs, and someti
 * Are you assigning a value to a property of a shape that doesn't exist?
 * Are you using an int when you should be using a float? (Check the type of the property, the input function, etc.)
 * Are you passing in arguments of the right type and number to the objective/constraint/function you're calling in Style?
-* Are all the variables that you're using in your Style block present in the environment defined by its vselector?
+* Are all the variables that you're using in your Style block present in the environment defined by its selector?
 * Is your objective function or constraint actually satisfiable? (Sometimes the optimizer will reach `NaN`s when given an unsatisfiable problem.)
 * Did you try sampling different variations on your diagram?
 
@@ -105,7 +107,7 @@ For more advanced users, you can use the following techniques to debug:
 
 * The frontend "frames," "shapes," and "mod" tabs allow you to inspect the state of the diagram, e.g. specific property values of specific shapes. 
   * A diagram is also just an SVG in Chrome, so you can inspect the elements in the DOM, modify it, change the styles, save the SVG and open it in another application, etc.
-* Visualizing quantities in Style
+* Visualizing quantities in Style (e.g. with "debug" shapes and lines)
 * `console.log` statements in your objectives/constraints/functions (NOTE: This will only work to a limited extent, as log statements are compiled out in the optimization, so don't be surprised when you don't see console logs)
   * To print values in an objective/constraint/function, you should use the special `debug` function as detailed [here](https://github.com/penrose/penrose/wiki/Autodiff-guide#debugging)
   * You can also [visualize derivatives in Style](https://github.com/penrose/penrose/wiki/Autodiff-guide#visualizing-derivatives-in-style) using the special `derivative` or `derivativePreconditioned` function applied to a varying float
@@ -127,21 +129,28 @@ Shape definitions and sampling are still contained in our Haskell backend in `sr
 
 Our system uses a technique called "automatic differentiation" (autodiff for short) on all of your code, so it can give you gradients. That means, in short, that you'll have to use special number types and operations in all of your code so it can be differentiated. Please read the first few sections of the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section) so you are familiar with how to do this.
 
-Function types:
+On function types:
 
-* The parameters to these functions are any kind of expression (`Expr` in `types/types.d.ts`) or, as you see in the existing examples in the file, a shape. Their output types differ based on the kind of function, as described below.
-  * If you see something like `[t1, s1]: [string, any]` in a function definition, that's a shape input, where `t1` is the name of the shape (`"Text"`, etc.) and `s1` is the shape information. 
-  * You can access the parameter of the shape by doing `shapeName.property.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number.
-  * For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
+_Inputs_: The input parameters to these functions are any kind of argument value (modeled in the type `ArgVal<VarAD>` in `types/types.d.ts`) without the tag wrapper. What that means is that the input to a function can be of type `GPI<T>` or `Value<T>`. 
+
+`GPI<T> is defined as a pair of a string (which is the type of the shape, like `"Circle"`) and a map from shape property to shape value. So you can write something like `[t1, s1]: [string, any]` in a function type signature, which deconstructs a shape input into `t1` (the name of the shape) and `s1`, the shape information. One common operation is to access the parameter of the shape, which is done via `shapeName.propertyName.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number. For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
+
+A `Value<T>` can be one of the following: float, int, bool, string, path data, color, palette (list of colors), file string, style string, vector of floats (2D only), matrix of floats (2D only), tuple (2D only), or list of vectors. See `Value<T>` in `type.d.ts` for their definitions (any branches that are not listed on this wiki page are deprecated, such as HMatrix). To tag a value you'll have to wrap it, e.g. `{ tag: "FloatV", contents: constOf(0.0) }`. 
+
+_Output_: The output type of a function differs based on the kind of function, whether it's an objective or  constraint (must return a `VarAD` representing a penalty energy), or computation (must return a `Value<VarAD`), as described below. 
+
+_Body_: In the body of a function, you can also use various helper functions for arithmetic on `VarAD`s or vector operations on lists of `VarAD`s, which are described in the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section).
 
 ## Writing an objective
 
 * Add another one to `objDict` in `Constraints.ts`. (Check out the existing functions there for examples.)
+* The inputs must be of type `ArgVal<VarAD>` (without the tag wrapper).
 * It should output the "badness" of the inputs (as a number or Tensor), and have local minima where you want the solution to be.
 
 ## Writing a constraint
 
 * Add another one to `constrDict` in `Constraints.ts`. (Check out the existing functions there for examples.)
+* The inputs must be of type `ArgVal<VarAD>` (without the tag wrapper).
 * Let's say I want the constraint `f(x) <= c` to be true.
 * I translate it to the zero-based inequality `f(x) - c <= 0`.
 * I translate the inequality constraint into an energy (penalty) `E(x) = f(x) - c` — it is greater than `0` iff the constraint is violated, and the more the constraint is violated, the higher the energy is (e.g. if `f(x)` is way bigger than `c` then the energy is a lot bigger than `0`). **That is the form of all the constraints in the system (and the form you'll be writing them in).** It should return a number or Tensor.
@@ -153,7 +162,7 @@ Function types:
 ## Writing a computation
 
 * Add it to `compDict` in `Functions.ts`. (See `compDict` for examples.)
-* The only types a computation can take and return are defined in `types/types.d.ts`, the type `Expr` (and its branches).
+* The only types a computation can take and return are defined in `types/types.d.ts`, the type `ArgVal<VarAD>` as input and `Value<VarAD>` as output.
 * You'll have to tag the result of computation with the right type.
 
 ## Optimization and differentiation
