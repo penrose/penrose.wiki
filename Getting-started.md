@@ -56,6 +56,13 @@ The usual workflow to make diagrams (from our experience) goes something like th
 * Run your triple of programs.
 * Alternate between looking at the resulting diagrams (resampling them a few times to get a sense of what's possible), *debugging* your programs (more on this below), extending the Style/Substance/Domain programs to handle more cases, and (if needed) extending the provided library of objectives/constraints/functions to handle your Style of choice.
 
+Handling changes:
+
+* If you change a Penrose program, you need to restart the backend (_unless_ you have the CLI installed, per the install instructions). 
+* If you change a TypeScript file and save it, if you have the node server running, you do _not_ need to restart the frontend; it watches for changes automatically. 
+* If the frontend crashes, you'll need to restart it
+* If you pull new code from GitHub, you may have to rebuild and rerun the Haskell backend and/or the TypeScript frontend (including an `npm install` if new libraries were added).
+
 ## Reporting bugs
 
 The main thing to know is that Penrose is _not_ super debug-friendly right now, but we would like to improve it! In particular, the error messages are not very reliable. Something may fail and give a misleading error message, or a different part of the system (that you weren't expecting) might fail, instead of the part that you were working with.
@@ -67,7 +74,7 @@ In your bug report, please include the following:
 * The Penrose programs you are running (including Substance, Style, and Domain)
 * A link to the base repository or branch you're on, and if possible, latest commit (this is so we can go in and debug things ourselves)
 * The error(s) or unexpected results you're getting
-  * Check the terminal output for the backend, as well as the console output for the frontend
+  * Please check the terminal output for the backend, as well as the console output for the frontend
 * The results that you're expecting
 * If you are able to isolate the bug to specific lines of code (e.g. it happens with this line of code in, but goes away when the line of code is removed), or find minimal reproducible programs (i.e. removing as much of each program as possible that is unrelated to the bug), let us know! This is extremely helpful.
 
@@ -88,6 +95,14 @@ Some things to check in general:
 
 * Did you rebuild the backend and frontend after pulling?
 * Did you rerun the backend after changing a Penrose program? (Not needed if you're running the Penrose command-line assistant.)
+
+For more advanced users, you can use the following techniques to debug:
+
+* The frontend "frames," "shapes," and "mod" tabs allow you to inspect the state of the diagram, e.g. specific property values of specific shapes. 
+* Visualizing quantities in Style
+* `console.log` statements in your objectives/constraints/functions (NOTE: This will only work to a limited extent, as log statements are compiled out in the optimization, so don't be surprised when you don't see console logs)
+  * To print values in an objective/constraint/function, you should use the special `debug` function as detailed [here](https://github.com/penrose/penrose/wiki/Autodiff-guide#debugging)
+  * You can also [visualize derivatives in Style](https://github.com/penrose/penrose/wiki/Autodiff-guide#visualizing-derivatives-in-style) using the special `derivative` or `derivativePreconditioned` function applied to a varying float
 
 # FAQ
 
