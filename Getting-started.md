@@ -157,6 +157,8 @@ See `Value<T>` in `type.d.ts` for their definitions. (Any branches that are not 
 
 **Body**: In the body of a function, you must use the provided helper functions for arithmetic on `VarAD`s or vector operations on lists of `VarAD`s, which are described in the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section). You cannot use built-in JavaScript math operations on `VarAD`s, though you can use arbitrary JavaScript on lists. Note that you must write these functions in _straight-line functional style_ (i.e. no imperative style, no mutating state, no for-loops or if statements). These restrictions are so the Penrose system can automatically differentiate your code.
 
+Note that constraints and objectives are currently defined based on the type of their input shapes, e.g. `repel` might have one case for shapes with centers, then another case for a line and a rectangle, and so on. There may be missing cases, in which case feel free to add an implementation!
+
 ## Writing an objective
 
 * Add another one to `objDict` in `Constraints.ts`. (Check out the existing functions there for examples.)
