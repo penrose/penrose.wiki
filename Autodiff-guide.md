@@ -84,6 +84,8 @@ Composite operations (in `ops`), on vectors (`VarAD[]`) or multiple `VarAD`s
 - `vdot`
 - `vsum`
 
+Additional vector helper functions are available in `OtherUtils`.
+
 Helper functions
 
 - `toPenalty`
