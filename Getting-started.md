@@ -18,7 +18,7 @@ Want to add your own domain of mathematics to Penrose, and define custom visuali
 
 1. As you're working, feel free to ask us any questions on Slack (if we've already added you) or via email at team@penrose.ink.
 
-1. When you're ready for review, follow this workflow to [standardize your code](Workflow-for-merging-a-branch), then open a pull request, and request review from us.
+1. When you're ready for review, follow this workflow to [standardize your code](Workflow-for-merging-a-branch), then open a pull request, and request review from us. (We're still putting together guidelines for contributor commit style; coming soon.)
 
 If you have a problem, please file a GitHub issue or email us at team@penrose.ink.
 
@@ -63,6 +63,11 @@ Handling changes:
 * If the frontend crashes, you'll need to restart it
 * If you pull new code from GitHub, you may have to rebuild and rerun the Haskell backend and/or the TypeScript frontend (including an `npm install` if new libraries were added).
 
+Exporting diagrams:
+
+* For web: you can download the diagram as SVG using the button at the top. This code can be opened in vector graphics applications for further applications, or embedded straight into a webpage. (Note: if you're embeddding multiple Penrose diagrams, make sure the CSS styles are compatible. Talk to us if you hit problems.)
+* For print: our PDF export is currently broken, but here is a temporary workaround. You can get around it by printing the webpage in Chrome, hitting "more settings", and choosing "open PDF in Preview." That will get you a PDF that you can then edit (to remove extraneous Penrose elements) and embed as usual.
+
 ## Reporting bugs
 
 The main thing to know is that Penrose is _not_ super debug-friendly right now, but we would like to improve it! In particular, the error messages are not very reliable. Something may fail and give a misleading error message, or a different part of the system (that you weren't expecting) might fail, instead of the part that you were working with.
@@ -85,7 +90,7 @@ So you hit a bug. In our experience, most bugs are in Style programs, and someti
 * Are you assigning a value to a property of a shape that doesn't exist?
 * Are you using an int when you should be using a float? (Check the type of the property, the input function, etc.)
 * Are you passing in arguments of the right type and number to the objective/constraint/function you're calling in Style?
-* Are all the variables that you're using in your Style block present in the environment defined by its selector?
+* Are all the variables that you're using in your Style block present in the environment defined by its vselector?
 * Is your objective function or constraint actually satisfiable? (Sometimes the optimizer will reach `NaN`s when given an unsatisfiable problem.)
 * Did you try sampling different variations on your diagram?
 
@@ -99,6 +104,7 @@ Some things to check in general:
 For more advanced users, you can use the following techniques to debug:
 
 * The frontend "frames," "shapes," and "mod" tabs allow you to inspect the state of the diagram, e.g. specific property values of specific shapes. 
+  * A diagram is also just an SVG in Chrome, so you can inspect the elements in the DOM, modify it, change the styles, save the SVG and open it in another application, etc.
 * Visualizing quantities in Style
 * `console.log` statements in your objectives/constraints/functions (NOTE: This will only work to a limited extent, as log statements are compiled out in the optimization, so don't be surprised when you don't see console logs)
   * To print values in an objective/constraint/function, you should use the special `debug` function as detailed [here](https://github.com/penrose/penrose/wiki/Autodiff-guide#debugging)
@@ -106,36 +112,33 @@ For more advanced users, you can use the following techniques to debug:
 
 # Contributing to the Penrose platform
 
-system + penrose-web walkthrough
+So you want to add a new objective/constraint/computation or new shape, or look at an existing implementation, or extend the renderer (or system in general). The `penrose-web` directory is the place to look. Here is how our web frontend is organized:
 
-* penrose/src/examples
-* types
-* engine
-* autodiff
-* contrib
-* shapes
-* shape definitions
-* utils
+* `types/types.d.ts`: Typescript definitions of types used in our system (changing this file will require the frontend to be rebuilt)
+* `contrib`: Contains objective/constraint definitions (in `Constraints.ts`) and function definitions.
+* `shapes`: Contains shape rendering definitions in TSX (Typescript with JSX, which is basically inline HTML that is programmatically defined). Our renderer uses the shape properties, plus this file, to render a shape.
+* `engine`: Contains the optimizer, evaluator, autodiff, and other utils. You probably don't need to change this unless you're debugging optimization.
+* `utils`: Contains various utils. If you're trying to add a utility function, you probably want `OtherUtils.ts`.
+* `inspector`: Contains code for the frontend inspector. If you want to extend the system with new visual debugging support, do it here.
 
-generating documentation
+Shape definitions and sampling are still contained in our Haskell backend in `src/Penrose/Shapes.hs`. 
 
-## Writing objectives/constraints/computations in general
-
-TODO: Link to `autodiff` page
+## Writing new objectives/constraints/computations
 
 * You will have to use a differentiable number type and differentiable operations in all objectives/constraints/computations. 
 * The parameters to these functions are any kind of expression (`Expr` in `types/types.d.ts`) or, as you see in the existing examples in the file, a shape. If you see something like `[t1, s1]: [string, any]`, that's a shape input, where `t1` is the name of the shape (`"Text"`, etc.) and `s1` is the shape information. You can access the parameter of the shape by doing `shapeName.property.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number.
   * For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
-* Read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (some may not apply in the new system, but most are helpful)
+
+Our system uses a technique called "automatic differentiation" (autodiff for short) on all of your code, so it can give you gradients. Please also read the first few sections of the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section) so you are familiar with what is happening internally.
 
 ## Writing an objective
 
-* Add another one to `objDict` in `Constraints.ts`.
+* Add another one to `objDict` in `Constraints.ts`. (Check out the existing functions there for examples.)
 * It should output the "badness" of the inputs (as a number or Tensor), and have local minima where you want the solution to be.
 
 ## Writing a constraint
 
-* Add another one to `constrDict` in `Constraints.ts`.
+* Add another one to `constrDict` in `Constraints.ts`. (Check out the existing functions there for examples.)
 * Let's say I want the constraint `f(x) <= c` to be true.
 * I translate it to the zero-based inequality `f(x) - c <= 0`.
 * I translate the inequality constraint into an energy (penalty) `E(x) = f(x) - c` — it is greater than `0` iff the constraint is violated, and the more the constraint is violated, the higher the energy is (e.g. if `f(x)` is way bigger than `c` then the energy is a lot bigger than `0`). **That is the form of all the constraints in the system (and the form you'll be writing them in).** It should return a number or Tensor.
@@ -144,23 +147,25 @@ TODO: Link to `autodiff` page
   * The choice of exponent is arbitrary though squaring seems to work well in practice, as detailed in the notes on exterior point method. Just be careful with how the squaring changes the asymptotic behavior of how you defined the energy originally, e.g. squaring a linear energy works well, but squaring a quadratic may not.
 * The Penrose runtime increases a separate weight on all the constraints (multiplicatively by a factor of `10`) for each unconstrained optimization (this is also part of the exterior point method, and you don't have to worry about it, though you should know it's happening).
 
-TODO: give a concrete example here
-
 ## Writing a computation
 
-* If you just want to call it from inside the system (e.g. a helper function for an objective or computation), add it somewhere in `Functions.ts`
+* Add it to `compDict` in `Functions.ts`. (See `compDict` for examples.)
 * The only types a computation can take and return are defined in `types/types.d.ts`, the type `Expr` (and its branches).
 * You'll have to tag the result of computation with the right type.
 
-## Optimizer
+## Optimization and differentiation
 
 Note that the optimizer may take multiple optimization steps per display step (currently `10,000`). 
 
 * A "display step" is what happens when you click "step" in the frontend and you see the diagram update. It lets you see more of the process, at the cost of speed. 
 * An "optimization step" is one iterative update to the state of the diagram via a descent method. 
+* If you're bent on debugging optimization, read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (warning: some may be outdated)
+* For further reading, e.g. if you want to add a new differentiable operation, you can check out the latter half of the [Autodiff guide](Autodiff-guide#definitions-for-the-implementer).
 
-## Debugging
+## Documentation
 
-* Read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (some may not apply in the new system, but most are helpful)
-* Use the web inspector, as described in the [README](https://github.com/penrose/penrose/tree/web-runtime/penrose-web/src/inspector)
+If you add new functions in our system libraries, please also write a brief description of its inputs, outputs, and purpose. Please write comments in `typedoc` syntax right above your function's definition, [as described on this page](https://typedoc.org/guides/doccomments/).
 
+## Tests
+
+We're still working on our test infrastructure; some old code can be found in `penrose-web/__tests__`. Basically, though, we do regression tests by running new code against our list of working [example diagrams](Example-diagrams) and making sure that they all still work.
