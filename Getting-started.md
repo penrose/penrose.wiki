@@ -49,16 +49,45 @@ Read "Contributing to the Penrose platform" (section below) if the shapes, objec
 The usual workflow to make diagrams (from our experience) goes something like this:
 
 * Think about how to model your domain in Substance; that is, what are the abstract logical relationships involved?
-* Start with some example diagrams and break them down into Substance programs
-* Write a small core Domain, paired with several small Substance programs that use that small Domain
-* Think about how objects might are represented visually, and start a small Style program for it
-* Extend that Style program to handle visual relationships between objects
-* Run your triple of programs
-* Alternate between looking at the resulting diagrams (resampling them a few times to get a sense of what's possible), *debugging* your programs (more on this below), and extending the Style/Substance/Domain programs to handle more cases
+* Start with some example diagrams and break them down into Substance programs.
+* Write a small core Domain, paired with several small Substance programs that use that small Domain.
+* Think about how objects might are represented visually, and start a small Style program for it.
+* Extend that Style program to handle visual relationships between objects.
+* Run your triple of programs.
+* Alternate between looking at the resulting diagrams (resampling them a few times to get a sense of what's possible), *debugging* your programs (more on this below), extending the Style/Substance/Domain programs to handle more cases, and (if needed) extending the provided library of objectives/constraints/functions to handle your Style of choice.
 
-# Debugging
+## Reporting bugs
 
-Reporting bugs / Note about unreliable error messages
+The main thing to know is that Penrose is _not_ super debug-friendly right now, but we would like to improve it! In particular, the error messages are not very reliable. Something may fail and give a misleading error message, or a different part of the system (that you weren't expecting) might fail, instead of the part that you were working with.
+
+If you hit a weird bug and get stuck for more than 10 minutes, your best bet is to ping us on Slack (if we are already collaborating), or file a GitHub issue. Don't worry, we aren't bothered; we would be very happy to help!
+
+In your bug report, please include the following:
+
+* The Penrose programs you are running (including Substance, Style, and Domain)
+* A link to the base repository or branch you're on, and if possible, latest commit (this is so we can go in and debug things ourselves)
+* The error(s) or unexpected results you're getting
+  * Check the terminal output for the backend, as well as the console output for the frontend
+* The results that you're expecting
+* If you are able to isolate the bug to specific lines of code (e.g. it happens with this line of code in, but goes away when the line of code is removed), or find minimal reproducible programs (i.e. removing as much of each program as possible that is unrelated to the bug), let us know! This is extremely helpful.
+
+## Debugging
+
+So you hit a bug. In our experience, most bugs are in Style programs, and sometimes in the optimization. Some things to check in your Style program: 
+
+* Are you assigning a value to a property of a shape that doesn't exist?
+* Are you using an int when you should be using a float? (Check the type of the property, the input function, etc.)
+* Are you passing in arguments of the right type and number to the objective/constraint/function you're calling in Style?
+* Are all the variables that you're using in your Style block present in the environment defined by its selector?
+* Is your objective function or constraint actually satisfiable? (Sometimes the optimizer will reach `NaN`s when given an unsatisfiable problem.)
+* Did you try sampling different variations on your diagram?
+
+(We hope to check these things automatically in the future.)
+
+Some things to check in general:
+
+* Did you rebuild the backend and frontend after pulling?
+* Did you rerun the backend after changing a Penrose program? (Not needed if you're running the Penrose command-line assistant.)
 
 # FAQ
 
@@ -90,6 +119,8 @@ system + penrose-web walkthrough
 generating documentation
 
 ## Writing objectives/constraints/computations in general
+
+TODO: Link to `autodiff` page
 
 * You will have to use a differentiable number type and differentiable operations in all objectives/constraints/computations. 
 * The parameters to these functions are any kind of expression (`Expr` in `types/types.d.ts`) or, as you see in the existing examples in the file, a shape. If you see something like `[t1, s1]: [string, any]`, that's a shape input, where `t1` is the name of the shape (`"Text"`, etc.) and `s1` is the shape information. You can access the parameter of the shape by doing `shapeName.property.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number.
