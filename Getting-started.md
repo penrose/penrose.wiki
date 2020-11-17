@@ -139,7 +139,7 @@ A `Value<T>` can be one of the following: float, int, bool, string, path data, c
 
 **Output**: The output type of a function differs based on the kind of function, whether it's an objective or  constraint (must return a `VarAD` representing a penalty energy), or computation (must return a `Value<VarAD`), as described below. 
 
-**Body**: In the body of a function, you can also use various helper functions for arithmetic on `VarAD`s or vector operations on lists of `VarAD`s, which are described in the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section).
+**Body**: In the body of a function, you must use the provided helper functions for arithmetic on `VarAD`s or vector operations on lists of `VarAD`s, which are described in the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section). You cannot use built-in JavaScript math operations on `VarAD`s, though you can use arbitrary JavaScript on lists. Note that you must write these functions in _straight-line functional style_ (i.e. no imperative style, no mutating state, no for-loops or if statements). These restrictions are so the Penrose system can automatically differentiate your code.
 
 ## Writing an objective
 
