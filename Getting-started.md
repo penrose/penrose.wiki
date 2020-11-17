@@ -135,9 +135,25 @@ On function types:
 
 `GPI<T>` is defined as a pair of a string (which is the type of the shape, like `"Circle"`) and a map from shape property to shape value. So you can write something like `[t1, s1]: [string, any]` in a function type signature, which deconstructs a shape input into `t1` (the name of the shape) and `s1`, the shape information. One common operation is to access the parameter of the shape, which is done via `shapeName.propertyName.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number. For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
 
-A `Value<T>` can be one of the following: float, int, bool, string, path data, color, palette (list of colors), file string, style string, vector of floats (2D only), matrix of floats (2D only), tuple (2D only), or list of vectors. See `Value<T>` in `type.d.ts` for their definitions (any branches that are not listed on this wiki page are deprecated, such as HMatrix). To tag a value you'll have to wrap it, e.g. `{ tag: "FloatV", contents: constOf(0.0) }`. 
+A `Value<T>` can be one of the following: 
 
-**Output**: The output type of a function differs based on the kind of function, whether it's an objective or  constraint (must return a `VarAD` representing a penalty energy), or computation (must return a `Value<VarAD`), as described below. 
+* float
+* int
+* bool
+* string
+* path data (this is a slightly complicated type that models an SVG path)
+* color
+* palette (list of colors)
+* file string
+* style string
+* vector of floats (2D only)
+* matrix of floats (2D only)
+* tuple (2D only)
+* list of vectors
+
+See `Value<T>` in `type.d.ts` for their definitions. (Any branches that are not listed on this wiki page are deprecated, such as HMatrix). To tag a value as a return value you'll have to wrap it, e.g. `{ tag: "FloatV", contents: constOf(0.0) }`. 
+
+**Output**: The output type of a function differs based on the kind of function, whether it's an objective or  constraint (must return a `VarAD` representing a penalty energy), or computation (must return a `Value<VarAD>`), as described below. 
 
 **Body**: In the body of a function, you must use the provided helper functions for arithmetic on `VarAD`s or vector operations on lists of `VarAD`s, which are described in the [Autodiff guide](Autodiff-guide#introduction) (before the "Definitions" section). You cannot use built-in JavaScript math operations on `VarAD`s, though you can use arbitrary JavaScript on lists. Note that you must write these functions in _straight-line functional style_ (i.e. no imperative style, no mutating state, no for-loops or if statements). These restrictions are so the Penrose system can automatically differentiate your code.
 
