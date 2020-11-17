@@ -42,7 +42,7 @@ For shape documentation (the properties and their types), check out [this page](
 
 For objective/constraint/computation documentation, check out [this page](Function-library).
 
-Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend it yourself.
+Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend them yourself.
 
 # Making diagrams
 
@@ -61,7 +61,7 @@ Exporting diagrams:
 * **For web**: you can download the diagram as SVG using the button at the top. This code can be opened in vector graphics applications for further applications, or embedded straight into a webpage. (Note: if you're embeddding multiple Penrose diagrams, make sure the CSS styles are compatible. Talk to us if you hit problems.)
 * **For print**: our PDF export is currently broken, but here is a temporary workaround. You can get around it by printing the webpage in Chrome, hitting "more settings", and choosing "open PDF in Preview." That will get you a PDF that you can then edit (to remove extraneous Penrose elements) and embed as usual.
 
-Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend it yourself.
+Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend them yourself.
 
 Handling changes:
 
