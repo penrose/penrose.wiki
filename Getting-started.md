@@ -104,20 +104,6 @@ For more advanced users, you can use the following techniques to debug:
   * To print values in an objective/constraint/function, you should use the special `debug` function as detailed [here](https://github.com/penrose/penrose/wiki/Autodiff-guide#debugging)
   * You can also [visualize derivatives in Style](https://github.com/penrose/penrose/wiki/Autodiff-guide#visualizing-derivatives-in-style) using the special `derivative` or `derivativePreconditioned` function applied to a varying float
 
-# FAQ
-
-* Q: Why isn't this working / How do I debug ...?
-* A: 
-
-* Q: Where do I find...?
-* A: 
-
-* Q: How do I do ...?
-* A: 
-
-* Q: If I change X, what do I have to do ...?
-* A: 
-
 # Contributing to the Penrose platform
 
 system + penrose-web walkthrough
