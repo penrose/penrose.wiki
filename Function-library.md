@@ -3,6 +3,7 @@ For the most up-to-date list of objectives, constraints, and functions, see thes
 * Constraints: [constrDict](https://penrose.github.io/penrose/modules/_contrib_constraints_.html#constrdict)
 * Objectives: [objDict](https://penrose.github.io/penrose/modules/_contrib_constraints_.html#objdict)
 * Computations: [compDict](https://penrose.github.io/penrose/modules/_contrib_functions_.html#compdict)
+* Helper functions on `VarAD`s, vector operations on `VarAD`s, etc: [here](https://github.com/penrose/penrose/wiki/Autodiff-guide#to-use-the-autodiff)
 
 If you're looking in the code, the current list of objectives and constraints can be found in `penrose-web/src/contrib/Constraints.ts` (in the dictionaries `objDict` and `constrDict`, respectively). 
 
