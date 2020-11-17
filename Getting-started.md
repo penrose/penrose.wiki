@@ -151,7 +151,7 @@ A `Value<T>` is any value that's not a shape. It can be one of the following:
 * tuple (2D only)
 * list of vectors
 
-See `Value<T>` in `type.d.ts` for their definitions. (Any branches that are not listed on this wiki page are deprecated, such as HMatrix). To tag a value as a return value you'll have to wrap it, e.g. `{ tag: "FloatV", contents: constOf(0.0) }`. 
+See `Value<T>` in `type.d.ts` for their definitions. (Any branches that are not listed on this wiki page are deprecated, such as `HMatrix`). To tag a value as a return value you'll have to wrap it, e.g. `{ tag: "FloatV", contents: constOf(0.0) }`. 
 
 **Output**: The output type of a function differs based on the kind of function, whether it's an objective or  constraint (must return a `VarAD` representing a penalty energy), or computation (must return a `Value<VarAD>`), as described below. 
 
