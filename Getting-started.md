@@ -194,6 +194,8 @@ Note that the optimizer takes many optimization steps per display step (set in `
 
 ## Documentation
 
+You can find auto-generated documentation for our system [here](https://penrose.github.io/penrose/).
+
 If you add new functions in our system libraries, please also write a brief description of its inputs, outputs, and purpose. Please write comments in `typedoc` syntax right above your function's definition, [as described on this page](https://typedoc.org/guides/doccomments/).
 
 ## Tests
