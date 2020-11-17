@@ -133,9 +133,9 @@ On function types:
 
 **Inputs**: The input parameters to these functions are any kind of argument value (modeled in the type `ArgVal<VarAD>` in `types/types.d.ts`) without the tag wrapper. What that means is that the input to a function can be of type `GPI<T>` or `Value<T>`. 
 
-`GPI<T>` is defined as a pair of a string (which is the type of the shape, like `"Circle"`) and a map from shape property to shape value. So you can write something like `[t1, s1]: [string, any]` in a function type signature, which deconstructs a shape input into `t1` (the name of the shape) and `s1`, the shape information. One common operation is to access the parameter of the shape, which is done via `shapeName.propertyName.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number. For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
+`GPI<T>` is a shape. It is defined as a pair of a string (which is the type of the shape, like `"Circle"`) and a map from shape property to shape value. So you can write something like `[t1, s1]: [string, any]` in a function type signature, which deconstructs a shape input into `t1` (the name of the shape) and `s1`, the shape information. One common operation is to access the parameter of the shape, which is done via `shapeName.propertyName.contents`, which will return a `VarAD` (differentiable floating point number) containing a single number. For example, if you had a circle `c` as input, and you want its radius, doing `c.r.contents` will give you something like `5.0` (wrapped in a `VarAD`).
 
-A `Value<T>` can be one of the following: 
+A `Value<T>` is any value that's not a shape. It can be one of the following: 
 
 * float
 * int
