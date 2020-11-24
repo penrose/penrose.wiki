@@ -139,3 +139,5 @@ The list of supported Style types is:
 * `function`
 * `objective`
 * `constraint`
+
+It's an error if you name a variable/path something that conflicts with a type name (e.g. `U.shape` is no longer allowed).
