@@ -11,6 +11,7 @@
 - [Shape library](Shape-library)
 - [Function library](Function-library)
 - [A guide to the autodiff](Autodiff-guide)
+- [New Style features](Style-language-spec)
 - [Adding and using plugins](Adding-and-using-Substance-plugins)
 
 ## For the contributor
