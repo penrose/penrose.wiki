@@ -110,3 +110,32 @@ forall VectorSpace U {               -- LinearAlgebra.sty
     }
 }
 ```
+
+# Optional type annotations
+
+Style supports optional type annotations on local variables and paths, e.g.
+
+`scalar v = 1.2` 
+
+or
+
+`shape U.dot = Circle { ... }`.
+
+These type annotations are *not* typechecked, they're for readability only. (We hope to do real typechecking in the future.)
+
+The list of supported Style types is:
+
+* `scalar`
+* `int`
+* `bool`
+* `string`
+* `path`
+* `color`
+* `file`
+* `style`
+* `shape`
+* `vec2`, `vec3`, `vec4`
+* `mat2x2`, `mat3x3`, `mat4x4`
+* `function`
+* `objective`
+* `constraint`
