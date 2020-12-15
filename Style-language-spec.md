@@ -9,6 +9,7 @@ Style supports ints and floats, but ints will *not* be automatically converted t
 ```
 Set X {
     Circle { r = 0 } // An error happens because `r` is a floating-typed property
+}
 ```
 
 Instead, write this:
@@ -16,6 +17,7 @@ Instead, write this:
 ```
 Set X {
     Circle { r = 0. } // Make it a float
+}
 ```
 
 # Local variables
