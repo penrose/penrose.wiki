@@ -73,9 +73,9 @@ Vector coordinates are initialized from however `?` (varying) variables are init
 A matrix is constructed as a list of vectors:
 
 ```
-A = matrix(1.,2.),(3.,4)) // elementwise constructor for matrix
+A = ((1.,2.),(3.,4)) // elementwise constructor for matrix
 x = (1., 2.)
-B = matrix(x,x,) // vector-to-row constructor for matrix
+B = (x,x,) // vector-to-row constructor for matrix
 ```
 
 ## Functions
