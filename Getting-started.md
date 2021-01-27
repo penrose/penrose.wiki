@@ -10,7 +10,7 @@ Want to add your own domain of mathematics to Penrose, and define custom visuali
 
 1. Make Domain, Substance, and Style programs in that folder: `touch DOMAIN.dsl; touch myfirstprogram.sub; touch onestyle.sty`.
 
-1. Set up syntax highlighting in your editor: we support Vim and Atom (more info [here](Syntax-highlighting)). Also set up your editor; we recommend VSCode (highlighting to come) with extensions for Typescript and git lens.
+1. Set up syntax highlighting in your editor: we recommend VSCode with Typescript and [our extension](https://marketplace.visualstudio.com/items?itemName=penrose.penrose-vs) installed.
 
 1. Keep working on your domain in your `DOMAIN` folder. If you need to add objectives/constraints/functions, you can add them in `penrose/penrose-web/src/contrib`. (See ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) below.)
 
