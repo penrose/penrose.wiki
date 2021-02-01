@@ -10,7 +10,7 @@ NOTE: If you're wondering why there are so few examples, it's because we recentl
 
 ![image](https://user-images.githubusercontent.com/2762356/99040395-11720680-2557-11eb-8668-85269064f9e3.png)
 
-* Big set example with circles: `penrose set-theory-domain/tree.sub set-theory-domain/venn-opt-test.sty set-theory-domain/setTheory.dsl` 
+* Big set example with circles: `penrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl` 
 
 ![image](https://user-images.githubusercontent.com/2762356/99040410-16cf5100-2557-11eb-8fe5-f2635e7813e1.png)
 
