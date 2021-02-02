@@ -2,7 +2,7 @@ These are all the currently working program triples for our new system. (These a
 
 NOTE: If you're wondering why there are so few examples, it's because we recently did a big port of the system from Haskell to Typescript, deprecating all the examples shown in the SIGGRAPH '20 paper. The paths to reproduce those diagrams are archived [here](Paths-for-testing-(paper-submission)). Be warned that they no longer are guaranteed to work on the most recent version of the `master` branch, though most of them should be quite easy to port to Typescript!
 
-* Orthogonal vector example from paper: `penrose linear-algebra-domain/twoVectorsPerp.sub linear-algebra-domain/linear-algebra-paper-simple.sty linear-algebra-domain/linear-algebra.dsl`
+* Orthogonal vector example from paper: `penrose linear-algebra-domain/twoVectorsPerp_unsugared.sub linear-algebra-domain/linear-algebra-paper-simple.sty linear-algebra-domain/linear-algebra.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/99040363-028b5400-2557-11eb-9740-a983e689cc3f.png)
 
@@ -26,11 +26,11 @@ NOTE: If you're wondering why there are so few examples, it's because we recentl
 
 ![image](https://user-images.githubusercontent.com/2762356/99040448-251d6d00-2557-11eb-8a39-d11d5e29950d.png)
 
-* Hyperbolic: `penrose hyperbolic-domain/hyperbolic-example.sub hyperbolic-domain/PoincareDisk.sty hyperbolic-domain/hyperbolic.dsl`
+* Hyperbolic: `penrose hyperbolic-domain/hyperbolic-example-unsugared.sub hyperbolic-domain/PoincareDisk.sty hyperbolic-domain/hyperbolic.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/93973751-b71cac80-fd42-11ea-9aea-7d65c3277e21.png)
 
-* Geometry (partial): `penrose geometry-domain/pythagorean-theorem-sugared.sub geometry-domain/euclidean-simple.sty geometry-domain/geometry.dsl`
+* Geometry (partial): `penrose geometry-domain/pythagorean-theorem-unsugared.sub geometry-domain/euclidean-simple.sty geometry-domain/geometry.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/99040478-36667980-2557-11eb-8a76-a1c6edf9511a.png)
 
@@ -38,6 +38,6 @@ NOTE: If you're wondering why there are so few examples, it's because we recentl
 
 ![image](https://user-images.githubusercontent.com/2762356/94067019-45cd1000-fdbb-11ea-91f4-58772e1df917.png)
 
-* Cross-domain mesh-set example: `penrose mesh-set-domain/DomainInterop.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
+* Cross-domain mesh-set example: `penrose mesh-set-domain/DomainInterop-unsugared.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/99040469-323a5c00-2557-11eb-80ea-ca3226c4b8d1.png)
