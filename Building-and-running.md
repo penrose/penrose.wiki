@@ -7,9 +7,9 @@
 6. Run `npm run install-cli` to install the `roger` command line interface for Penrose.
 
 ## Running
-1. Run `npm start` to start the Penrose engine.
+1. Run `npm start` in `packages/penrose-core` to start the Penrose engine.
 2. Open another terminal window.
-3. Navigate to the the examples/set-theory-domain subdirectory of the repository root.
+3. Navigate to the examples/set-theory-domain subdirectory of the repository root.
 4. Run `roger watch nested.sub venn.sty setTheory.dsl`
 5. See the results in your browser.
 6. Click the autostep button to optimize your diagram.
