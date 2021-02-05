@@ -18,164 +18,200 @@ All `Vector`s are 2D vectors.
 
 ## Anchor point
 
-- location : vector
-- name : string
+| Property    | Type    |
+| ----------- | ------- |
+| `name`      | string  |
+| `location`  | vector  |
 
 ## Circle
 
 ![image](assets/circle.png)
 
-- center : vector
-- r : float
-- strokeWidth : float
-- strokeStyle : string
-- strokeColor : color
-- color : color
-- name : string
+**Constructor**
+| Property     | Type    |
+| ------------ | ------- |
+| `name`       | string  |
+| `center`     | vector  |
+| `r`          | float   |
+
+**Styles**
+
+| Property     | Type    |
+| ------------ | ------- |
+| `strokeWidth`| float   |
+| `strokeStyle`| string  |
+| `strokeColor`| color   |
+| `color`      | color   | 
 
 ## Ellipse
 
 ![image](assets/ellipse.png)
 
-- center : vector
-- rx : float
-- ry : float
-- rotation : float
-- strokeWidth : float
-- strokeStyle : string
-- strokeColor : color
-- color : color
-- name : string
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `center`      | vector  |
+| `rx`          | float   |
+| `ry`          | float   |
+| `rotation`    | float   |
+| `strokeWidth` | float   |
+| `strokeStyle` | string  |
+| `strokeColor` | color   |
+| `color`       | color   | 
 
 ## Text
 
 ![image](assets/text.png)
 
-- center : vector
-- center : vector
-- w : float
-- h : float
-- fontSize : string ("12pt")
-- color : color
-- name : string
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `center`      | vector  |
+| `w`           | float   |
+| `h`           | float   |
+| `fontSize`    | string (`"12pt"`) |
+| `color`       | color   | 
 
 ## Arrow
 
-- start : vector
-- end : vector
-- thickness : float
-- style : string 
-- color : color
-- name : string
-- rotation : float
-- arrowheadStyle : string ("arrowhead-1", "arrowhead-2")
-- arrowheadSize : float
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `style`       | string  |
+| `start`       | vector  | 
+| `end`         | vector  |
+| `rotation`    | float   |
+| `thickness`   | float   |
+| `color`       | color   | 
+| `arrowheadStyle` | string (`"arrowhead-1", "arrowhead-2"`)  | 
+| `arrowheadSize`  | float   |
 
 ## Curve
 
-- path : ptlist (computed)
-- polyline : ptlist (computed)
-- polygon : polygon (computed)
-- pathData : pathdata
-- strokeWidth : float
-- style : string
-- effect : string
-- fill : color
-- color : color
-- leftArrowhead : bool
-- rightArrowhead : bool
-- arrowheadStyle : string
-- arrowheadSize : float
-- name : string
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `style`       | string  |
+| `effect`      | string  |
+| `arrowheadStyle`| string (`"arrowhead-1", "arrowhead-2"`)  | 
+| `start`       | vector  | 
+| `end`         | vector  |
+| `rotation`    | float   |
+| `strokeWidth` | float   |
+| `thickness`   | float   |
+| `arrowheadSize`| float  |
+| `color`       | color   | 
+| `fill`        | color   | 
+| `path`        | ptlist (computed) |
+| `polyline`    | ptlist (computed) |
+| `polygon`     | polygon (computed)|
+| `pathDate`    | pathdata          |
+| `leftArrowhead` | bool | 
+| `rightArrowhead`| bool | 
 
 ## Line
 
-- start : vector
-- end : vector
-- thickness : float
-- leftArrowhead : bool
-- rightArrowhead : bool
-- arrowheadStyle : string
-- arrowheadSize : float
-- color : color
-- style : string
-- stroke : string
-- name : string
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `style`       | string  |
+| `stroke`      | string  |
+| `arrowheadStyle` | string (`"arrowhead-1", "arrowhead-2"`)  | 
+| `start`       | vector  | 
+| `end`         | vector  |
+| `thickness`   | float   |
+| `arrowheadSize`  | float |
+| `color`          | color | 
+| `leftArrowhead`  | bool  | 
+| `rightArrowhead` | bool  | 
 
 ## Rectangle
 
 ![image](assets/rectangle.png)
 
-- center : vector
-- w : float
-- h : float
-- rotation : float
-- color : color
-- strokeWidth : float
-- style : string
-- strokeColor : color
-- strokeStyle : string
-- name : string
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `style`       | string  |
+| `strokeStyle` | string  |
+| `center`      | vector  |
+| `w`           | float   |
+| `h`           | float   |
+| `strokeWidth` | float   |
+| `rotation`    | float   |
+| `color`       | color   | 
+| `strokeColor` | color   | 
+
 
 ## Square
 
 ![image](assets/square.png)
 
-- center : vector
-- side : float
-- rotation : float
-- color : color
-- strokeWidth : float
-- style : string
-- strokeColor : color
-- strokeStyle : string
-- name : string
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `style`       | string  |
+| `strokeStyle` | string  |
+| `center`      | vector  |
+| `side`        | float   |
+| `strokeWidth` | float   |
+| `rotation`    | float   |
+| `color`       | color   | 
+| `strokeColor` | color   | 
 
 ## Parallelogram
 
-- center : vector
-- lengthX : float
-- lengthY : float
-- angle : float
-- rotation : float
-- color : color
-- stroke-style : string
-- stroke-color : color
-- name : string
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `strokeStyle` | string  |
+| `center`      | vector  |
+| `lengthX`     | float   |
+| `lengthY`     | float   |
+| `angle`       | float   |
+| `rotation`    | float   |
+| `color`       | color   | 
+| `strokeColor` | color   | 
+
 
 ## Image
 
 ![image](assets/image.png)
 
-- center : vector
-- w : float
-- h : float
-- rotation : float
-- opacity : float
-- style : string
-- stroke : string
-- path : string
-- name : string
+| Property      | Type    |
+| ---------- | ------- |
+| `name`     | string  |
+| `style`    | string  |
+| `stroke`   | string  |
+| `path`     | string  |
+| `center`   | vector  |
+| `w`        | float   |
+| `h`        | float   |
+| `opacity`  | float   |
+| `rotation` | float   |
+
 
 ## Arc
 
-- x : float
-- y : float
-- r : float
-- size : float
-- lengthX : float
-- lengthY : float
-- angle :float
-- rotation : float
-- isRight : bool
-- strokeWidth : float
-- strokeColor : color
-- fillColor : color
-- leftArrowhead : bool
-- rightArrowhead : bool
-- arrowheadStyle : string
-- arrowheadSize : float
-- name : string
+| Property      | Type    |
+| ------------- | ------- |
+| `name`        | string  |
+| `arrowheadStyle` | string | 
+| `rotation`   | float   |
+| `arrowheadSize` | float |
+| `strokeWidth` | float |
+| `x`   | float   |
+| `y`   | float   |
+| `r`   | float   |
+| `size`   | float   |
+| `lengthX`   | float   |
+| `lengthY`   | float   |
+| `color`          | color | 
+| `isRight`  | bool  | 
+| `leftArrowhead`  | bool  | 
+| `rightArrowhead` | bool  | 
+| `fillColor` | color |
+| `strokeColor` | color |
 
 <!-- # TODO -->
 
