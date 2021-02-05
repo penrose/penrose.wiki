@@ -27,17 +27,11 @@ All `Vector`s are 2D vectors.
 
 ![image](assets/circle.png)
 
-**Constructor**
 | Property     | Type    |
 | ------------ | ------- |
 | `name`       | string  |
 | `center`     | vector  |
 | `r`          | float   |
-
-**Styles**
-
-| Property     | Type    |
-| ------------ | ------- |
 | `strokeWidth`| float   |
 | `strokeStyle`| string  |
 | `strokeColor`| color   |
