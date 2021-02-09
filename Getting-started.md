@@ -1,6 +1,8 @@
-# Setting up the system and a starter project
+# 💻 Setting up the system and a starter project
 
-Want to add your own domain of mathematics to Penrose, and define custom visualization styles for it? You're in the right place! Here are the overall steps:
+> Want to add your own domain of mathematics to Penrose, and define custom visualization styles for it? You're in the right place! ✨ 
+
+**STEPS:**
 
 1. Build and run the system by following the instructions on the page [Building and running](Building-and-running).
 
@@ -22,9 +24,9 @@ Want to add your own domain of mathematics to Penrose, and define custom visuali
 
 If you have a problem, please file a GitHub issue or email us at team@penrose.ink.
 
-# Writing programs
+# ✍️ Writing programs
 
-Now that you've gotten a skeleton project set up, you're ready to write Domain, Substance, and Style programs in them. We call a group of these programs that can be used together a "triple."
+> Now that you've gotten a skeleton project set up, you're ready to write Domain, Substance, and Style programs in them. We call a group of these programs that can be used together a "triple."
 
 For a quick overview of these languages, check out our the SIGGRAPH video (6:30-11:30) and paper (sections 3 and 5) [here](http://penrose.ink/siggraph20).
 
@@ -44,9 +46,9 @@ For objective/constraint/computation documentation, check out [this page](Functi
 
 Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend them yourself.
 
-# Making diagrams
+# ⚪ Making diagrams
 
-The usual workflow to make diagrams (from our experience) goes something like this:
+**RECOMMENDED WORKFLOW:**
 
 * Think about how to model your domain in Substance; that is, what are the abstract logical relationships involved?
 * Start with some example diagrams and break them down into Substance programs.
@@ -56,27 +58,29 @@ The usual workflow to make diagrams (from our experience) goes something like th
 * Run your triple of programs.
 * Alternate between looking at the resulting diagrams (resampling them a few times to get a sense of what's possible), *debugging* your programs (more on this below), extending the Style/Substance/Domain programs to handle more cases, and (if needed) extending the provided library of objectives/constraints/functions to handle your Style of choice.
 
-Exporting diagrams:
+**EXPORTING DIAGRAMS:**
 
 * **For web**: you can download the diagram as SVG using the button at the top. This code can be opened in vector graphics applications for further applications, or embedded straight into a webpage. (Note: if you're embeddding multiple Penrose diagrams, make sure the CSS styles are compatible. Talk to us if you hit problems.)
 * **For print**: our PDF export is currently broken, but here is a temporary workaround. You can get around it by printing the webpage in Chrome, hitting "more settings", and choosing "open PDF in Preview." That will get you a PDF that you can then edit (to remove extraneous Penrose elements) and embed as usual.
 
-Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend them yourself.
+> Read ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) (below) if the shapes, objectives, constraints, and computations that are built in to Penrose don’t meet your needs. (These are written in TypeScript, a version of JavaScript with types.) The built-in libraries are not comprehensive, so it’s likely that you’ll need to extend them yourself.
 
-Handling changes:
+**HANDLING CHANGES:**
 
 * If you change a Penrose program, you need to restart the backend (_unless_ you have the CLI installed, per the install instructions). 
 * If you change a TypeScript file and save it, if you have the node server running, you do _not_ need to restart the frontend; it watches for changes automatically. 
 * If the frontend crashes, you'll need to restart it
 * If you pull new code from GitHub, you may have to rebuild and rerun the Haskell backend and/or the TypeScript frontend (including an `npm install` if new libraries were added).
 
+#  🐛 About Bugs
+
 ## Reporting bugs
 
 The main thing to know is that Penrose is _not_ super debug-friendly right now, but we would like to improve it! In particular, the error messages are not very reliable. Something may fail and give a misleading error message, or a different part of the system (that you weren't expecting) might fail, instead of the part that you were working with.
 
-If you hit a weird bug and get stuck for more than 10 minutes, your best bet is to ping us on Slack (if we are already collaborating), or file a GitHub issue. Don't worry, we aren't bothered; we would be very happy to help!
+> If you hit a weird bug and get stuck for more than 10 minutes, your best bet is to ping us on Slack (if we are already collaborating), or file a GitHub issue. Don't worry, we aren't bothered; we would be very happy to help!
 
-In your bug report, please include the following:
+**BUG REPORT INFO TO BE INCLUDED:**
 
 * The Penrose programs you are running (including Substance, Style, and Domain)
 * A link to the base repository or branch you're on, and if possible, latest commit (this is so we can go in and debug things ourselves)
@@ -96,7 +100,7 @@ So you hit a bug. In our experience, most bugs are in Style programs, and someti
 * Is your objective function or constraint actually satisfiable? (Sometimes the optimizer will reach `NaN`s when given an unsatisfiable problem.)
 * Did you try sampling different variations on your diagram?
 
-(We hope to check these things automatically in the future.)
+(We hope to check these things automatically in the future. 🤖)
 
 Some things to check in general:
 
@@ -112,7 +116,7 @@ For more advanced users, you can use the following techniques to debug:
   * To print values in an objective/constraint/function, you should use the special `debug` function as detailed [here](https://github.com/penrose/penrose/wiki/Autodiff-guide#debugging)
   * You can also [visualize derivatives in Style](https://github.com/penrose/penrose/wiki/Autodiff-guide#visualizing-derivatives-in-style) using the special `derivative` or `derivativePreconditioned` function applied to a varying float
 
-# Contributing to the Penrose platform
+# 🤝 Contributing to the Penrose platform
 
 So you want to add a new objective/constraint/computation or new shape, or look at an existing implementation, or extend the renderer (or system in general). The `penrose-web` directory is the place to look. Here is how our web frontend is organized:
 
