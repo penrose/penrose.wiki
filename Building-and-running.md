@@ -14,9 +14,9 @@
 <!--
 ![Yarn start](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/yarn_start.png)
 You should see something like this. 
--->
+ -->
 
 <!--
 ![Building and running interface](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/running.png)
 You should see something like this in your browser window.
- -->
+-->
