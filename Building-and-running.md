@@ -4,8 +4,8 @@
 2. In the project root directory, run `yarn` to install all dependencies.
 
 ## Running
-1. Run `yarn start` in the project root directory.
-2. Open another terminal window (in the root directory). 
+1. Run `yarn start` in the project root directory. 
+2. Open another terminal window and navigate to the the project root directory. 
 3. Navigate to the `examples/set-theory-domain` subdirectory of the repository root.
 4. Run `roger watch nested.sub venn.sty setTheory.dsl`
 5. See the results in your browser.
