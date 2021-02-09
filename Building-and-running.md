@@ -5,7 +5,7 @@
 
 ## Running
 1. Run `yarn start` in the project root directory.
-2. Open another terminal window.
+2. Open another terminal window and go to the root directory. 
 3. Navigate to the `examples/set-theory-domain` subdirectory of the repository root.
 4. Run `roger watch nested.sub venn.sty setTheory.dsl`
 5. See the results in your browser.
