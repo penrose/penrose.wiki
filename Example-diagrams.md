@@ -18,7 +18,7 @@ NOTE: If you're wondering why there are so few examples, it's because we recentl
 
 ![image](https://user-images.githubusercontent.com/2762356/99040426-1c2c9b80-2557-11eb-90aa-59c6b49738d6.png)
 
-* 3D set example: "penrose set-theory-domain/tree.sub set-theory-domain/venn-3d.sty set-theory-domain/setTheory.dsl"
+* 3D set example: `penrose set-theory-domain/tree.sub set-theory-domain/venn-3d.sty set-theory-domain/setTheory.dsl`
 
 ![image](https://user-images.githubusercontent.com/11740102/100832610-d82e0780-342d-11eb-852f-9452c2d4cda9.png)
 
