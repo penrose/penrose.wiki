@@ -26,7 +26,7 @@ If you have a problem, please file a GitHub issue or email us at team@penrose.in
 
 # ✍️ Writing programs
 
-> Now that you've gotten a skeleton project set up, you're ready to write Domain, Substance, and Style programs in them. We call a group of these programs that can be used together a "triple."
+Now that you've gotten a skeleton project set up, you're ready to write Domain, Substance, and Style programs in them. We call a group of these programs that can be used together a "triple."
 
 For a quick overview of these languages, check out our the SIGGRAPH video (6:30-11:30) and paper (sections 3 and 5) [here](http://penrose.ink/siggraph20).
 
