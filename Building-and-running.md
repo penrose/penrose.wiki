@@ -1,5 +1,6 @@
 ## Building
-1. Clone this repository. 
+1. Clone [this repository](https://github.com/penrose/penrose).
+    * If you are unfamiliar with GitHub. See these [instructions for cloning Github repositories](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).
 2. Prerequisites: [Node](https://nodejs.org/en/) v12+ and [Yarn](https://classic.yarnpkg.com/en/docs/install)
     - On Mac, run `brew install node` to install Node and `npm install --global yarn` to install yarn.
 3. In the project root directory, run `yarn` to install all dependencies.
