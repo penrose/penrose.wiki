@@ -1,6 +1,4 @@
-The system currently supports 12 kinds of shapes: anchor points, circles, ellipses, arrows, curves, lines, rectangles, squares, parallelograms, images, text, and arcs.
-
-You can find all the shapes' definitions in Haskell in `ShapeDef.hs`.
+The system currently supports 12 kinds of shapes: anchor points, circles, ellipses, arrows, curves, lines, rectangles, squares, parallelograms, images, text, and arcs. [NOTE: Out of date]
 
 Note that some of the shape definitions have been changed to use vector properties, so the images may not be accurate; the text is the most up-to-date version.
 
