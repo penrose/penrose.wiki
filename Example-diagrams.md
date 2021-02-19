@@ -2,7 +2,7 @@ These are all the currently working program triples for our new system. (These a
 
 NOTE: If you're wondering why there are so few examples, it's because we recently did a big port of the system from Haskell to Typescript, deprecating all the examples shown in the SIGGRAPH '20 paper. The paths to reproduce those diagrams are archived [here](Paths-for-testing-(paper-submission)). Be warned that they no longer are guaranteed to work on the most recent version of the `master` branch, though most of them should be quite easy to port to Typescript!
 
-* Orthogonal vector example from paper: `penrose linear-algebra-domain/twoVectorsPerp_unsugared.sub linear-algebra-domain/linear-algebra-paper-simple.sty linear-algebra-domain/linear-algebra.dsl`
+* Orthogonal vector example from paper: `penrose linear-algebra-domain/twoVectorsPerp-unsugared.sub linear-algebra-domain/linear-algebra-paper-simple.sty linear-algebra-domain/linear-algebra.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/99040363-028b5400-2557-11eb-9740-a983e689cc3f.png)
 
