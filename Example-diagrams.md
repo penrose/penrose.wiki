@@ -48,4 +48,4 @@ https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12
 
 * Graphs: `roger watch graph-domain/graph1.sub graph-domain/graph-theory.sty graph-domain/graph-theory.dsl`
 
-https://www.dropbox.com/s/2t2t0rzood4ow2n/Screen%20Shot%202021-02-25%20at%208.11.19%20PM.png?dl=0
+![image](https://user-images.githubusercontent.com/2762356/109240978-84218d80-77a6-11eb-9c97-c2dbc6f2c74a.png)
