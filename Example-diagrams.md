@@ -10,6 +10,10 @@ NOTE: If you're wondering why there are so few examples, it's because we recentl
 
 ![image](https://user-images.githubusercontent.com/2762356/99040395-11720680-2557-11eb-8668-85269064f9e3.png)
 
+* Nested: `roger watch nested.sub venn.sty setTheory.dsl`
+
+https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12.26%20PM.png?dl=0
+
 * Big set example with circles: `penrose set-theory-domain/tree.sub set-theory-domain/venn.sty set-theory-domain/setTheory.dsl` 
 
 ![image](https://user-images.githubusercontent.com/2762356/99040410-16cf5100-2557-11eb-8fe5-f2635e7813e1.png)
