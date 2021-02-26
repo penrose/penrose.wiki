@@ -41,3 +41,7 @@ NOTE: If you're wondering why there are so few examples, it's because we recentl
 * Cross-domain mesh-set example: `penrose mesh-set-domain/DomainInterop-unsugared.sub mesh-set-domain/DomainInterop.sty mesh-set-domain/DomainInterop.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/99040469-323a5c00-2557-11eb-80ea-ca3226c4b8d1.png)
+
+* Graphs: `roger watch graph-domain/graph1.sub graph-domain/graph-theory.sty graph-domain/graph-theory.dsl`
+
+https://www.dropbox.com/s/2t2t0rzood4ow2n/Screen%20Shot%202021-02-25%20at%208.11.19%20PM.png?dl=0
