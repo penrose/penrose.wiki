@@ -5,9 +5,9 @@ For the most up-to-date list of objectives, constraints, and functions, see thes
 * Computations: [compDict](https://penrose.github.io/penrose/modules/_contrib_functions_.html#compdict)
 * Helper functions on `VarAD`s, vector operations on `VarAD`s, etc: [here](https://github.com/penrose/penrose/wiki/Autodiff-guide#to-use-the-autodiff)
 
-If you're looking in the code, the current list of objectives and constraints can be found in `penrose-web/src/contrib/Constraints.ts` (in the dictionaries `objDict` and `constrDict`, respectively). 
+If you're looking in the code, the current list of objectives and constraints can be found in `packages/core/src/contrib/Constraints.ts` (in the dictionaries `objDict` and `constrDict`, respectively). 
 
-The current list of functions can be found in `penrose-web/src/contrib/Functions.ts`, in the dictionary `compDict`.
+The current list of functions can be found in `packages/core/src/contrib/Functions.ts`, in the dictionary `compDict`.
 
 Any function added to any of the dictionaries is available to call in Style by its name.
 
