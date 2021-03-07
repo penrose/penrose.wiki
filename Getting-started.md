@@ -32,6 +32,10 @@ For a quick overview of these languages, check out our the SIGGRAPH video (6:30-
 
 For other working example triples, see [Example diagrams](Example-diagrams). (These can all be run in our system, though note they may have TODOs, cryptic comments, etc.)
 
+## Changes to Domain
+
+Currently syntactic sugar does not work in Domain and Substance programs. We hope to re-add this feature in the future.
+
 ## Using new Style language features (local variables and vectors)
 
 We have added new language features to Style beyond what's documented in the paper. These features are local variables and vectors/matrices. For an example of all these features in action, check out `linear-algebra-domain/linear-algebra-paper-simple.sty`. For a more complete description of these features, check out [this page](Style-language-spec).
