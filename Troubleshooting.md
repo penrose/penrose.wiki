@@ -3,3 +3,7 @@
 > Pre-commit hooks are not running. Why?
 
 Run `git config --unset core.hookspath` to reset the path for hooks. Then run `yarn` to install all dependencies again, which should re-install husky correctly this time.
+
+> Where are the results of the automated tests saved?
+
+`yarn test` is already running `overall.test.ts`, which writes the diagrams to `/tmp/diagrams`.
