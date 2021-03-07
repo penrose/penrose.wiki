@@ -18,6 +18,7 @@
 
 - [Contributor guide](Contributor-guide)
 - [Getting your branch into `master`](Workflow-for-merging-a-branch)
+- [Troubleshooting](Troubleshooting)
 
 ## Further reading
 
