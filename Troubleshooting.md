@@ -7,3 +7,7 @@ Run `git config --unset core.hookspath` to reset the path for hooks. Then run `y
 > Where are the results of the automated tests saved?
 
 `yarn test` is already running `overall.test.ts`, which writes the diagrams to `/tmp/diagrams`.
+
+> How to run the tests automatically?
+
+Run `yarn test:watch`.
