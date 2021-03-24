@@ -1,3 +1,7 @@
+# VSCode
+
+Install https://marketplace.visualstudio.com/items?itemName=penrose.penrose-vs
+
 # Vim
 
 * Domain — [sty.vim](https://github.com/penrose/penrose/blob/master/util/vim/syntax/dsl.vim)
