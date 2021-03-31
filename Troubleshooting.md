@@ -11,3 +11,9 @@ Run `git config --unset core.hookspath` to reset the path for hooks. Then run `y
 > How to run the tests automatically?
 
 Run `yarn test:watch`.
+
+# Debugging
+
+> How to run Penrose with sourcemaps and symbols defined for the Chrome debugger?
+
+In `packages/core`, run `yarn run watch-slow`.
