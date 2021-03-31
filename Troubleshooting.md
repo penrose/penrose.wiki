@@ -16,4 +16,4 @@ Run `yarn test:watch`.
 
 > How to run Penrose with sourcemaps and symbols defined for the Chrome debugger?
 
-In `packages/core`, run `yarn run watch-slow`. (? — currently doesn't work)
+In `packages/browser-ui`, run `yarn run watch-cra`. (? — currently doesn't work)
