@@ -17,3 +17,9 @@ Run `yarn test:watch`.
 > How to run Penrose with sourcemaps and symbols defined for the Chrome debugger?
 
 In `packages/browser-ui`, run `yarn run watch-cra`. (? — currently doesn't work)
+
+# Adding packages
+
+> How to add a new package?
+
+Run `yarn add $PACKAGE_NAME` (note we don't use `npm`).
