@@ -25,3 +25,5 @@ In `packages/browser-ui`, run `yarn run watch-cra`. (? — currently doesn't wor
 If it's a project dependency, run `yarn add $PACKAGE_NAME` in the relevant directory (e.g. `browser-ui/`). Note we don't use `npm`.
 
 If it's a dev dependency, run `yarn add -d $PACKAGE_NAME` in the relevant directory.
+
+If you use a package that involves the DOM, you probably want the `react` version (e.g. `react-graph-vis` instead of `visjs`).
