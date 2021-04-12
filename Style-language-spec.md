@@ -143,3 +143,18 @@ The list of supported Style types is:
 * `constraint`
 
 It's an error if you name a variable/path something that conflicts with a type name (e.g. `U.shape` is no longer allowed).
+
+# Specifying a custom initialization value for varying variables
+
+If you want to declare a variable as varying and initialize it at a constant float value, you can do it with `VARYING_INIT(i)` (where `i` is the float value you want). Example use:
+
+```
+Vertex V {
+       V.val = VARYING_INIT(100.) // Will be initialized at 100., then optimized
+
+       V.shape = Rectangle {
+         center: (V.val, VARYING_INIT(-200.)) // Second coordinate will be initialized at -200., then optimized
+       }
+```
+
+This can only be used by itself in either fields or vectors, not in expressions (e.g. `VARYING_INIT(i) + VARYING_INIT(j)` is not allowed).
