@@ -52,6 +52,8 @@ https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12
 
 ![image](https://user-images.githubusercontent.com/2762356/109240978-84218d80-77a6-11eb-9c97-c2dbc6f2c74a.png)
 
+## Disjoint tests
+
 * Disjoint rectangles, contained: `roger watch graph-domain/small-graph.sub graph-domain/disjoint-rects.sty graph-domain/graph-theory.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/114458723-8fd9df80-9bad-11eb-8982-e9356aac4e8a.png)
