@@ -1,5 +1,7 @@
 These are all the currently working program triples for our new system. (These are mostly taken from the first sample, though some may not look exactly like the image since they are from old versions of the system.)
 
+A registry of all examples may be found in our repository at `examples/registry.json`.
+
 NOTE: If you're wondering why there are so few examples, it's because we recently did a big port of the system from Haskell to Typescript, deprecating all the examples shown in the SIGGRAPH '20 paper. The paths to reproduce those diagrams are archived [here](Paths-for-testing-(paper-submission)). Be warned that they no longer are guaranteed to work on the most recent version of the `master` branch, though most of them should be quite easy to port to Typescript!
 
 * Orthogonal vector example from paper: `penrose linear-algebra-domain/twoVectorsPerp-unsugared.sub linear-algebra-domain/linear-algebra-paper-simple.sty linear-algebra-domain/linear-algebra.dsl`
@@ -49,3 +51,11 @@ https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12
 * Graphs: `roger watch graph-domain/graph1.sub graph-domain/graph-theory.sty graph-domain/graph-theory.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/109240978-84218d80-77a6-11eb-9c97-c2dbc6f2c74a.png)
+
+* Disjoint rectangles, contained: `roger watch graph-domain/small-graph.sub graph-domain/disjoint-rects.sty graph-domain/graph-theory.dsl`
+
+![image](https://user-images.githubusercontent.com/2762356/114458723-8fd9df80-9bad-11eb-8982-e9356aac4e8a.png)
+
+* Disjoint rectangles and horizontal lines, contained: `roger watch graph-domain/small-graph.sub graph-domain/disjoint-rect-line-horiz.sty graph-domain/graph-theory.dsl`
+
+![image](https://user-images.githubusercontent.com/2762356/114458715-8c465880-9bad-11eb-94c8-243bcd831916.png)
