@@ -59,3 +59,7 @@ https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12
 * Disjoint rectangles and horizontal lines, contained: `roger watch graph-domain/small-graph.sub graph-domain/disjoint-rect-line-horiz.sty graph-domain/graph-theory.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/114458715-8c465880-9bad-11eb-94c8-243bcd831916.png)
+
+* Very basic monoidal categories: `roger watch monoidal-category-domain/test.sub monoidal-category-domain/monoidal-test.sty monoidal-category-domain/monoidal-test.dsl`
+
+![image](https://user-images.githubusercontent.com/2762356/114468974-5065c000-9bba-11eb-822c-7567afc2f65f.png)
