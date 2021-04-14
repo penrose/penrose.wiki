@@ -27,3 +27,9 @@ If it's a project dependency, run `yarn add $PACKAGE_NAME` in the relevant direc
 If it's a dev dependency, run `yarn add -d $PACKAGE_NAME` in the relevant directory.
 
 If you use a package that involves the DOM, you probably want the `react` version (e.g. `react-graph-vis` instead of `visjs`).
+
+# Importing
+
+> How to import types/functions out of `core` into other projects like `browser-ui`?
+
+Import into `core/index.ts` and export from there again, then import into your project.
