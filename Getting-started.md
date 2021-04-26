@@ -12,7 +12,7 @@
 
 1. Make Domain, Substance, and Style programs in that folder: `touch DOMAIN.dsl; touch myfirstprogram.sub; touch onestyle.sty`.
 
-1. Set up syntax highlighting in your editor: we recommend VSCode with Typescript and [our extension](https://marketplace.visualstudio.com/items?itemName=penrose.penrose-vs) installed.
+1. Set up syntax highlighting in your editor: we recommend (and officially support) VSCode with Typescript and [our extension](https://marketplace.visualstudio.com/items?itemName=penrose.penrose-vs) installed. We also offer unofficial syntax highlighting for other editors [here](Syntax-highlighting).
 
 1. Keep working on your domain in your `DOMAIN` folder. If you need to add objectives/constraints/functions, you can add them in `penrose/penrose-web/src/contrib`. (See ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) below.)
 
