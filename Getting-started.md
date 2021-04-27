@@ -16,7 +16,7 @@
 
 1. Keep working on your domain in your `DOMAIN` folder. If you need to add objectives/constraints/functions, you can add them in `penrose/penrose-web/src/contrib`. (See ["Contributing to the Penrose platform"](Getting-started#contributing-to-the-penrose-platform) below.)
 
-1. Pull from upstream's `master` branch periodically, as we may push changes.
+1. Pull from upstream's `main` branch periodically, as we may push changes. Change logs for new releases are documented [here](https://github.com/penrose/penrose/releases/). (See [this page](https://github.com/penrose/penrose/wiki/Releases#for-domain-expert-users-bleeding-edge) for more info on releases.)
 
 1. As you're working, feel free to ask us any questions on Slack (if we've already added you) or via email at team@penrose.ink.
 
