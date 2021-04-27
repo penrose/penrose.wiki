@@ -8,7 +8,7 @@ New releases will be announced and tagged, with a changelog, on our [GitHub rele
 
 # For everyday users
 
-To use a stable version of Penrose, we recommend installing the latest version, tagged `version`, on our npm repository [here](https://www.npmjs.com/package/@penrose/core) (click "Versions" and look under "Published" to see the latest `latest` version).
+To use a stable version of Penrose, we recommend installing the latest version, tagged `latest`, on our npm repository [here](https://www.npmjs.com/package/@penrose/core) (click "Versions" and look under "Published" to see the latest `latest` version).
 
 New stable releases will be announced and tagged, with a changelog, on our [GitHub releases page](https://github.com/penrose/penrose/releases/). Read that page to know what's new in each release.
 
