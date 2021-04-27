@@ -13,6 +13,7 @@
 - [A guide to the autodiff](Autodiff-guide)
 - [New Style features](Style-language-spec)
 - [Adding and using plugins](Adding-and-using-Substance-plugins)
+- [Releases](Releases)
 
 ## For the contributor
 
