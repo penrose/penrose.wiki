@@ -28,7 +28,7 @@ If you have a problem, please file a GitHub issue or email us at team@penrose.in
 
 If you would like a more guided walkthrough of how to make diagrams in Penrose, check out our [tutorial](https://penrose.gitbook.io/penrose/).
 
-If you're already very comfortable with writing code (especially graphics code), read on for our more condensed documentation.
+If you're already very comfortable with writing code (especially graphics code), read on for our more condensed documentation below.
 
 # ✍️ Writing programs
 
