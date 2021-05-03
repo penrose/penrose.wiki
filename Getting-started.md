@@ -24,6 +24,12 @@
 
 If you have a problem, please file a GitHub issue or email us at team@penrose.ink.
 
+# Next steps
+
+If you would like a more guided walkthrough of how to make diagrams in Penrose, check out our [tutorial](https://penrose.gitbook.io/penrose/).
+
+If you're already very comfortable with writing code (especially graphics code), read on for our more condensed documentation.
+
 # ✍️ Writing programs
 
 Now that you've gotten a skeleton project set up, you're ready to write Domain, Substance, and Style programs in them. We call a group of these programs that can be used together a "triple."
