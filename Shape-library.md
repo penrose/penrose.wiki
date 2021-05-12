@@ -1,5 +1,7 @@
 The system currently supports 12 kinds of shapes: anchor points, circles, ellipses, arrows, curves, lines, rectangles, squares, parallelograms, images, text, and arcs. [NOTE: Out of date]
 
+Don't see your desired shape here? [Add a new shape.](https://github.com/penrose/penrose/wiki/Getting-started#adding-a-new-shape)
+
 Note that some of the shape definitions have been changed to use vector properties, so the images may not be accurate; the text is the most up-to-date version.
 
 All `Vector`s are 2D vectors.
