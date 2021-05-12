@@ -214,6 +214,8 @@ Note that the optimizer takes many optimization steps per display step (set in `
 * Add a mapping to `packages/core/src/renderer/shapeMap.ts`.
 * Carefully select the properties of your shape. If you want the optimizer to be able to optimize a property of your shape then this property has to exist. For example, add a single positional property (e.g. `center`) if you want the property to be optimized.
 
+Here is an [end-to-end example](https://github.com/penrose/penrose/pull/549/files) of adding a new shape called `PathString` that takes a path string and passes it through to the frontend to render.
+
 ## Documentation
 
 You can find auto-generated documentation for our system [here](https://penrose.github.io/penrose/).
