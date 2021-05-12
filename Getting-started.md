@@ -206,6 +206,14 @@ Note that the optimizer takes many optimization steps per display step (set in `
 * If you're bent on debugging optimization, read these tips on [debugging optimization](https://github.com/penrose/penrose/wiki/Debugging#debugging-optimization) (warning: some may be outdated)
 * For further reading, e.g. if you want to add a new differentiable operation, you can check out the latter half of the [Autodiff guide](Autodiff-guide#definitions-for-the-implementer).
 
+## Adding a new shape
+
+* Add a new file in `packages/core/src/renderer` for your shape. Call it `<shapename>.ts`.
+  * This file should export a function that returns the rendered shape element.
+* Add and export a variable with `ShapeDef` type to `packages/core/src/renderer/ShapeDef.ts` that corresponds to your new shape.
+* Add a mapping to `packages/core/src/renderer/shapeMap.ts`.
+* Carefully select the properties of your shape. If you want the optimizer to be able to optimize a property of your shape then this property has to exist. For example, add a single positional property (e.g. `center`) if you want the property to be optimized.
+
 ## Documentation
 
 You can find auto-generated documentation for our system [here](https://penrose.github.io/penrose/).
