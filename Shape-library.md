@@ -1,10 +1,10 @@
-The system currently supports 12 kinds of shapes: anchor points, circles, ellipses, arrows, curves, lines, rectangles, squares, parallelograms, images, text, and arcs. [NOTE: Out of date]
+The system currently supports these kinds of shapes: circles, ellipses, SVG paths, lines (with optional arrowheads), rectangles, squares, images, text, and callouts.
 
 Don't see your desired shape here? [Add a new shape.](https://github.com/penrose/penrose/wiki/Getting-started#adding-a-new-shape)
 
-Note that some of the shape definitions have been changed to use vector properties, so the images may not be accurate; the text is the most up-to-date version.
+Note that the system is constantly evolving and this page may be out of date. The canonical reference is `ShapeDef.ts`. 
 
-All `Vector`s are 2D vectors.
+Some of the shape definitions have been changed to use vector properties, so the images may not be accurate; the text is the most up-to-date version. All `Vector`s are 2D vectors.
 
 <!-- Some things to document for each shape: -->
 <!-- * concrete example of making the particular shape in Style, and what it looks like when rendered -->
