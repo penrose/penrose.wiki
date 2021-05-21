@@ -201,6 +201,13 @@ A callout supports the following parameters:
 | `strokeWidth` | `scalar` |
 | `strokeColor` | `color` |
 
+For best results, make sure that the anchor distance is less than ~`300` from the center. You can use a constraint to do so:
+
+```
+dist = norm(n.callout.center - n.anchor.center)
+ensure lessThan(dist, 300.)
+```
+
 ## Arc
 
 Deprecated?
