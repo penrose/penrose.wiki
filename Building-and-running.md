@@ -7,7 +7,7 @@
 4. In the same directory, run `yarn build` to build all Penrose packages.
 
 ## Running
-1. Run `yarn start` in the project root directory. Open `http://localhost:3000/` in your browser:
+1. Run `yarn start` in the root of the repository in your local file system. Open `http://localhost:3000/` in your browser:
 
 ![Yarn start](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/yarn_start.png)
 You should see something like this. 
