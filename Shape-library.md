@@ -16,20 +16,12 @@ Some of the shape definitions have been changed to use vector properties, so the
 <!-- * how to sample its properties -->
 <!-- * any degenerate/edge cases not handled by the shape renderer -->
 
-## Anchor point
-
-| Property    | Type    |
-| ----------- | ------- |
-| `name`      | string  |
-| `location`  | vector  |
-
 ## Circle
 
 ![image](assets/circle.png)
 
 | Property     | Type    |
 | ------------ | ------- |
-| `name`       | string  |
 | `center`     | vector  |
 | `r`          | float   |
 | `strokeWidth`| float   |
@@ -43,11 +35,9 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property      | Type    |
 | ------------- | ------- |
-| `name`        | string  |
 | `center`      | vector  |
 | `rx`          | float   |
 | `ry`          | float   |
-| `rotation`    | float   |
 | `strokeWidth` | float   |
 | `strokeStyle` | string  |
 | `strokeColor` | color   |
@@ -59,10 +49,10 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property      | Type    |
 | ------------- | ------- |
-| `name`        | string  |
 | `center`      | vector  |
 | `w`           | float   |
 | `h`           | float   |
+| `string`      | string (e.g. `X.label`)  |
 | `fontSize`    | string (`"12pt"`) |
 | `color`       | color   | 
 
@@ -70,7 +60,6 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property      | Type    |
 | ------------- | ------- |
-| `name`        | string  |
 | `style`       | string  |
 | `start`       | vector  | 
 | `end`         | vector  |
@@ -80,26 +69,21 @@ Some of the shape definitions have been changed to use vector properties, so the
 | `arrowheadStyle` | string (`"arrowhead-1", "arrowhead-2"`)  | 
 | `arrowheadSize`  | float   |
 
-## Curve
+## Path
 
 | Property      | Type    |
 | ------------- | ------- |
-| `name`        | string  |
 | `style`       | string  |
 | `effect`      | string  |
 | `arrowheadStyle`| string (`"arrowhead-1", "arrowhead-2"`)  | 
 | `start`       | vector  | 
 | `end`         | vector  |
-| `rotation`    | float   |
 | `strokeWidth` | float   |
 | `thickness`   | float   |
 | `arrowheadSize`| float  |
 | `color`       | color   | 
 | `fill`        | color   | 
-| `path`        | ptlist (computed) |
-| `polyline`    | ptlist (computed) |
-| `polygon`     | polygon (computed)|
-| `pathDate`    | pathdata          |
+| `pathData`    | pathdata          |
 | `leftArrowhead` | bool | 
 | `rightArrowhead`| bool | 
 
@@ -107,7 +91,6 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property      | Type    |
 | ------------- | ------- |
-| `name`        | string  |
 | `style`       | string  |
 | `stroke`      | string  |
 | `arrowheadStyle` | string (`"arrowhead-1", "arrowhead-2"`)  | 
@@ -125,14 +108,12 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property      | Type    |
 | ------------- | ------- |
-| `name`        | string  |
 | `style`       | string  |
 | `strokeStyle` | string  |
 | `center`      | vector  |
 | `w`           | float   |
 | `h`           | float   |
 | `strokeWidth` | float   |
-| `rotation`    | float   |
 | `color`       | color   | 
 | `strokeColor` | color   | 
 
@@ -143,30 +124,13 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property      | Type    |
 | ------------- | ------- |
-| `name`        | string  |
 | `style`       | string  |
 | `strokeStyle` | string  |
 | `center`      | vector  |
 | `side`        | float   |
 | `strokeWidth` | float   |
-| `rotation`    | float   |
 | `color`       | color   | 
 | `strokeColor` | color   | 
-
-## Parallelogram
-
-| Property      | Type    |
-| ------------- | ------- |
-| `name`        | string  |
-| `strokeStyle` | string  |
-| `center`      | vector  |
-| `lengthX`     | float   |
-| `lengthY`     | float   |
-| `angle`       | float   |
-| `rotation`    | float   |
-| `color`       | color   | 
-| `strokeColor` | color   | 
-
 
 ## Image
 
@@ -174,7 +138,6 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property      | Type    |
 | ---------- | ------- |
-| `name`     | string  |
 | `style`    | string  |
 | `stroke`   | string  |
 | `path`     | string  |
@@ -207,34 +170,9 @@ For best results, make sure that the anchor distance is less than ~`300` from th
 dist = norm(n.callout.center - n.anchor.center)
 ensure lessThan(dist, 300.)
 ```
-
-## Arc
-
-Deprecated?
-
-| Property      | Type    |
-| ------------- | ------- |
-| `name`        | string  |
-| `arrowheadStyle` | string | 
-| `rotation`   | float   |
-| `arrowheadSize` | float |
-| `strokeWidth` | float |
-| `x`   | float   |
-| `y`   | float   |
-| `r`   | float   |
-| `size`   | float   |
-| `lengthX`   | float   |
-| `lengthY`   | float   |
-| `color`          | color | 
-| `isRight`  | bool  | 
-| `leftArrowhead`  | bool  | 
-| `rightArrowhead` | bool  | 
-| `fillColor` | color |
-| `strokeColor` | color |
-
 <!-- # TODO -->
 
-<!-- - Generate docs automatically from Shapes.hs or list of tsx files -->
+<!-- - Generate docs automatically from Shapes or list of tsx files -->
 <!-- - Document how properties are initialized or sampled (per type and per specific shape) -->
 <!-- - Document string enum types (e.g. strokeType) -->
 <!-- - Document how properties depend on each other (e.g. are computed and should not be set by user) -->
