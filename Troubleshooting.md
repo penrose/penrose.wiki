@@ -33,3 +33,9 @@ If you use a package that involves the DOM, you probably want the `react` versio
 > How to import types/functions out of `core` into other projects like `browser-ui`?
 
 Import into `core/index.ts` and export from there again, then import into your project.
+
+# Dealing with build problems
+
+> What to do if I have a build problem (e.g. my pre-commit hook fails due to the build)?
+
+Try `yarn clean` then the usual sequence of commands (`yarn; yarn run build; yarn start`).
