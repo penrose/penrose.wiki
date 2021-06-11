@@ -1,3 +1,5 @@
+NOTE: This page is slightly out of date as we have ported to Typescript. The core concepts remain the same.
+
 ## Compiler phases
 
 The compiler has four phases:
