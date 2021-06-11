@@ -12,13 +12,10 @@ If you're new here and interested in contributing to Penrose:
     * Make sure the system passes the regression tests
     * Request review from the relevant person
 * When your PR is approved, follow [this procedure](https://github.com/penrose/penrose/wiki/Workflow-for-merging-a-branch) for merging
-* For regression tests: (i.e. no matter what, the examples on this page should work)
-  * on `master`, run [these examples](https://github.com/penrose/penrose/wiki/Contributing-to-the-web-runtime) 
 
 Also, you can do some system background reading:
 
 * [The Penrose API](https://github.com/penrose/penrose/wiki/The-Penrose-API)
 * [How the Style compiler works](https://github.com/penrose/penrose/wiki/How-the-Style-compiler-works)
-* [Contributing to the web runtime](https://github.com/penrose/penrose/wiki/Contributing-to-the-web-runtime)
 
 If you hit any snags in the process, run into bugs, or just have questions, please file an issue!
