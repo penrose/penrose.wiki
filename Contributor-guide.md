@@ -13,9 +13,4 @@ If you're new here and interested in contributing to Penrose:
     * Request review from the relevant person
 * When your PR is approved, follow [this procedure](https://github.com/penrose/penrose/wiki/Workflow-for-merging-a-branch) for merging
 
-Also, you can do some system background reading:
-
-* [The Penrose API](https://github.com/penrose/penrose/wiki/The-Penrose-API)
-* [How the Style compiler works](https://github.com/penrose/penrose/wiki/How-the-Style-compiler-works)
-
 If you hit any snags in the process, run into bugs, or just have questions, please file an issue!
