@@ -158,3 +158,103 @@ Vertex V {
 ```
 
 This can only be used by itself in either fields or vectors, not in expressions (e.g. `VARYING_INIT(i) + VARYING_INIT(j)` is not allowed).
+
+# Configurable Canvas Dimensions
+
+SIGGRAPH '20 the dimensions of the output SVG canvas were hardcoded to 800x700 pixels. The canvas width and height are now configurable by specifying numeric literal `width` and `height` values in the `canvas` namespace like so:
+```
+canvas {
+  width = 800
+  height = 700
+}
+```
+
+**Canvas dimensions *must* be defined in Style or else the Penrose compiler will throw an error.**
+
+Other than these fields' effects on the output canvas's dimensions and their restriction to numeric literals, the `canvas` namespace acts like any other namespace: you can define the namespace anywhere in the program; you can override the fields; and you can add other fields to the namespace without any special restrictions.
+
+More concretely, the following Style programs are *valid*:
+
+```
+...my cool Style code...
+
+canvas {
+  width = 200
+  height = 30
+}
+
+...more of my awesome Style code...
+```
+
+```
+canvas {
+  width = 800
+  height = 700
+}
+
+canvas {
+  override height = 800
+}
+```
+
+```
+canvas {
+  width = 800
+  height = 700
+  foo = ?
+  bar = (1., 1.)
+}
+```
+
+The following Style programs are *not valid*:
+
+***
+
+```
+...my cool style program but canvas dimensions are not defined!...
+```
+**Error:** Canvas width is not defined.
+Try adding: `canvas { width = <my desired width> }`
+
+**Error:** Canvas height is not defined.
+Try adding: `canvas { height = <my desired height> }`
+
+***
+
+```
+canvas { 
+  width = 100
+}
+```
+**Error:** Canvas height is not defined.
+Try adding: `canvas { height = <my desired height> }`
+
+***
+
+```
+canvas {
+  width = Circle {}
+  height = 100
+}
+```
+**Error:** Canvas width must be a numeric literal, but it is a shape.
+
+***
+
+```
+canvas {
+  width = ?
+  height = 100
+}
+```
+**Error:** Canvas width must be a numeric literal, but it is an expression or uninitialized.
+
+***
+
+```
+canvas {
+  width = (1.0, 1.0)
+  height = 100
+}
+```
+**Error:** Canvas width must be a numeric literal, but it has type Tuple.
