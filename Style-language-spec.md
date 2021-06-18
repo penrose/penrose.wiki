@@ -258,3 +258,7 @@ canvas {
 }
 ```
 **Error:** Canvas width must be a numeric literal, but it has type Tuple.
+
+# `maxSize` Now Requires an Explicit Maximum Size
+
+In SIGGRAPH '20, `maxSize` implicitly used the minimum of the canvas's width and height to compute the maximum size of objects constrained by `maxSize`. Since the `canvas` update described above, the interface is now `maxSize(variable, bound)`. The old functionality can be achieved by writing `maxSize(variable, min(canvas.width, canvas.height))`.
