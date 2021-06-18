@@ -257,7 +257,7 @@ canvas {
   height = 100
 }
 ```
-**Error:** Canvas width must be a numeric literal, but it has type Tuple.
+**Error:** Canvas width must be a numeric literal, but it has type Vector.
 
 # `maxSize` Now Requires an Explicit Maximum Size
 
