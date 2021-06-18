@@ -58,6 +58,14 @@ https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12
 
 ![image](https://user-images.githubusercontent.com/2762356/114458723-8fd9df80-9bad-11eb-8982-e9356aac4e8a.png)
 
+* Disjoint rectangles, contained within a large canvas (1600x1200): `roger watch graph-domain/small-graph.sub graph-domain/disjoint-rects-large-canvas.sty graph-domain/graph-theory.dsl`
+
+![large canvas](https://user-images.githubusercontent.com/21694516/122610554-d9cbbf80-d04d-11eb-816b-d89443c9aa2c.png)
+
+* Disjoint rectangles, contained within a small canvas (400x300): `roger watch graph-domain/small-graph.sub graph-domain/disjoint-rects-small-canvas.sty graph-domain/graph-theory.dsl`
+
+![small canvas](https://user-images.githubusercontent.com/21694516/122610571-df290a00-d04d-11eb-9790-1c4101943673.png)
+
 * Disjoint rectangles and horizontal lines, contained: `roger watch graph-domain/small-graph.sub graph-domain/disjoint-rect-line-horiz.sty graph-domain/graph-theory.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/114458715-8c465880-9bad-11eb-94c8-243bcd831916.png)
