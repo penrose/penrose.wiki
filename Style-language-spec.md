@@ -161,7 +161,7 @@ This can only be used by itself in either fields or vectors, not in expressions 
 
 # Configurable Canvas Dimensions
 
-SIGGRAPH '20 the dimensions of the output SVG canvas were hardcoded to 800x700 pixels. The canvas width and height are now configurable by specifying numeric literal `width` and `height` values in the `canvas` namespace like so:
+In SIGGRAPH '20 the dimensions of the output SVG canvas were hardcoded to 800x700 pixels. The canvas width and height are now configurable by specifying numeric literal `width` and `height` values in the `canvas` namespace like so:
 ```
 canvas {
   width = 800
