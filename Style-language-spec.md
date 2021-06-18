@@ -213,11 +213,14 @@ The following Style programs are *not valid*:
 ```
 ...my cool style program but canvas dimensions are not defined!...
 ```
-**Error:** Canvas width is not defined.
-Try adding: `canvas { width = <my desired width> }`
-
-**Error:** Canvas height is not defined.
-Try adding: `canvas { height = <my desired height> }`
+**Error:** Canvas properties are not defined.
+Try adding:
+```
+canvas {
+  width = <my desired width>
+  height = <my desired height>
+}
+```
 
 ***
 
