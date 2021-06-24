@@ -23,7 +23,9 @@ If you bump the version on GitHub (locally), it will automatically appear on npm
 Steps for bumping a release:
 
 * Run `yarn new-version` locally. This does the release on GitHub.
+  * You'll have to already have generated a personal `GH_TOKEN` on GitHub with release permissions and added to your shell environment.
 * Run `yarn release` locally. This sends the release to npm.
+  * You may need to run `npm login` at this step to authenticate.
 * Go to GitHub and write a change log for the new release [here](https://github.com/penrose/penrose/releases/). It should describe the user-facing and dev-facing changes that have happened since the last tagged release, noting which part of the system it applies to. If there are breaking changes, be sure to document what breaks, and how users should port their Penrose code to the new version.
   * See the 1.1.0 change log for an example of how to write a change log.
 * Alert the other devs and collaborators on Slack, e.g. in `#collaborators`. (In the future, we could do this with a Slack integration.)
