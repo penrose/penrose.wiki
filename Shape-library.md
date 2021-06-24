@@ -93,7 +93,7 @@ In your style program, to render each of the following types of SVG commands, pa
 * **Line or series of connected line segments**: `pathFromPoints(complete, [[x1, y1], [x2, y2],...,[xn, yn]])` where: 
     * `complete`: `"open"` to keep the SVG path open, `"closed"` to draw a line from the last point to the first
     * `[[x1, y1], [x2, y2],...,[xn, yn]]` is the list of ordered points to make up the SVG path
-* **Arc**: `arc(complete, start, end, radius, rotation, largeArc, arcSweep)` where:
+* **Arc**: `arc(complete, start, end, radius, rotation, largeArc, arcSweep)` (well-illustrated documentation on the purpose of each of the arc attributes in SVG can be found [here](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths#arcs)):
     * `complete`: `"open"` to keep the SVG path open, `"closed"` to draw a line from the last point to the first
     * `start`: Coordinate `[x,y]` representing the beginning of the arc
     * `end`: Coordinate `[x,y]` representing the endpoint of the arc
