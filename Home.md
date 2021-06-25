@@ -8,4 +8,4 @@ If you're interested in contributing to **the core codebase**, start here: [Cont
 
 You can find auto-generated API documentation for our system [here](https://penrose.github.io/penrose/).
 
-If you're looking for a pure JS/NPM package, he package is [@penrose/core@develop](https://www.npmjs.com/package/@penrose/core) on NPM. Check out this [Observable notebook](https://observablehq.com/@tophtucker/hello-penrose) for example use.
+If you're looking for a pure JS/NPM package, the package is [@penrose/core@develop](https://www.npmjs.com/package/@penrose/core) on NPM. Check out this [Observable notebook](https://observablehq.com/@tophtucker/hello-penrose) for example use.
