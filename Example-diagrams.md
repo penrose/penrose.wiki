@@ -12,7 +12,7 @@ NOTE: If you're wondering why there are so few examples, it's because we recentl
 
 ![image](https://user-images.githubusercontent.com/2762356/99040395-11720680-2557-11eb-8668-85269064f9e3.png)
 
-* Nested: `roger watch nested.sub venn.sty setTheory.dsl`
+* Nested: [currently broken due to NaNs] `roger watch nested.sub venn.sty setTheory.dsl`
 
 https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12.26%20PM.png?dl=0
 
