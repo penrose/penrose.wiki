@@ -12,7 +12,6 @@
 - [Function library](Function-library)
 - [A guide to the autodiff](Autodiff-guide)
 - [New Style features](Style-language-spec)
-- [Adding and using plugins](Adding-and-using-Substance-plugins)
 - [Releases](Releases)
 
 ## For the contributor
@@ -32,5 +31,6 @@
 - [Adding examples to the deployed IDE](Adding-new-Penrose-examples-(on-a-branch)-to-the-deployed-IDE)
 - [All paths to reproduce diagrams from the SIGGRAPH paper](Paths-for-testing-(paper-submission))
 - [Writing and generating documentation](Writing-and-generating-documentation)
+- [Domain, Substance, and Style parsers](Domain,-Substance,-and-Style-parsers)
 - [Misc](Misc)
 - [Old docs](Old-docs)
