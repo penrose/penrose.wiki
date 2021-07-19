@@ -1,3 +1,17 @@
+# Builds
+
+> How to refresh the build?
+
+Delete `core/build/dist`.
+
+> How do we get sourcemaps?
+
+We have two build systems, Estrella and rollup. Estrella is only run when you are doing `yarn start`. 
+
+For all other cases we use rollup, which can be run using `yarn watch-slow` in `core`. 
+
+That will not serve `browser-ui`, so you have to separately start it (go to `browser-ui` and do `yarn start` there).
+
 # Testing
 
 > Pre-commit hooks are not running. Why?
