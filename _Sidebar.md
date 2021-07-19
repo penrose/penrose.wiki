@@ -25,7 +25,6 @@
 
 - [How the Style compiler works](How-the-Style-compiler-works)
 - [A guide to the autodiff](Autodiff-guide)
-- [The Penrose API](The-Penrose-API)
 - [Labels](Labels-in-Penrose)
 
 ## Internal-only docs
