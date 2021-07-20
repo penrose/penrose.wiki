@@ -36,7 +36,7 @@ https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12
 
 ![image](https://user-images.githubusercontent.com/2762356/93973751-b71cac80-fd42-11ea-9aea-7d65c3277e21.png)
 
-* Geometry (partial): `penrose geometry-domain/pythagorean-theorem-unsugared.sub geometry-domain/euclidean-simple.sty geometry-domain/geometry.dsl`
+* Geometry (partial): `penrose geometry-domain/pythagorean-theorem-unsugared.sub geometry-domain/euclidean.sty geometry-domain/geometry.dsl`
 
 ![image](https://user-images.githubusercontent.com/2762356/99040478-36667980-2557-11eb-8a76-a1c6edf9511a.png)
 
