@@ -24,7 +24,7 @@ Run `git config --unset core.hookspath` to reset the path for hooks. Then run `y
 
 > How to run the tests automatically?
 
-Run `yarn test:watch`.
+Run `yarn test:watch` in `packages/core`.
 
 # Debugging
 
