@@ -53,22 +53,29 @@ https://www.dropbox.com/s/mjasajy55b6kozx/Screen%20Shot%202021-02-25%20at%208.12
 ![image](https://user-images.githubusercontent.com/2762356/109240978-84218d80-77a6-11eb-9c97-c2dbc6f2c74a.png)
 
 ## Molecules
+
 Run: `npx roger watch molecules/glutamine.sub molecules/molecules-basic.sty molecules/molecules.dsl`
+
 <img src="https://user-images.githubusercontent.com/77366866/123566172-50d82500-d7bf-11eb-9914-1567ca8b460a.png" height="150">
 
 For more complicated example try `molecules/caffeine.sub`.
+
 <img src="https://user-images.githubusercontent.com/77366866/123566187-5a618d00-d7bf-11eb-9d80-9d2639719402.png" height="150">
 
 Alternative styles:
 `molecules/molecules.sty`
 `molecules/molecules-elegant.sty`
+
 <img src="https://user-images.githubusercontent.com/77366866/123566214-6ea58a00-d7bf-11eb-839b-ebff16f6611d.png" height="150">
 
 ## Logic gates
+
 Run: `npx roger watch logic-circuit-domain/half-adder.sub logic-circuit-domain/distinctive-shape.sty logic-circuit-domain/logic-gates.dsl`
+
 <img src="https://user-images.githubusercontent.com/77366866/123566354-c6dc8c00-d7bf-11eb-8851-dc0b4a62c667.png" height="80">
 
 For more complicated example try `logic-circuit-domain/full-adder.sub`.
+
 <img src="https://user-images.githubusercontent.com/77366866/123566361-ce039a00-d7bf-11eb-9b9d-0bdd78936b55.png" height="170">
 
 ## Disjoint tests
