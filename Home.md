@@ -8,6 +8,6 @@ If you're interested in contributing to **the core codebase**, start here: [Cont
 
 You can find auto-generated API documentation for our system [here](https://penrose.github.io/penrose/typedoc/).
 
-If you're looking for a pure JS/NPM package, the package is [@penrose/core@develop](https://www.npmjs.com/package/@penrose/core) on NPM. Check out this [Observable notebook](https://observablehq.com/@tophtucker/hello-penrose) for example use.
+If you're looking for a pure JS/NPM package, the package is [@penrose/core@develop](https://www.npmjs.com/package/@penrose/core) on NPM. Check out this [Observable notebook](https://observablehq.com/@wodeni/hello-penrose) for example use.
 
 If you're looking for a headless/batch renderer, the package is available as [automator](https://github.com/penrose/penrose/blob/main/packages/automator/README.md) in the repo.
