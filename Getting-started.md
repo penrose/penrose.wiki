@@ -128,7 +128,7 @@ For more advanced users, you can use the following techniques to debug:
 
 # 🤝 Contributing to the Penrose platform
 
-So you want to add a new objective/constraint/computation or new shape, or look at an existing implementation, or extend the renderer (or system in general).  Many of the key source files are located in `packages/penrose/core`:
+So you want to add a new objective/constraint/computation or new shape, or look at an existing implementation, or extend the renderer (or system in general).  Many of the key source files are located in `packages/core`:
 
 * `types`: Typescript definitions of types used internally by the Penrose system.  (Note that these are of course different from types defined in a Domain program.) Changing these files will require the frontend to be rebuilt.
 * `contrib`: Contains objective/constraint definitions (in `Constraints.ts`) and function definitions (in `Functions.ts`).
