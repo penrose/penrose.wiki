@@ -265,3 +265,28 @@ canvas {
 # `maxSize` Now Requires an Explicit Maximum Size
 
 In SIGGRAPH '20, `maxSize` implicitly used the minimum of the canvas's width and height to compute the maximum size of objects constrained by `maxSize`. Since the `canvas` update described above, the interface is now `maxSize(variable, bound)`. The old functionality can be achieved by writing `maxSize(variable, min(canvas.width, canvas.height))`.
+
+# delete keyword
+
+Elements of a Style block (including shapes, constraints, and penalties) can be deleted in a later, cascading block.  This feature can be helpful for, e.g., removing visual elements for a subtype.  For instance,
+
+```
+-- by default, draw a circle for all instances of type T
+forall T x {
+   x.widget = Circle { ... }
+}
+
+-- but don't draw this circle for instances of a subtype S <: T
+forall S x {
+   delete x.widget
+}
+```
+
+Note that one must be careful not to reference deleted attributes in a later generic block.  For instance, the following block will produce an error if invoked for an instance of S:
+```
+forall T x {
+   x.newWidget = Circle {
+      center : x.widget.center -- not defined for instances of S
+   }
+}
+```
