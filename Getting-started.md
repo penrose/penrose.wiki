@@ -128,16 +128,17 @@ For more advanced users, you can use the following techniques to debug:
 
 # 🤝 Contributing to the Penrose platform
 
-So you want to add a new objective/constraint/computation or new shape, or look at an existing implementation, or extend the renderer (or system in general). The `penrose-web` directory is the place to look. Here is how our web frontend is organized:
+So you want to add a new objective/constraint/computation or new shape, or look at an existing implementation, or extend the renderer (or system in general).  Many of the key source files are located in `packages/penrose/core`:
 
-* `types/types.d.ts`: Typescript definitions of types used in our system (changing this file will require the frontend to be rebuilt)
-* `contrib`: Contains objective/constraint definitions (in `Constraints.ts`) and function definitions.
-* `shapes`: Contains shape rendering definitions in TSX (Typescript with JSX, which is basically inline HTML that is programmatically defined). Our renderer uses the shape properties, plus this file, to render a shape.
+* `types`: Typescript definitions of types used internally by the Penrose system.  (Note that these are of course different from types defined in a Domain program.) Changing these files will require the frontend to be rebuilt.
+* `contrib`: Contains objective/constraint definitions (in `Constraints.ts`) and function definitions (in `Functions.ts`).
 * `engine`: Contains the optimizer, evaluator, autodiff, and other utils. You probably don't need to change this unless you're debugging optimization.
 * `utils`: Contains various utils. If you're trying to add a utility function, you probably want `OtherUtils.ts`.
-* `inspector`: Contains code for the frontend inspector. If you want to extend the system with new visual debugging support, do it here.
 
-Shape definitions and sampling are still contained in our Haskell backend in `src/Penrose/Shapes.hs`. 
+Other important directories:
+
+* `packages/penrose/core/build/dist/renderer/`: Contains shape rendering definitions in TSX (Typescript with JSX, which is basically inline HTML that is programmatically defined). Our renderer uses the shape properties, plus this file, to render a shape.
+* `packages/browser-ui/src/inspector`: Contains code for the frontend inspector. If you want to extend the system with new visual debugging support, do it here. 
 
 ## Writing new objectives/constraints/computations
 
