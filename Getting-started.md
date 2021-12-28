@@ -137,7 +137,7 @@ So you want to add a new objective/constraint/computation or new shape, or look 
 
 Other important directories:
 
-* `packages/penrose/core/build/dist/renderer/`: Contains shape rendering definitions in TSX (Typescript with JSX, which is basically inline HTML that is programmatically defined). Our renderer uses the shape properties, plus this file, to render a shape.
+* `packages/core/src/renderer/`: Contains shape rendering definitions in Typescript. Our renderer uses the shape properties, plus this file, to render a shape.
 * `packages/browser-ui/src/inspector`: Contains code for the frontend inspector. If you want to extend the system with new visual debugging support, do it here. 
 
 ## Writing new objectives/constraints/computations
