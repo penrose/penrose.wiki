@@ -12,3 +12,57 @@ The current list of functions can be found in `packages/core/src/contrib/Functio
 Any function added to any of the dictionaries is available to call in Style by its name.
 
 <!-- TODO: Write about the types, etc needed. -->
+
+## Math functions
+
+Most of the functions found in the [JavaScript Math object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) can also be used in Style.  Some minor differences noted below.
+
+| JavaScript  | Style        | Notes
+|-------------|--------------|-------
+| `abs(x)`    | `abs(x)`     |
+| `acos(x)`   | `acos(x)`    |
+| `acosh(x)`  | `acosh(x)`   |
+| `asin(x)`   | `asin(x)`    |
+| `asinh(x)`  | `asinh(x)`   |
+| `atan(x)`   | `atan(x)`    |
+| `atan2(y,x)`| `atan2(y,x)` |
+| `atanh(x)`  | `atanh(x)`   |
+| `cbrt(x)`   | `cbrt(x)`    |
+| `ceil(x)`   | `ceil(x)`    | Derivative is zero almost everywhere.
+| `cos(x)`    | `cos(x)`     |
+| `cosh(x)`   | `cosh(x)`    |
+| `exp(x)`    | `exp(x)`     |
+| `expm1(x)`  | `expm1(x)`   |
+| `floor(x)`  | `floor(x)`   | Derivative is zero almost everywhere.
+| `hypot(v)`  | `norm(v)`    | Operates on a vector `v`. Not implemented using JavaScript `Math.hypot()`.
+| `log(x)`    | `log(x)`     | Named `ln` in `Autodiff.ts` (to avoid a name conflict), but is still named in Style.
+| `log2(x)`   | `log2(x)`    |
+| `log10(x)`  | `log10(x)`   |
+| `log1p(x)`  | `log1p(x)`   |
+| `max(x,...)`| `max(x,y)`   |
+| `min(x,...)`| `min(x,y)`   |
+| `pow(x, y)` | `pow(x, y)`  |
+| `random()`  | NA           | Can't differentiate, and semantics are unclear for a Style program.
+| `round(x)`  | `round(x)`   | Derivative is zero almost everywhere.
+| `sign(x)`   | `sign(x)`    | Derivative is zero almost everywhere.
+| `sin(x)`    | `sin(x)`     |
+| `sinh(x)`   | `sinh(x)`    |
+| `sqrt(x)`   | `sqrt(x)`    |
+| `tan(x)`    | `tan(x)`     |
+| `tanh(x)`   | `tanh(x)`    |
+| `trunc(x)`  | `trunc(x)`   | Derivative is zero almost everywhere.
+
+JavaScript Math also provides some standard mathematical constants; in Style math constants are provided by static functions.
+
+| JavaScript  | Style      | Notes
+|-------------|------------|-------
+| `E`         | `MathE()`  |
+| `LN2`       | NA         | Can be computed in Style via `log(2.)`.
+| `LN10`      | NA         | Can be computed in Style via `log(10.)`.
+| `LOG2E`     | NA         | Can be computed in Style via `log2(MathE())`.
+| `LOG10E`    | NA         | Can be computed in Style via `log10(MathE())`.
+| `PI`        | `MathPI()` |
+| `SQRT1_2`   | NA         | Can be computed in Style via `sqrt(.5)`.
+| `SQRT2`     | NA         | Can be computed in Style via `sqrt(2.)`.
+
+
