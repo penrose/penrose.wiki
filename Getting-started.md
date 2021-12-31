@@ -219,8 +219,6 @@ Here is an [end-to-end example](https://github.com/penrose/penrose/pull/549/file
 
 ## Documentation
 
-You can find auto-generated documentation for our system [here](https://penrose.github.io/penrose/).
-
 If you add new functions in our system libraries, please also write a brief description of its inputs, outputs, and purpose. Please write comments in `typedoc` syntax right above your function's definition, [as described on this page](https://typedoc.org/guides/doccomments/).
 
 ## Tests
