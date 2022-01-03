@@ -1,8 +1,21 @@
-This page documents features of the Style language not written up in the SIGGRAPH '20 paper, as well as changes made to the Style language since the publication of that paper.
+This page documents features of Penrose Domain schemas and the Substance and Style languages not written up in the SIGGRAPH '20 paper, as well as changes made to these languages since the publication of our paper.
 
-For an example of all the new features in action, check out `linear-algebra-domain/linear-algebra-paper-simple.sty`. 
+# Domain schemas
 
-# Ints vs. floats
+Subtype relationships can now be expressed using the following syntax:
+```
+type T
+type S <: T -- declares that S is a subtype of T
+```
+
+The constructor syntax has been changed; it now looks like this:
+```
+constructor MyConstructor( Type1 x1, Type2 x2, ... ) -> ConstructedType
+```
+
+# The Style language
+
+## Ints vs. floats
 
 Style supports ints and floats, but ints will *not* be automatically converted to floats. If an int is passed when a float is expected, you will get a runtime error. So, something like this is not valid:
 
@@ -20,7 +33,7 @@ Set X {
 }
 ```
 
-# Local variables
+## Local variables
 
 A local variable is not attached to a Substance object, and so cannot be referred to by any other block that brings a Substance object in scope. Variables only live in the scope of the block and can have names reused in following blocks.
 
@@ -58,7 +71,7 @@ Set `A` {
 }
 ```
 
-# Vectors and matrices
+## Vectors and matrices
 
 Style supports new "graphics types" (vectors and matrices). These currently can only be 2D vectors or 2x2 matrices.
 
@@ -80,7 +93,7 @@ x = (1., 2.)
 B = (x,x,) // vector-to-row constructor for matrix
 ```
 
-## Functions
+### Functions
 
 Vectors have setters and getters for the relevant coordinates (`v[0]` or `v[1]`).
 
@@ -97,7 +110,7 @@ The following convenience functions for vectors have syntactic sugar:
 * `+`, `-` (vector-vector ops)
 * `*`, `/` (scalar-vector ops)
 
-## Properties
+### Properties
 
 2D vectors are also be used natively as the representation for shapes' coordinates (`start`, `end`, and `center`), with the appropriate getters and setters (e.g. `A.shape.end[0]`). Example:
 
@@ -113,7 +126,7 @@ forall VectorSpace U {               -- LinearAlgebra.sty
 }
 ```
 
-# Optional type annotations
+## Optional type annotations
 
 Style supports optional type annotations on local variables and paths, e.g.
 
@@ -144,7 +157,7 @@ The list of supported Style types is:
 
 It's an error if you name a variable/path something that conflicts with a type name (e.g. `U.shape` is no longer allowed).
 
-# Specifying a custom initialization value for varying variables
+## Specifying a custom initialization value for varying variables
 
 If you want to declare a variable as varying and initialize it at a constant float value, you can do it with `VARYING_INIT(i)` (where `i` is the float value you want). Example use:
 
@@ -159,7 +172,7 @@ Vertex V {
 
 This can only be used by itself in either fields or vectors, not in expressions (e.g. `VARYING_INIT(i) + VARYING_INIT(j)` is not allowed).
 
-# Configurable Canvas Dimensions
+## Configurable Canvas Dimensions
 
 In SIGGRAPH '20 the dimensions of the output SVG canvas were hardcoded to 800x700 pixels. The canvas width and height are now configurable by specifying numeric literal `width` and `height` values in the `canvas` namespace like so:
 ```
@@ -262,11 +275,11 @@ canvas {
 ```
 **Error:** Canvas width must be a numeric literal, but it has type Vector.
 
-# `maxSize` Now Requires an Explicit Maximum Size
+## `maxSize` Now Requires an Explicit Maximum Size
 
 In SIGGRAPH '20, `maxSize` implicitly used the minimum of the canvas's width and height to compute the maximum size of objects constrained by `maxSize`. Since the `canvas` update described above, the interface is now `maxSize(variable, bound)`. The old functionality can be achieved by writing `maxSize(variable, min(canvas.width, canvas.height))`.
 
-# delete keyword
+## delete keyword
 
 Elements of a Style block (including shapes, constraints, and penalties) can be deleted in a later, cascading block.  This feature can be helpful for, e.g., removing visual elements for a subtype.  For instance,
 
