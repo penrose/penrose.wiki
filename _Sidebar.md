@@ -11,7 +11,7 @@
 - [Shape library](Shape-library)
 - [Function library](Function-library)
 - [A guide to the autodiff](Autodiff-guide)
-- [Language Specification](Style-language-spec)
+- [Language Specification](Language Specification)
 - [Releases](Releases)
 
 ## For the contributor
