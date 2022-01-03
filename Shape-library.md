@@ -1,10 +1,10 @@
-The system currently supports these kinds of shapes: circles, ellipses, SVG paths, lines (with optional arrowheads), rectangles, squares, images, text, and callouts.
+The system currently supports these kinds of shapes: circles, ellipses, SVG paths, lines (with optional arrowheads), rectangles, squares, images, text, equations, and callouts.
 
 Don't see your desired shape here? [Add a new shape.](https://github.com/penrose/penrose/wiki/Getting-started#adding-a-new-shape)
 
 Note that the system is constantly evolving and this page may be out of date. The canonical reference is `ShapeDef.ts`. 
 
-Some of the shape definitions have been changed to use vector properties, so the images may not be accurate; the text is the most up-to-date version. All `Vector`s are 2D vectors.
+Some of the shape definitions have been changed to use vector properties, so the images may not be accurate; the textual description is the most up-to-date version. In particular, the `vec2` type describes a 2D vector `u`, whose scalar components can be accessed via `u[0]` and `u[1]`.
 
 <!-- Some things to document for each shape: -->
 <!-- * concrete example of making the particular shape in Style, and what it looks like when rendered -->
@@ -22,7 +22,7 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property     | Type    |
 | ------------ | ------- |
-| `center`     | vector  |
+| `center`     | vec2    |
 | `r`          | float   |
 | `strokeWidth`| float   |
 | `strokeStyle`| string  |
@@ -35,7 +35,7 @@ Some of the shape definitions have been changed to use vector properties, so the
 
 | Property      | Type    |
 | ------------- | ------- |
-| `center`      | vector  |
+| `center`      | vec2    |
 | `rx`          | float   |
 | `ry`          | float   |
 | `strokeWidth` | float   |
@@ -43,13 +43,15 @@ Some of the shape definitions have been changed to use vector properties, so the
 | `strokeColor` | color   |
 | `color`       | color   | 
 
-## Text
+## Equation
+
+An `Equation` is used to typeset mathematical expressions.  It assumes that the `string` field corresponds to a math mode TeX expression, and uses MathJax to render this string.  Note that ordinary (non-math) text can be drawn via the `Text` shape.
 
 ![image](assets/text.png)
 
 | Property      | Type    |
 | ------------- | ------- |
-| `center`      | vector  |
+| `center`      | vec2    |
 | `w`           | float   |
 | `h`           | float   |
 | `string`      | string (e.g. `X.label`)  |
@@ -61,8 +63,8 @@ Some of the shape definitions have been changed to use vector properties, so the
 | Property      | Type    |
 | ------------- | ------- |
 | `style`       | string  |
-| `start`       | vector  | 
-| `end`         | vector  |
+| `start`       | vec2    | 
+| `end`         | vec2    |
 | `rotation`    | float   |
 | `thickness`   | float   |
 | `color`       | color   | 
@@ -76,8 +78,8 @@ Some of the shape definitions have been changed to use vector properties, so the
 | `style`       | string  |
 | `effect`      | string  |
 | `arrowheadStyle`| string (`"arrowhead-1", "arrowhead-2"`)  | 
-| `start`       | vector  | 
-| `end`         | vector  |
+| `start`       | vec2    | 
+| `end`         | vec2    |
 | `strokeWidth` | float   |
 | `thickness`   | float   |
 | `arrowheadSize`| float  |
@@ -109,8 +111,8 @@ In your style program, to render each of the following types of SVG commands, pa
 | `style`       | string  |
 | `stroke`      | string  |
 | `arrowheadStyle` | string (`"arrowhead-1", "arrowhead-2"`)  | 
-| `start`       | vector  | 
-| `end`         | vector  |
+| `start`       | vec2    | 
+| `end`         | vec2    |
 | `thickness`   | float   |
 | `arrowheadSize`  | float |
 | `color`          | color | 
@@ -125,7 +127,7 @@ In your style program, to render each of the following types of SVG commands, pa
 | ------------- | ------- |
 | `style`       | string  |
 | `strokeStyle` | string  |
-| `center`      | vector  |
+| `center`      | vec2    |
 | `w`           | float   |
 | `h`           | float   |
 | `strokeWidth` | float   |
@@ -141,7 +143,7 @@ In your style program, to render each of the following types of SVG commands, pa
 | ------------- | ------- |
 | `style`       | string  |
 | `strokeStyle` | string  |
-| `center`      | vector  |
+| `center`      | vec2    |
 | `side`        | float   |
 | `strokeWidth` | float   |
 | `color`       | color   | 
@@ -156,7 +158,7 @@ In your style program, to render each of the following types of SVG commands, pa
 | `style`    | string  |
 | `stroke`   | string  |
 | `path`     | string  |
-| `center`   | vector  |
+| `center`   | vec2    |
 | `w`        | float   |
 | `h`        | float   |
 | `opacity`  | float   |
