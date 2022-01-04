@@ -91,6 +91,22 @@ An `Equation` is used to typeset mathematical expressions.  It assumes that the 
 | `arrowheadStyle` | string (`"arrowhead-1", "arrowhead-2"`)  | 
 | `arrowheadSize`  | scalar  |
 
+## Polygon
+
+| Property          | Type   |
+| ------------------|--------|
+| `points`          | string (e.g., `((1.,2.), (3.,4.), (5.,6))` ​|
+| `cx`              | scalar | 
+| `cy`              | scalar |
+| `scale`           | scalar |
+| `color`           | color  | 
+| `strokeColor`     | color  |
+| `strokeAlpha`     | scalar |
+| `strokeWidth`     | scalar |
+| `strokeDashArray` | string |
+| `strokeStyle`     | string |
+| `strokeLineCap`   | string |
+
 ## Path
 
 | Property      | Type    |
