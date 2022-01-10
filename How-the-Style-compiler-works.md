@@ -18,7 +18,7 @@ NOTE: we will sometimes refer to the "optimization functions," which denotes the
 
 A pair of a Substance and Style program is turned into a translation with the following type:
 
-```
+```haskell
 data Translation a = Trans { trMap     :: M.Map Name (FieldDict a),
                               warnings :: [Warning] }
 ```
@@ -27,7 +27,7 @@ Again, see the design paper for a more full description of the translation.
 
 Here are the rest of the relevant types:
 
-```
+```haskell
 type Field = String
 data FieldDict a = M.Map Field (FieldExpr a)
 
