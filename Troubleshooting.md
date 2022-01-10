@@ -2,7 +2,7 @@
 
 > How to refresh the build?
 
-Delete `core/build/dist`.
+Run `yarn clean`, which deletes `node_modules` and `build` folders in all packages.
 
 > How do we get sourcemaps?
 
