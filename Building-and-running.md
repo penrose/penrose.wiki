@@ -1,10 +1,9 @@
-## Building
+## Installation
 1. Clone [this repository](https://github.com/penrose/penrose).
     * If you are unfamiliar with GitHub. See these [instructions for cloning GitHub repositories](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).
 2. Prerequisites: [Node](https://nodejs.org/en/) v12+ and [Yarn](https://classic.yarnpkg.com/en/docs/install)
     - On Mac, run `brew install node` to install Node and `npm install --global yarn` to install yarn.
 3. In the project root directory, run `yarn` to install all dependencies.
-4. In the same directory, run `yarn build` to build all Penrose packages.
 
 ## Running
 1. Run `yarn start` in the root of the repository in your local file system. Open `http://localhost:3000/` in your browser:
@@ -21,3 +20,7 @@ You should see something like this.
 You should see something like this in your browser window.
 
 6. Click the `autostep` button to optimize your diagram. 
+
+## Production build
+
+In the project root directory, run `yarn build` to build all Penrose packages.
