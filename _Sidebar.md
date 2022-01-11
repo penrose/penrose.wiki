@@ -7,11 +7,11 @@
 - [Getting started](Getting-started)
 - [Building and running](Building-and-running)
 - [Example diagrams](Example-diagrams)
-- [Syntax highlighting](Syntax-highlighting)
+- [Language specification](Language-Specification)
 - [Shape library](Shape-library)
 - [Function library](Function-library)
+- [Syntax highlighting](Syntax-highlighting)
 - [A guide to the autodiff](Autodiff-guide)
-- [Language specification](Language-Specification)
 - [Releases](Releases)
 
 ## For the contributor
