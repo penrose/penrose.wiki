@@ -182,6 +182,44 @@ canvas {
 }
 ```
 
+## Label selectors
+
+It is now possible to check whether a Substance object has been assigned a label in a Style selector.  This kind of selector can be useful for, e.g., conditionally drawing label text.  For instance, you can write a Style rule of the form
+```
+forall Point p
+where p has label {
+   p.labelText = Text {
+      string: p.label
+      center: (?,?)
+   }
+   p.labelBox = Rectangle {
+      center: p.labelText.center
+   }
+}
+```
+This rule will display the label and draw a rectangle around it, but only if `p` was assigned a label in the `.sub` program.
+
+### Math and text labels
+
+Label selectors can be refined by checking whether a math or text label was specified in the Substance program.  Such selectors can be useful for conditionally typesetting labels using either an `Equation` shape, which typesets TeX formulas via, [MathJax](https://www.mathjax.org/), or a `Text` shape, which typesets text via an [SVG text element](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/text).  A math label is a TeX string delimited by dollar signs, e.g.,
+```
+Label p $p_0$
+```
+whereas a text label is a plain-text string delimited by double quotes, e.g.,
+```
+Label p "a point"
+```
+In Style, these two different label types can be matched using the selectors
+```
+where p has math label
+```
+and
+```
+where p has text label
+```
+respectively.
+
+
 **Canvas dimensions *must* be defined in Style or else the Penrose compiler will throw an error.**
 
 Other than these fields' effects on the output canvas's dimensions and their restriction to numeric literals, the `canvas` namespace acts like any other namespace: you can define the namespace anywhere in the program; you can override the fields; and you can add other fields to the namespace without any special restrictions.
