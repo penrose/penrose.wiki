@@ -35,7 +35,7 @@ Most of the functions found in the [JavaScript Math object](https://developer.mo
 | `expm1(x)`  | `expm1(x)`   |
 | `floor(x)`  | `floor(x)`   | Derivative is zero almost everywhere.
 | `hypot(v)`  | `norm(v)`    | Operates on a vector `v`. Not implemented using JavaScript `Math.hypot()`.
-| `log(x)`    | `log(x)`     | Named `ln` in `Autodiff.ts` (to avoid a name conflict), but is still named in Style.
+| `log(x)`    | `log(x)`     | Named `ln` in `Autodiff.ts` (to avoid a name conflict), but is still named log in Style.
 | `log2(x)`   | `log2(x)`    |
 | `log10(x)`  | `log10(x)`   |
 | `log1p(x)`  | `log1p(x)`   |
