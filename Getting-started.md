@@ -34,7 +34,7 @@ If you're already very comfortable with writing code (especially graphics code),
 
 Now that you've gotten a skeleton project set up, you're ready to write Domain, Substance, and Style programs in them. We call a group of these programs that can be used together a "triple."
 
-For a quick overview of these languages, check out our the SIGGRAPH video (6:30-11:30) and paper (sections 3 and 5) [here](http://penrose.ink/siggraph20).
+For a quick overview of these languages, check out our the [SIGGRAPH video from 6:30-11:30](https://youtu.be/OyD4LIv2PDc?t=387) and [SIGGRAPH paper, Sections 3 and 5](https://penrose.ink/media/Penrose_SIGGRAPH2020a.pdf).
 
 For other working example triples, see [Example diagrams](Example-diagrams). (These can all be run in our system, though note they may have TODOs, cryptic comments, etc.)
 
