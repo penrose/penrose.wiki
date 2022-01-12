@@ -12,6 +12,15 @@ For all other cases we use rollup, which can be run using `yarn watch-slow` in `
 
 That will not serve `browser-ui`, so you have to separately start it (go to `browser-ui` and do `yarn start` there).
 
+> What to do if I have a build problem (e.g. the CI fails due to the build)?
+
+Try `yarn clean` then the usual sequence of commands (`yarn; yarn run build; yarn start`).
+
+> What to do if I'm getting errors about `node-pre-gyp` after running `yarn`?
+
+`@penrose/automator` depends on `node-canvas`, which requires Cairo. As suggested [here](https://github.com/Automattic/node-canvas/issues/1733#issuecomment-761703018), run `brew install pkg-config cairo pango libpng jpeg giflib librsvg` to install Cairo and then run `yarn`.
+
+
 # Testing
 
 > Pre-commit hooks are not running. Why?
@@ -48,8 +57,3 @@ If you use a package that involves the DOM, you probably want the `react` versio
 
 Import into `core/index.ts` and export from there again, then import into your project.
 
-# Dealing with build problems
-
-> What to do if I have a build problem (e.g. my pre-commit hook fails due to the build)?
-
-Try `yarn clean` then the usual sequence of commands (`yarn; yarn run build; yarn start`).
