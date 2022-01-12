@@ -218,30 +218,6 @@ In your style program, to render each of the following types of SVG commands, pa
 | `opacity`  | scalar  |
 | `rotation` | scalar  |
 
-## Callout
-
-A callout supports the following parameters:
-
-![image](https://user-images.githubusercontent.com/2762356/119081532-23cb7200-b9ca-11eb-870e-8094711eb520.png)
-
-| Property      | Type    |
-| ------------- | ------- |
-| `anchor` | `vec2` (the black dot) |
-| `center` | `vec2` (center of the contents) |
-| `w` | `scalar` (width of the contents) |
-| `h` | `scalar` (height of the contents) |
-| `color` | `color` (fill color) |
-| `padding` | `scalar` (padding around the contents, in pixels) |
-| `strokeWidth` | `scalar` |
-| `strokeColor` | `color` |
-
-For best results, make sure that the anchor distance is less than ~`300` from the center. You can use a constraint to do so:
-
-```
-dist = norm(n.callout.center - n.anchor.center)
-ensure lessThan(dist, 300.)
-```
-<!-- # TODO -->
 
 <!-- - Generate docs automatically from Shapes or list of tsx files -->
 <!-- - Document how properties are initialized or sampled (per type and per specific shape) -->
