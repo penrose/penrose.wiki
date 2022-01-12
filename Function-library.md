@@ -6,11 +6,13 @@ For the most up-to-date list of objectives, constraints, and functions, see thes
 * [Autodiff Functions](https://penrose.github.io/penrose/typedoc/modules/_engine_autodifffunctions_.html) — low-level differentiable functions (needed only if you are trying to add Style constraints or objectives to the system itself)
 
 Note that constraints/objectives may be exact for common shapes, and use approximations for less common shape combinations.  For instance, the statement `ensure disjoint( shape1, shape2 )` will exactly prevent overlap for the following pairs (as can be seen [here](https://github.com/penrose/penrose/blob/7552b75/packages/core/src/contrib/Constraints.ts#L162)):
+
 * Line-Line
 * Circle-Circle
 * Polygon-Polygon
 * Rectangle-Circle
 * Circle-Line
+
 where "Rectangle" really means any rectangle-like shape (e.g., a text box), and similarly for "Line."  For other shape combinations (such as complex Bézier paths), Penrose currently just enforces that their bounding boxes do not overlap.  This list is constantly changing/improving—the source linked to above provides the most updated reference.
 
 ## Math functions
