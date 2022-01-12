@@ -44,7 +44,7 @@ Notice that this definition, the `center:` attribute of the circle is not set.  
 | `strokeWidth`| scalar  |
 | `strokeStyle`| string  |
 | `strokeColor`| color   |
-| `color`      | color   | 
+| `fillColor`  | color   | 
 
 ## Ellipse
 
@@ -58,7 +58,7 @@ Notice that this definition, the `center:` attribute of the circle is not set.  
 | `strokeWidth` | scalar  |
 | `strokeStyle` | string  |
 | `strokeColor` | color   |
-| `color`       | color   | 
+| `fillColor`   | color   | 
 
 ## Text
 
@@ -72,7 +72,7 @@ A `Text` shape is used to display plain text; see `Equation` for mathematical ex
 | ------------- | ------- |
 | `center`      | vec2    |
 | `string`      | string (e.g. `X.label` or "text")  |
-| `color`       | color   | 
+| `fillColor`   | color   | 
 | `strokeWidth` | scalar  |
 | `strokeStyle` | string  |
 | `strokeColor` | color   |
@@ -97,7 +97,7 @@ An `Equation` is used to typeset mathematical expressions.  It assumes that the 
 | `h`           | scalar  |
 | `string`      | string (e.g. `X.label` or "text")  |
 | `fontSize`    | string (`"12pt"`) |
-| `color`       | color   | 
+| `fillColor`   | color   | 
 
 ## Arrow
 
@@ -108,7 +108,7 @@ An `Equation` is used to typeset mathematical expressions.  It assumes that the 
 | `end`         | vec2    |
 | `rotation`    | scalar  |
 | `thickness`   | scalar  |
-| `color`       | color   | 
+| `fillColor`   | color   | 
 | `arrowheadStyle` | string (`"arrowhead-1", "arrowhead-2"`)  | 
 | `arrowheadSize`  | scalar  |
 
@@ -117,7 +117,7 @@ An `Equation` is used to typeset mathematical expressions.  It assumes that the 
 | Property          | Type   |
 | ------------------|--------|
 | `points`          | string (e.g., `((1.,2.), (3.,4.), (5.,6))` ​|
-| `color`           | color  | 
+| `fillColor`       | color  | 
 | `strokeColor`     | color  |
 | `strokeAlpha`     | scalar |
 | `strokeWidth`     | scalar |
@@ -137,8 +137,7 @@ An `Equation` is used to typeset mathematical expressions.  It assumes that the 
 | `strokeWidth` | scalar  |
 | `thickness`   | scalar  |
 | `arrowheadSize`| scalar  |
-| `color`       | color   | 
-| `fill`        | color   | 
+| `fillColor`   | color   | 
 | `pathData`    | pathdata          |
 | `leftArrowhead` | bool | 
 | `rightArrowhead`| bool | 
@@ -169,7 +168,7 @@ In your style program, to render each of the following types of SVG commands, pa
 | `end`         | vec2    |
 | `thickness`   | scalar  |
 | `arrowheadSize`  | scalar |
-| `color`          | color | 
+| `fillColor`      | color | 
 | `leftArrowhead`  | bool  | 
 | `rightArrowhead` | bool  | 
 
@@ -185,7 +184,7 @@ In your style program, to render each of the following types of SVG commands, pa
 | `w`           | scalar  |
 | `h`           | scalar  |
 | `strokeWidth` | scalar  |
-| `color`       | color   | 
+| `fillColor`   | color   | 
 | `strokeColor` | color   | 
 
 
@@ -200,8 +199,8 @@ In your style program, to render each of the following types of SVG commands, pa
 | `center`      | vec2    |
 | `side`        | scalar  |
 | `strokeWidth` | scalar  |
-| `color`       | color   | 
 | `strokeColor` | color   | 
+| `fillColor`   | color   | 
 
 ## Image
 
