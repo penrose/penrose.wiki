@@ -8,7 +8,7 @@
 - [Building and running](Building-and-running)
 - [Example diagrams](Example-diagrams)
 - [Language specification](Language-Specification)
-- [Style shape library](Shape-shape-library)
+- [Style shape library](Style-shape-library)
 - [Style function library](Style-function-library)
 - [Syntax highlighting](Syntax-highlighting)
 - [A guide to the autodiff](Autodiff-guide)
