@@ -3,6 +3,7 @@
     * If you are unfamiliar with GitHub. See these [instructions for cloning GitHub repositories](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).
 2. Prerequisites: [Node](https://nodejs.org/en/) v12+ and [Yarn](https://classic.yarnpkg.com/en/docs/install)
     - On Mac, run `brew install node` to install Node and `npm install --global yarn` to install yarn.
+    - For M1 MacBooks, `node-canvas` (one of `@penrose/automator`'s dependencies) requires some native packages to be installed first. Run `brew install pkg-config cairo pango libpng jpeg giflib librsvg` before running `yarn`.
 3. In the project root directory, run `yarn` to install all dependencies.
 
 ## Running
