@@ -1,10 +1,27 @@
-Style currently supports a variety of shapes, listed below. Note that the system is constantly evolving and this page may be out of date.  Updated attributes for individual shapes can be found in the individual `Shapes.ts` files in the [`/shapes` subdirectory](https://github.com/penrose/penrose/tree/main/packages/core/src/shapes).
+Style currently supports a variety of shapes, listed below. Note that the system is constantly evolving and this page may be out of date.  Updated attributes for individual shapes can be found in the individual `Shapes.ts` files in the [`/shapes` subdirectory](https://github.com/penrose/penrose/tree/main/packages/core/src/shapes).  Note that in the attribute lists below, the `vec2` type describes a 2D vector `u`, whose scalar components can be accessed via `u[0]` and `u[1]`.
 
 **Note:** stay tuned for automatically generated shape documentation, coming soon.
 
-Note that in the attribute lists below, the `vec2` type describes a 2D vector `u`, whose scalar components can be accessed via `u[0]` and `u[1]`.
+### Using shapes in Style
 
-Don't see your desired shape here? [Add a new shape.](https://github.com/penrose/penrose/wiki/Getting-started#adding-a-new-shape)
+In Style, a shape instance is declared inside a rule using a statement of the form
+```
+x.myShape = Shape {
+   attribute1: value1
+   attribute2: value2
+   ...
+}
+```
+For instance, to associate all Substance objects `x` of type `Point` with a red circle of radius 5, you would write
+```
+forall Point x {
+   x.myCircle = Circle {
+      radius: 5
+      fillColor: rgba(1,0,0,1)
+   }
+}   
+```
+Notice that this definition, the `center:` attribute of the circle is not set.  Undefined parameters like these will be automatically optimized by Penrose.
 
 <!-- Some things to document for each shape: -->
 <!-- * concrete example of making the particular shape in Style, and what it looks like when rendered -->
