@@ -1,4 +1,8 @@
-Style currently supports a variety of shapes, listed below. Note that the system is constantly evolving and this page may be out of date. The canonical reference is `ShapeDef.ts`.  Note that the `vec2` type describes a 2D vector `u`, whose scalar components can be accessed via `u[0]` and `u[1]`.
+Style currently supports a variety of shapes, listed below. Note that the system is constantly evolving and this page may be out of date. The canonical reference is the [renderer shape map](https://penrose.github.io/penrose/typedoc/modules/_renderer_shapemap_.html).  Updated attributes for individual shapes can be found in the individual `Shapes.ts` files in the [`/shapes` subdirectory](https://github.com/penrose/penrose/tree/main/packages/core/src/shapes).
+
+**Note:** stay tuned for automatically generated shape documentation, coming soon.
+
+Note that in the attribute lists below, the `vec2` type describes a 2D vector `u`, whose scalar components can be accessed via `u[0]` and `u[1]`.
 
 Don't see your desired shape here? [Add a new shape.](https://github.com/penrose/penrose/wiki/Getting-started#adding-a-new-shape)
 
