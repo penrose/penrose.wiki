@@ -35,6 +35,7 @@ When your work is ready for review:
 * Add `fix:` or `feat:` to the PR title depending on whether it's a fix or feature. We follow [conventional commit guidelines](https://www.conventionalcommits.org/en/v1.0.0/) in our repo.
 * Document your changes in the PR's README (including *specific paths for reproducing different examples*, and the issue number(s))
 * Make sure the system passes the regression tests
+* Run [Prettier](https://prettier.io/) via `yarn format` in the repository root
 * Request review from the relevant person
 * When your PR is approved, follow [this procedure](https://github.com/penrose/penrose/wiki/Workflow-for-merging-a-branch) for merging
 
