@@ -1,6 +1,6 @@
 Welcome to the Penrose wiki! For a general overview of Penrose, check out our SIGGRAPH video and paper [here](http://penrose.ink/siggraph20.html).
 
-If you're interested in learning to make diagrams in Penrose, check out our tutorial: [Penrose tutorial](https://penrose.gitbook.io/penrose/)
+If you're interested in learning to make diagrams in Penrose, check out our tutorial: [Penrose tutorial](https://penrose-saurus.netlify.app/docs/tutorial/welcome)
 
 If you're interested in contributing **a new domain**, start here: [Getting started](Getting-started)
 
