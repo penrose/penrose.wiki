@@ -1,4 +1,4 @@
-Welcome to the Penrose wiki! For a general overview of Penrose, check out our SIGGRAPH video and paper [here](http://penrose.ink/siggraph20).
+Welcome to the Penrose wiki! For a general overview of Penrose, check out our SIGGRAPH video and paper [here](http://penrose.ink/siggraph20.html).
 
 If you're interested in learning to make diagrams in Penrose, check out our tutorial: [Penrose tutorial](https://penrose.gitbook.io/penrose/)
 
