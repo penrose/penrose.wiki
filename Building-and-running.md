@@ -8,16 +8,16 @@
 
 ## Running
 1. Run `yarn start` in the root of the repository in your local file system. 
-  * If `yarn start` fails with errors in `@penrose/browser-ui` the first time, running `yarn start` again will fix this issue. 
-1. Open `http://localhost:3000/` in your browser:
+     * If `yarn start` fails with errors in `@penrose/browser-ui` the first time, running `yarn start` again will fix this issue. 
+2. Open `http://localhost:3000/` in your browser. You should see something like this:
 
 ![Yarn start](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/yarn_start.png)
-You should see something like this. 
+
  
-1. Open another terminal window and navigate to the project root directory. 
-1. Navigate to the `examples/set-theory-domain` subdirectory of the repository root.
-1. Run `npx roger watch nested.sub venn.sty setTheory.dsl`.
-1. Click the reconnect button, and voilà!✨ See the results in your browser.
+3. Open another terminal window and navigate to the project root directory. 
+4. Navigate to the `examples/set-theory-domain` subdirectory of the repository root.
+5. Run `npx roger watch nested.sub venn.sty setTheory.dsl`.
+6. Click the reconnect button, and voilà!✨ See the results in your browser.
 
 ![Building and running interface](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/running.png)
 You should see something like this in your browser window.
