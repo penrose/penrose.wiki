@@ -5,7 +5,7 @@ We use typedoc. To generate docs locally, run in `penrose-web`:
 * `typedoc --mode modules --out docs src --includeDeclarations --ignoreCompilerErrors --exclude "**/*__*/**" --exclude "**/*.test.tsx" --exclude "**/node_modules/**"`
 * `npx serve docs`
 
-Docs are auto-served [here](https://penrose.github.io/penrose/) by CircleCI on every push to `master`.
+Docs are auto-served [here](https://penrose.github.io/penrose/) by GitHub Actions on every push to `master`.
 
 * TODO: We should have an `npm run docs` command too.
 
@@ -15,10 +15,10 @@ Penrose uses [haddock](https://www.haskell.org/haddock/doc/html/index.html) to a
 
 ## Generating HTML Documentation Site
 
-- If you use `cabal`: 
+- If you use `cabal`:
 ```shell
-cabal haddock --hyperlink-source --executables  
-              --html-location='http://hackage.haskell.org/package/penrose/docs'  
+cabal haddock --hyperlink-source --executables
+              --html-location='http://hackage.haskell.org/package/penrose/docs'
               --haddock-options=--no-print-missing-docs
 ```
   - If you use `stack`: Note that you have to make sure `src` is clean and in sync with `upstream` because it will parse all `.hs` files in `src` even if they are untracked. You can run the following command or execute [`script/mkdoc.sh`](https://github.com/penrose/penrose/blob/master/scripts/mkdoc.sh)
@@ -27,5 +27,3 @@ stack exec -- haddock --html src/*.hs  --hyperlinked-source --odir=dist/docs
 ```
 - After the generation, `haddock` would report a path to `index.html` of the documentation site relative to `TOP`
 - By default, all top-level functions will appear in the documentation page. Adding `{-# OPTIONS_HADDOCK prune #-}` will hide undocumented ones and only show documented ones.
-
-
