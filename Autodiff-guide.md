@@ -32,7 +32,7 @@ Here's an example of a constraint written using the autodiff.
 We might want to constrain one circle `s1` to be smaller than another circle `s2` by some amount `offset`. In math, we would require that `r1 - r2 > offset`. An inequality constraint needs to be written in the form `p(x) > 0`, since we penalize the amount the constraint is greater than `0`. So, this constraint is written as `r1 - r2 - offset > 0`, or `p(r1, r2) = r1 - r2 - offset`. Let's say we want the offset to be some function of the larger circle's radius, say `0.4 * r2`. That penalty is written as the following constraint function:
 
 
-```
+```typescript
 smallerThan: ([t1, s1]: [string, any], [t2, s2]: [string, any]) => {
   // s1 is smaller than s2
   const offset = mul(varOf(0.4), s2.r.contents);
@@ -105,7 +105,7 @@ For example, let's say we're working with this program triple:
 
 To print some quantities in the objective `centerArrow`, we wrapped some variables in `debug` as below:
 
-```
+```typescript
   centerArrow: ([t1, arr]: [string, any], [t2, text1]: [string, any], [t3, text2]: [string, any]): VarAD => {
     const spacing = debug(varOf(1.1)); // NOTE: used to be just `varOf(1.1)`
 
@@ -255,7 +255,7 @@ We know that `grad mul(v,w) = [w, v]`. So, in both the energy graph and the grad
 We also store the op of the node, which below is `*`. This string is used by default in the code generation.
 
 
-```
+```typescript
 export const mul = (v: VarAD, w: VarAD, isCompNode = true): VarAD => {
   const z = variableAD(v.val * w.val, "*"); // Initialize the node with the value applied to the childrens' values now -- this isn't really used in the graph
   z.isCompNode = isCompNode; // Need to add this line in case `mul` shows up in a gradient ntode
@@ -280,7 +280,7 @@ export const mul = (v: VarAD, w: VarAD, isCompNode = true): VarAD => {
 
 In general you will need to define and cache sensitivity nodes, making sure all quantities involved are gradient nodes. Here is a more complicated example of adding a discontinuous atomic operation.
 
-```
+```typescript
 export const max = (v: VarAD, w: VarAD, isCompNode = true): VarAD => {
   const z = variableAD(Math.max(v.val, w.val), "max");
   z.isCompNode = isCompNode;
@@ -317,14 +317,14 @@ export const max = (v: VarAD, w: VarAD, isCompNode = true): VarAD => {
 
 In `traverseGraph`, you should define how your operation is translated into JS code, which is just a string with the appropriate parameters. For `mul`, since we set the node's op to be `*`, that's what's used by default in the code generation:
 
-```
+```typescript
 stmt = `const ${parName} = ${childName0} ${op} ${childName1};
 ```
 
 But you can also define custom code that should be emitted, such as the more complicated example of an n-ary addition:
 
 
-```
+```typescript
 if (op === "+ list") {
   const childList = "[".concat(childNames.join(", ")).concat("]");
   stmt = `const ${parName} = ${childList}.reduce((x, y) => x + y);`;
@@ -335,7 +335,7 @@ if (op === "+ list") {
 
 Add it to `ops` as in this example:
 
-```
+```typescript
   vnormalize: (v: VarAD[]): VarAD[] => {
     const vsize = add(ops.vnorm(v), varOf(EPS_DENOM));
     return ops.vdiv(v, vsize);
@@ -413,7 +413,7 @@ It does this by going "bottom-up," i.e. starting with all the leaf variables tha
 
 The main code is just one line:
 
-```
+```typescript
 const gradNode: VarAD = addN(v.parents.map(parent =>
   mul(fromJust(parent.sensitivityNode), gradADSymbolic(parent.node), false)),
   false);
@@ -447,7 +447,7 @@ See below for some examples of the codegen.
 
 The codegen supports hyperparameters (currently, just a single one marked `weightNode`). They need to be treated differently, as they are not directly a function input in the optimization. If there is a weight node, the function generated is curried so it can be partially applied with the weight, then its inputs, later:
 
-```
+```typescript
 g = (weight: number[]) => {
   return (xs: number[]) => {
     const xs2 = [weight].concat(xs);
@@ -500,7 +500,7 @@ Diagram:
 
 Input energy function:
 
-```
+```javascript
 const x0 = markInput(variableAD(-5.0), 0);
 const x1 = markInput(variableAD(6.0), 1);
 const a = sub(x0, x1);
@@ -511,7 +511,7 @@ const z = mul(b, c);
 
 Generated energy:
 
-```
+```javascript
 generated f ƒ anonymous(x0,x1
 ) {
 const x2 = x0 - x1;
@@ -530,7 +530,7 @@ return x5;
 
 Generated gradient:
 
-```
+```javascript
 (function anonymous(x0,x1
 ) {
 const x2 = 1;
@@ -566,7 +566,7 @@ This case tests generating a piecewise derivative (i.e. has an if-statement).
 
 Generated energy
 
-```
+```javascript
 (function anonymous(x0
 ) {
 const x1 = 0;
@@ -578,7 +578,7 @@ return x3;
 
 Generated gradient
 
-```
+```javascript
 (function anonymous(x0
 ) {
 const x1 = 0;
