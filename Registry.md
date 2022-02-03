@@ -60,7 +60,7 @@ cd packages/core/
 yarn test overall -t mysubstance-mystyle
 ```
 
-This should generate a `diagrams/mysubstance-mystyle`. Now just commit and push, and you're on your way!
+This should generate a `diagrams/mysubstance-mystyle.svg` file. Now just commit and push, and you're on your way!
 
 _**Note:**_ some features relating to text are currently not deterministic across different operating systems, so diagrams using those features cannot be included in the registry. See these pull requests for examples of those limitations:
 
