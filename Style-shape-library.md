@@ -1,9 +1,5 @@
 Style currently supports a variety of shapes, listed below. Note that the system is constantly evolving and this page may be out of date.  Updated attributes for individual shapes can be found in the individual `Shapes.ts` files in the [`/shapes` subdirectory](https://github.com/penrose/penrose/tree/main/packages/core/src/shapes).  In the attribute lists below, the `vec2` type describes a 2D vector `u`, whose scalar components can be accessed via `u[0]` and `u[1]`.
 
-#### SVG Passthrough
-
-In addition to the attribute listed below, any valid SVG attribute can be specified.  The values of these attributes will be passed through to the output SVG without any modification by Penrose.  Note that kebab-case SVG attributes can be specified by the corresponding camelCase string, e.g., to set the attribute `vertical-align` to `top`, write `verticalAlign: top`.
-
 ### Using shapes in Style
 
 In Style, a shape instance is declared inside a rule using a statement of the form
@@ -24,6 +20,15 @@ forall Point x {
 }   
 ```
 Notice that this definition, the `center:` attribute of the circle is not set.  Undefined parameters like these will be automatically optimized by Penrose.
+
+#### Keeping shapes on the canvas
+
+All shapes have a property `ensureOnCanvas`, which by default is set to `true`.  This special constraint ensures that the shape remains within the bounding rectangle of the canvas (which must be declared at the top of each Style file).  This constraint can be omitted by setting `ensureOnCanvas: false`.
+
+#### SVG Passthrough
+
+In addition to the attribute listed below, any valid SVG attribute can be specified.  The values of these attributes will be passed through to the output SVG without any modification by Penrose.  Note that kebab-case SVG attributes can be specified by the corresponding camelCase string, e.g., to set the attribute `vertical-align` to `top`, write `verticalAlign: top`.
+
 
 ## Circle
 
