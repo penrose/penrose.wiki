@@ -52,9 +52,9 @@ Notice that this definition, the `center:` attribute of the circle is not set.  
 
 ## Text
 
-A `Text` shape is used to display plain text; see `Equation` for mathematical expressions.  The `Text` shape supports many of the same attributes as SVG text.  Note that by default, all text is centered vertically and horizontally, via the `alignmentBaseline` and `textAnchor` fields (which can be changed to left, bottom, etc.).
+A `Text` shape is used to display plain text; see `Equation` for mathematical expressions.  The `Text` shape supports many of the same attributes as SVG text.  Note that by default, all text is centered vertically and horizontally, via the [`textAnchor`](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/text-anchor) and [`alignmentBaseline`](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/alignment-baseline) fields (which can be changed to left, bottom, etc.).
 
-*NOTE:* `Text` is currently not optimized properly, because no bounding box is computed.
+The width and height of every `Text` shape is automatically set to the width/height of its bounding box—you do not have to set these values.  In fact, it is often convenient to use these values when defining other shapes.  For instance, to draw a `Rectangle` around an existing `Text` shape called `t`, you can set the rectangle's width/height/center fields to `width: t.width`, `height: t.height`, and `center: t.center`.  (Note that this rectangle will be properly centered on the text only if the text retains the default values `textAnchor: middle` and `alignmentBaseline: alphabetic`; changing these values may cause the two shapes to become misaligned).
 
 <!--![image](assets/text.png)-->
 
