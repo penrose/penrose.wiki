@@ -7,6 +7,7 @@
 - [Getting started](Getting-started)
 - [Building and running](Building-and-running)
 - [Example diagrams](Example-diagrams)
+- [Registry](Registry)
 - [Language specification](Language-Specification)
 - [Style shape library](Style-shape-library)
 - [Style function library](Style-function-library)
