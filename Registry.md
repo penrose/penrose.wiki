@@ -51,7 +51,7 @@ Then, if you find that these give a nice diagram using variation `CedarEagle308`
 }
 ```
 
-And you're almost done! If you commit and push this right now, CI will fail because it will see that you added a new diagram to the registry without adding its output SVG file to the `diagrams/` directory. The last thing you need to do is generate that output and check it into Git.
+And you're almost done! If you were to commit and push this right now, CI would fail because it would see that you added a new diagram to the registry without adding its output SVG file to the `diagrams/` directory. The last thing you need to do is generate that output and check it into Git.
 
 The easiest way to do this is to run the part of the test suite responsible for checking the registry. As mentioned above, this can be found in the `overall` test suite. The name of the specific test corresponding to your new diagram is formed by concatenating the substance ID and style ID with a hyphen in between:
 
