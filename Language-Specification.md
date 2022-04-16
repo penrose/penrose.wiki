@@ -28,7 +28,7 @@ string fancyLabel = “(“ + x.label + “)”
 Style supports ints and floats, but ints will *not* be automatically converted to floats. If an int is passed when a float is expected, you will get a runtime error. So, something like this is not valid:
 
 ```
-Set X {
+forall Set X {
     Circle { r = 0 } // An error happens because `r` is a floating-typed property
 }
 ```
@@ -36,7 +36,7 @@ Set X {
 Instead, write this:
 
 ```
-Set X {
+forall Set X {
     Circle { r = 0. } // Make it a float
 }
 ```
@@ -196,11 +196,11 @@ It is now possible to check whether a Substance object has been assigned a label
 ```
 forall Point p
 where p has label {
-   p.labelText = Text {
+   shape p.labelText = Text {
       string: p.label
       center: (?,?)
    }
-   p.labelBox = Rectangle {
+   shape p.labelBox = Rectangle {
       center: p.labelText.center
    }
 }
