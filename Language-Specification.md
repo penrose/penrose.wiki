@@ -51,54 +51,54 @@ Local variables can refer to anything in scope, e.g. things in other namespaces.
 
 ```
 Colors {
-    red = rgba(1, 0, 0, 1) // local var in namespace
+    color red = rgba(1, 0, 0, 1) —- local var in namespace
 }
 
-Set X {
-    pi = 3.14 // local var in block
-    // pi = 2 * pi // this is a compiler error
+forall Set X {
+    scalar pi = 3.14 —- local var in block
+    scalar pi = 2 * pi —- yields a compiler error
 
-    myRed = lighten(Colors.red) // this is fine
+    color myRed = lighten(Colors.red) // this is fine
 
-    X.x = 2
-    X.x = 3 // <-- This is fine, as fields and properties are mutable references
+    scalar X.x = 2
+    scalar X.x = 3 —- this assignment is valid, since fields and properties are mutable references
 
     shape X.shape = Circle {
-        x : X.x
-        r : pi * 100
-        color : myRed
+        x: X.x
+        r: pi * 100
+        color: myRed
     }
 }
 
-Set `A` {
-    // `A`.pi does not exist, so it doesn't make sense to write "override `A`.pi = ..."
-    pi = 6.28; // can define its own
+forall Set `A` {
+    —- `A`.pi does not exist, so it doesn't make sense to write "override `A`.pi = ..."
+    scalar pi = 6.28; —- can define its own
     ...
 
-    override `A`.shape.r = pi * 100 // Yields a different value
+    override `A`.shape.r = pi * 100 —- Yields a different value
 }
 ```
 
 ## Vectors and matrices
 
-Style supports new "graphics types" (vectors and matrices). These currently can only be 2D vectors or 2x2 matrices.
+Style supports new "graphics types" (vectors and matrices). These currently can only be 2D vectors of type `vec2`, or 2x2 matrices of type `mat2x2`.
 
 ## Constructing/initializing a vector
 
 They may only contain floating-point numbers. A vector is constructed as in the following example: 
 
 ```
-U.origin = (?, 0.0)
+vec2 U.origin = (?, 0.0)
 ```
 
-Vector coordinates are initialized from however `?` (varying) variables are initialized, currently from the canvas size.
+The symbol `?` indicates that this component of the vector is unspecified, and will be determined automatically by the layout engine (according to any relevant constraints or penalties).
 
 A matrix is constructed as a list of vectors:
 
 ```
-A = ((1.,2.),(3.,4)) // elementwise constructor for matrix
-x = (1., 2.)
-B = (x,x,) // vector-to-row constructor for matrix
+mat2x2 A = ((1.,2.),(3.,4)) —- elementwise constructor for matrix
+vec2 x = (1., 2.)
+mat2x2 B = (x,x) —- vector-to-row constructor for matrix
 ```
 
 ### Functions
@@ -107,10 +107,10 @@ Vectors have setters and getters for the relevant coordinates (`v[0]` or `v[1]`)
 
 Matrices also support indexing to get and set elements, e.g. `m[1][1]`.
 
-Note that setting a variable is done in a functional manner, i.e. immutably in the computational graph!
+Note that setting a variable is done in a functional manner, i.e. immutably in the computational graph.
 <!-- TODO clarify this -->
 
-The system also provide convenience functions for vectors, such as `dot`, and vector-matrix ops, like `mul`.
+The system also provides convenience functions for vectors, such as `dot`, and vector-matrix ops, like `mul`.
 
 <!-- , and convenience constructors for matrices, such as mat2x2 m = translate(1.0, 2.0). -->
 The following convenience functions for vectors have syntactic sugar:
@@ -124,9 +124,9 @@ The following convenience functions for vectors have syntactic sugar:
 
 ```
 forall VectorSpace U {               -- LinearAlgebra.sty
-   axisSize = 1.0 -- This is a local var
-   U.origin = (?, ?) -- This is a globally-accessible var
-   o = U.origin
+   scalar axisSize = 1.0 -- this is a local var
+   vec2 U.origin = (?, ?) -- this is a globally-accessible var
+   vec2 o = U.origin
    shape U.xAxis = Arrow { -- draw an arrow along the x-axis 
           start : (o.x - axisSize, o.y)
             end : (o.x + axisSize, o.y)
@@ -170,11 +170,11 @@ It's an error if you name a variable/path something that conflicts with a type n
 If you want to declare a variable as varying and initialize it at a constant float value, you can do it with `VARYING_INIT(i)` (where `i` is the float value you want). Example use:
 
 ```
-Vertex V {
-       V.val = VARYING_INIT(100.) // Will be initialized at 100., then optimized
+forall Vertex V {
+       scalar V.val = VARYING_INIT(100.) —- Will be initialized at 100., then optimized
 
-       V.shape = Rectangle {
-         center: (V.val, VARYING_INIT(-200.)) // Second coordinate will be initialized at -200., then optimized
+       shape V.icon = Rectangle {
+         center: (V.val, VARYING_INIT(-200.)) —- Second coordinate will be initialized at -200., then optimized
        }
 ```
 
@@ -344,7 +344,7 @@ forall S x {
 Note that one must be careful not to reference deleted attributes in a later generic block.  For instance, the following block will produce an error if invoked for an instance of S:
 ```
 forall T x {
-   x.newWidget = Circle {
+   shape x.newWidget = Circle {
       center : x.widget.center -- not defined for instances of S
    }
 }
