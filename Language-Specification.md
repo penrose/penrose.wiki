@@ -29,7 +29,9 @@ Style supports ints and floats, but ints will *not* be automatically converted t
 
 ```
 forall Set X {
-    Circle { r = 0 } // An error happens because `r` is a floating-typed property
+    shape x.icon = Circle {
+        r: 0 —- gives an error because the property `r` is a floating point value
+    }
 }
 ```
 
@@ -37,7 +39,9 @@ Instead, write this:
 
 ```
 forall Set X {
-    Circle { r = 0. } // Make it a float
+    shape x.icon = Circle {
+        r: 0. —- make it a float
+    }
 }
 ```
 
