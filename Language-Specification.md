@@ -15,6 +15,14 @@ constructor MyConstructor( Type1 x1, Type2 x2, ... ) -> ConstructedType
 
 # The Style language
 
+## Strings
+
+Strings have type `string` and string literals are delimited by double quotes. Strings can be concatenated using the `+` operator. For instance, to put parentheses around the label associated of `x`, write
+
+```
+string fancyLabel = “(“ + x.label + “)”
+```
+
 ## Ints vs. floats
 
 Style supports ints and floats, but ints will *not* be automatically converted to floats. If an int is passed when a float is expected, you will get a runtime error. So, something like this is not valid:
