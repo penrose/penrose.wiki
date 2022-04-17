@@ -23,28 +23,6 @@ Strings have type `string` and string literals are delimited by double quotes. S
 string fancyLabel = “(“ + x.label + “)”
 ```
 
-## Ints vs. floats
-
-Style supports ints and floats, but ints will *not* be automatically converted to floats. If an int is passed when a float is expected, you will get a runtime error. So, something like this is not valid:
-
-```
-forall Set X {
-    shape x.icon = Circle {
-        r: 0 —- gives an error because the property `r` is a floating point value
-    }
-}
-```
-
-Instead, write this:
-
-```
-forall Set X {
-    shape x.icon = Circle {
-        r: 0. —- make it a float
-    }
-}
-```
-
 ## Local variables
 
 A local variable is not attached to a Substance object, and so cannot be referred to by any other block that brings a Substance object in scope. Variables only live in the scope of the block and can have names reused in following blocks.
