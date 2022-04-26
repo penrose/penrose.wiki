@@ -8,7 +8,6 @@
 
 ## Running
 1. Run `yarn start` in the root of the repository in your local file system. 
-     * If `yarn start` fails with errors in `@penrose/browser-ui` the first time, running `yarn start` again will fix this issue. 
 2. Open `http://localhost:3000/` in your browser. You should see something like this:
 
 ![Yarn start](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/yarn_start.png)
