@@ -5,7 +5,7 @@ For the most up-to-date list of objectives, constraints, and functions, see thes
 
 as well as
 
-* [Autodiff Functions](https://penrose.github.io/penrose/typedoc/modules/_engine_autodifffunctions_.html) — low-level differentiable functions (needed only if you are trying to add new Style constraints or objectives)
+* [Autodiff Functions](https://penrose.cs.cmu.edu/docs/ref/style/functions/#computation-functions) — low-level differentiable functions (needed only if you are trying to add new Style constraints or objectives)
 
 Note that constraints/objectives may be exact for common shapes, and use approximations for less common shape combinations.  For instance, the statement `ensure disjoint( shape1, shape2 )` will exactly prevent overlap for the following pairs (as can be seen [here](https://github.com/penrose/penrose/blob/7552b75/packages/core/src/contrib/Constraints.ts#L162)):
 
