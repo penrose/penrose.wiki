@@ -8,7 +8,7 @@
 
 1. Next, fork this repository, and set `penrose/penrose` as your upstream.
 
-1. Make a new folder in `penrose/examples`. Let's say your domain is called `DOMAIN`. Then you'll have a working folder `penrose/examples/DOMAIN`.
+1. Make a new folder in `penrose/packages/examples/src/`. Let's say your domain is called `DOMAIN`. Then you'll have a working folder `penrose/packages/examples/src/DOMAIN/`.
 
 1. Make Domain, Substance, and Style programs in that folder: `touch DOMAIN.dsl; touch myfirstprogram.sub; touch onestyle.sty`.
 
