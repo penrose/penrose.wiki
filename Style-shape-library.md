@@ -135,13 +135,13 @@ An `Equation` is used to typeset mathematical expressions.  It assumes that the 
 | `thickness`   | scalar  |
 | `arrowheadSize`| scalar  |
 | `fillColor`   | color   | 
-| `pathData`    | pathdata          |
+| `d`           | pathdata  |
 | `leftArrowhead` | bool | 
 | `rightArrowhead`| bool | 
 
-#### Defining an SVG path using `pathdata`
-The `pathdata` attribute should receive information about the particular points you want to draw your path on. Currently, `Path` can handle SVG commands for lines and arcs. For detailed information about the information that each SVG command expects, check out [this](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d) resource.
-In your style program, to render each of the following types of SVG commands, pass `pathData` the return value of the following functions:
+#### Defining an SVG path using `d`
+The `d` attribute should receive information about the particular points you want to draw your path on. Currently, `Path` can handle SVG commands for lines and arcs. For detailed information about the information that each SVG command expects, check out [this](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d) resource.
+In your style program, to render each of the following types of SVG commands, pass `d` the return value of the following functions:
 * **Line or series of connected line segments**: `pathFromPoints(complete, [[x1, y1], [x2, y2],...,[xn, yn]])` where: 
     * `complete`: `"open"` to keep the SVG path open, `"closed"` to draw a line from the last point to the first
     * `[[x1, y1], [x2, y2],...,[xn, yn]]` is the list of ordered points to make up the SVG path
