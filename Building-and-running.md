@@ -25,4 +25,4 @@ You should see something like this in your browser window.
 
 ## Production build
 
-In the project root directory, run `yarn build` to build all Penrose packages.
+In the project root directory, run `yarn build` to build all Penrose packages. If you need typechecking, run `yarn typecheck` to typecheck all packages.
