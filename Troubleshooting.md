@@ -20,6 +20,9 @@ Try `yarn clean` then the usual sequence of commands (`yarn; yarn run build; yar
 
 `@penrose/automator` depends on `node-canvas`, which requires Cairo. As suggested [here](https://github.com/Automattic/node-canvas/issues/1733#issuecomment-761703018), run `brew install pkg-config cairo pango libpng jpeg giflib librsvg` to install Cairo and then run `yarn`.
 
+> `@penrose/roger` is not working as expected and I think it might be out of date, how can I re-install it?
+
+Run `yarn unlink` in `packages/roger`, and then run `yarn build`.
 
 # Testing
 
