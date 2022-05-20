@@ -17,6 +17,22 @@ Note that constraints/objectives may be exact for common shapes, and use approxi
 
 where "Rectangle" really means any rectangle-like shape (e.g., a text box), and similarly for "Line."  For other shape combinations (such as complex Bézier paths), Penrose currently just enforces that their bounding boxes do not overlap.  This list is constantly changing/improving—the source linked to above provides the most updated reference.
 
+## Colors
+
+Colors have type `color`, and include an alpha (i.e., opacity) channel.  Colors can be specified via two different color models:
+
+* `color c = rgba(r,g,b,a)` — defines a color via the RGB color model, with red, green, blue, and alpha values in the range [0,1].
+* `color c = hsva(h,s,v,a)` — defines a color via the HSV color model, with hue in the range [0,360], saturation and value in the range [0,100], and alpha in the range [0,1].
+
+To specify that a color should be omitted altogether, you can also use `none()`.  E.g.,
+
+```
+fillColor: none()
+strokeColor: none()
+```
+
+Note that `none()` is different from using a 100% transparent color: it really prevents the fill or stroke from being drawn altogether.
+
 ## Math functions
 
 Most of the functions found in the [JavaScript Math object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math) can also be used in Style.  Some minor differences noted below.
