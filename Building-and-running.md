@@ -15,7 +15,7 @@
  
 3. Open another terminal window and navigate to the project root directory. 
 4. Navigate to the `packages/examples/src/set-theory-domain/` subdirectory of the repository root.
-5. Run `npx roger watch nested.sub venn.sty setTheory.dsl`.
+5. Run `npx roger watch`.
 6. Click the reconnect button, and voilà!✨ See the results in your browser.
 
 ![Building and running interface](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/running.png)
