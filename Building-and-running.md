@@ -5,6 +5,7 @@
     - On Mac, run `brew install node` to install Node and `npm install --global yarn` to install yarn.
     - For M1 MacBooks, `node-canvas` (one of `@penrose/automator`'s dependencies) requires some native packages to be installed first. Run `brew install pkg-config cairo pango libpng jpeg giflib librsvg` before running `yarn`.
 3. In the project root directory, run `yarn` to install all dependencies.
+4. In `/packages/roger`, run `yarn install-global` (which will put `roger` on your global path)
 
 ## Running
 1. Run `yarn start` in the root of the repository in your local file system. 
