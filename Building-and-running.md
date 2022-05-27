@@ -1,7 +1,7 @@
 ## Installation
 1. Clone [this repository](https://github.com/penrose/penrose).
     * If you are unfamiliar with GitHub. See these [instructions for cloning GitHub repositories](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).
-2. Prerequisites: [Node](https://nodejs.org/en/) v12+ and [Yarn](https://classic.yarnpkg.com/en/docs/install)
+2. Prerequisites: [Node](https://nodejs.org/en/) v14+ and [Yarn](https://classic.yarnpkg.com/en/docs/install)
     - On Mac, run `brew install node` to install Node and `npm install --global yarn` to install yarn.
     - For M1 MacBooks, `node-canvas` (one of `@penrose/automator`'s dependencies) requires some native packages to be installed first. Run `brew install pkg-config cairo pango libpng jpeg giflib librsvg` before running `yarn`.
 3. In the project root directory, run `yarn` to install all dependencies.
@@ -9,20 +9,25 @@
 
 ## Running
 1. Run `yarn start` in the root of the repository in your local file system. 
-2. Open `http://localhost:3000/` in your browser. You should see something like this:
+2. Open `http://localhost:3000` in your browser. The first page load may take a little bit and you should see something like this after it loads:
 
-![Yarn start](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/yarn_start.png)
+![Yarn start](assets/ide-startup.png)
 
- 
-3. Open another terminal window and navigate to the project root directory. 
-4. Navigate to the `packages/examples/src/set-theory-domain/` subdirectory of the repository root.
-5. Run `roger watch`.
-6. Click the reconnect button, and voilà!✨ See the results in your browser.
+4. Navigate to the `/packages/examples/src/` subdirectory of the repository root.
+5. Run `roger watch` and refresh in the browser. You should see that the `roger` tab now has three drop-down tabs:
 
-![Building and running interface](https://github.com/penrose/penrose/blob/docs-edit/assets/building-and-running/running.png)
+![Roger watch start](assets/roger-startup.png)
+
+6. Type in the drop down to search for any Penrose trio in `/packages/examples/src/`, for example:
+
+* Substance: `set-theory-domain/tree.sub`
+* Style: `set-theory-domain/venn.sty`
+* Domain: `set-theory-domain/setTheory.dsl`
+
+...and voilà!✨ See the results in your browser.
+
+![Building and running interface](assets/roger-loaded.png)
 You should see something like this in your browser window.
-
-6. Click the `autostep` button to optimize your diagram. 
 
 ## Production build
 
