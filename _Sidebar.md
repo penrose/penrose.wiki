@@ -18,6 +18,7 @@
 ## For the contributor
 
 - [Contributor guide](Contributor-guide)
+- [Setting up VSCode](Setting-up-VSCode)
 - [Getting your branch into `main`](Workflow-for-merging-a-branch)
 - [Troubleshooting](Troubleshooting)
 
