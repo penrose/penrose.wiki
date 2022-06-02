@@ -2,8 +2,13 @@
 1. Clone [this repository](https://github.com/penrose/penrose).
     * If you are unfamiliar with GitHub. See these [instructions for cloning GitHub repositories](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository).
 2. Prerequisites: [Node](https://nodejs.org/en/) v14+ and [Yarn](https://classic.yarnpkg.com/en/docs/install)
+    ### OSX
     - On Mac, run `brew install node` to install Node and `npm install --global yarn` to install yarn.
     - For M1 MacBooks, `node-canvas` (one of `@penrose/automator`'s dependencies) requires some native packages to be installed first. Run `brew install pkg-config cairo pango libpng jpeg giflib librsvg` before running `yarn`.
+    ### Windows WSL
+    You will have to install nvm and Node.js before you can install yarn.
+    - Guide for installing nvm and Node.js: https://simplernerd.com/install-node-npm-wsl2/
+    - Guide for installing yarn: https://dev.to/bonstine/installing-yarn-on-wsl-38p2
 3. In the project root directory, run `yarn` to install all dependencies.
 4. In `/packages/roger`, run `yarn install-global` (which will put `roger` on your global path)
 
