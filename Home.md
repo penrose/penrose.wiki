@@ -4,7 +4,7 @@ If you're interested in learning to make diagrams in Penrose, check out our tuto
 
 If you're interested in contributing **a new domain**, start here: [Getting started](Getting-started)
 
-If you're interested in contributing to **the core codebase**, start here: [Contributor guide](Contributor-guide)
+If you're interested in contributing to **the core codebase**, start here: [`CONTRIBUTING.md`](https://github.com/penrose/penrose/blob/main/CONTRIBUTING.md)
 
 You can find auto-generated API documentation for our system [here](https://penrose.github.io/penrose/typedoc/).
 
