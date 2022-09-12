@@ -5,22 +5,13 @@
 ## For the domain implementer
 
 - [Getting started](Getting-started)
-- [Building and running](Building-and-running)
 - [Example diagrams](Example-diagrams)
-- [Registry](Registry)
 - [Language specification](Language-Specification)
 - [Style shape library](Style-shape-library)
 - [Style function library](Style-function-library)
 - [Syntax highlighting](Syntax-highlighting)
 - [A guide to the autodiff](Autodiff-guide)
 - [Releases](Releases)
-
-## For the contributor
-
-- [Contributor guide](Contributor-guide)
-- [Setting up VSCode](Setting-up-VSCode)
-- [Getting your branch into `main`](Workflow-for-merging-a-branch)
-- [Troubleshooting](Troubleshooting)
 
 ## Further reading
 
