@@ -153,6 +153,11 @@ In your style program, to render each of the following types of SVG commands, pa
     * `rotation` Number representing the degree of rotation of the ellipse
     * `largeArc`: `0` to draw shorter of 2 arcs, `1` to draw the longer
     * `arcSweep`: `0` to draw in the counter-clockwise direction from `start` to `end`, `1` to draw in the clockwise direction
+* **Curve passing through three points**: `interpolateQuadraticFromPoints(pathType,p0,p1,p2)` where:
+    * `pathType`: `"open"` to keep the SVG path open, `"closed"` to draw a line from the last point to the first
+    * `p0`: start point
+    * `p1`: middle point — unlike a standard quadratic Bézier curve, which will _not_ pass through the middle control point, this curve will actually pass exactly through this point.
+    * `p2`: end point
 
 ## Line
 
