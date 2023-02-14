@@ -2,6 +2,8 @@ Welcome to the Penrose wiki! For a general overview of Penrose, check out our SI
 
 If you're interested in learning to make diagrams in Penrose, check out our tutorial: [Penrose tutorial](https://penrose-saurus.netlify.app/docs/tutorial/welcome)
 
+The links in the menu at right also provide some essential information about how to use the Penrose language, and the basic functions that are available.
+
 If you're interested in contributing **a new domain**, start here: [Getting started](Getting-started)
 
 If you're interested in contributing to **the core codebase**, start here: [`CONTRIBUTING.md`](https://github.com/penrose/penrose/blob/main/CONTRIBUTING.md)
